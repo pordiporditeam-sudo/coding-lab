@@ -485,8 +485,13 @@
     }
     const pillText = proj.coverPill || proj.titleEn.slice(0, 22);
     const pillW = Math.max(250, Math.min(480, pillText.length * 16 + 52));
-    const oledFace = proj.oledPreview || "( ^ _ ^ )";
-    const callout = proj.callout || "ACTION!";
+    const oledFace = escSvg(proj.oledPreview || "( ^ _ ^ )");
+    const rawLen = (proj.oledPreview || "( ^ _ ^ )").length;
+    const innerW = Math.max(176, Math.min(352, rawLen * 15 + 28));
+    const outerW = innerW + 20;
+    const outerX = Math.round(220 - outerW / 2);
+    const innerX = Math.round(220 - innerW / 2);
+    const callout = escSvg(proj.callout || "ACTION!");
 
     return `<svg viewBox="0 10 794 525" style="width:100%;height:auto;display:block;">
       <defs>
@@ -515,8 +520,8 @@
 
       <!-- Center Isometric 3D Breadboard + RP2040-S + Glowing Display -->
       <g transform="translate(178, 112)">
-        <rect x="128" y="48" width="184" height="68" rx="11" fill="#1d4ed8" stroke="#60a5fa" stroke-width="3"/>
-        <rect x="138" y="58" width="164" height="48" rx="6" fill="#020617"/>
+        <rect x="${outerX}" y="48" width="${outerW}" height="68" rx="11" fill="#1d4ed8" stroke="#60a5fa" stroke-width="3"/>
+        <rect x="${innerX}" y="58" width="${innerW}" height="48" rx="6" fill="#020617"/>
         <text x="220" y="91" text-anchor="middle" font-family="Consolas,monospace" font-size="25" font-weight="900" fill="#38bdf8">${oledFace}</text>
 
         <polygon points="36,285 304,212 430,310 162,392" fill="#94a3b8"/>
@@ -534,6 +539,19 @@
     </svg>`;
   }
 
+  function escSvg(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function fitAttr(raw, maxChars, targetPx) {
+    return String(raw || "").length > maxChars
+      ? ` textLength="${targetPx}" lengthAdjust="spacingAndGlyphs"`
+      : "";
+  }
+
   // ---------- 3. Parametric Giant Science Concept Diagram (viewBox 696 x 350, all text >= 25px) ----------
   function renderConceptSVG(proj) {
     const c = proj.concept;
@@ -543,8 +561,8 @@
       <!-- Input Box -->
       <rect x="26" y="44" width="194" height="180" rx="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="3.5"/>
       <text x="123" y="96" text-anchor="middle" font-size="25" font-weight="900" fill="#0369a1">INPUT</text>
-      <text x="123" y="142" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">${c.inLabel}</text>
-      <text x="123" y="182" text-anchor="middle" font-size="25" font-weight="800" fill="#0f766e">${c.inSub}</text>
+      <text x="123" y="142" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a"${fitAttr(c.inLabel, 12, 174)}>${escSvg(c.inLabel)}</text>
+      <text x="123" y="182" text-anchor="middle" font-size="25" font-weight="800" fill="#0f766e"${fitAttr(c.inSub, 13, 174)}>${escSvg(c.inSub)}</text>
 
       <!-- Arrow 1 -->
       <line x1="226" y1="134" x2="254" y2="134" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
@@ -553,8 +571,8 @@
       <!-- Brain Logic Box -->
       <rect x="270" y="44" width="156" height="180" rx="20" fill="#ecfdf5" stroke="#10b981" stroke-width="3.5"/>
       <text x="348" y="96" text-anchor="middle" font-size="25" font-weight="900" fill="#047857">PICO</text>
-      <text x="348" y="142" text-anchor="middle" font-size="25" font-weight="900" fill="#0f172a">${c.mcuLabel}</text>
-      <text x="348" y="182" text-anchor="middle" font-size="25" font-weight="800" fill="#0f766e">${c.mcuSub}</text>
+      <text x="348" y="142" text-anchor="middle" font-size="25" font-weight="900" fill="#0f172a"${fitAttr(c.mcuLabel, 10, 138)}>${escSvg(c.mcuLabel)}</text>
+      <text x="348" y="182" text-anchor="middle" font-size="25" font-weight="800" fill="#0f766e"${fitAttr(c.mcuSub, 11, 138)}>${escSvg(c.mcuSub)}</text>
 
       <!-- Arrow 2 -->
       <line x1="432" y1="134" x2="460" y2="134" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>
@@ -563,12 +581,12 @@
       <!-- Output Box -->
       <rect x="476" y="44" width="194" height="180" rx="20" fill="#fff1f2" stroke="#fb7185" stroke-width="3.5"/>
       <text x="573" y="96" text-anchor="middle" font-size="25" font-weight="900" fill="#be123c">OUTPUT</text>
-      <text x="573" y="142" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">${c.outLabel}</text>
-      <text x="573" y="182" text-anchor="middle" font-size="25" font-weight="800" fill="#0f766e">${c.outSub}</text>
+      <text x="573" y="142" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a"${fitAttr(c.outLabel, 12, 174)}>${escSvg(c.outLabel)}</text>
+      <text x="573" y="182" text-anchor="middle" font-size="25" font-weight="800" fill="#0f766e"${fitAttr(c.outSub, 13, 174)}>${escSvg(c.outSub)}</text>
 
       <!-- Formula / Core Science Pill -->
-      <rect x="36" y="256" width="624" height="60" rx="30" fill="#0f172a"/>
-      <text x="348" y="295" text-anchor="middle" font-family="Consolas,monospace" font-size="25" font-weight="900" fill="#fde047">${c.formula}</text>
+      <rect x="24" y="256" width="648" height="60" rx="30" fill="#0f172a"/>
+      <text x="348" y="295" text-anchor="middle" font-family="Consolas,monospace" font-size="25" font-weight="900" fill="#fde047"${fitAttr(c.formula, 41, 610)}>${escSvg(c.formula)}</text>
     </svg>`;
   }
 
@@ -589,8 +607,8 @@
       const col = m.color || cols[idx % cols.length];
       modRects += `
         <rect x="${x}" y="22" width="${modW}" height="106" rx="16" fill="#1e293b" stroke="${col}" stroke-width="4"/>
-        <text x="${x + modW / 2}" y="68" text-anchor="middle" font-size="25" font-weight="900" fill="#ffffff">${m.name}</text>
-        <text x="${x + modW / 2}" y="106" text-anchor="middle" font-size="25" font-weight="900" fill="#fde047">${m.pin}</text>
+        <text x="${x + modW / 2}" y="68" text-anchor="middle" font-size="25" font-weight="900" fill="#ffffff"${fitAttr(m.name, 13, 182)}>${escSvg(m.name)}</text>
+        <text x="${x + modW / 2}" y="106" text-anchor="middle" font-size="25" font-weight="900" fill="#fde047"${fitAttr(m.pin, 13, 182)}>${escSvg(m.pin)}</text>
       `;
 
       // Route clean non-overlapping orthogonal wire outside Pico PCB
@@ -637,18 +655,18 @@
     const s = proj.states;
     return `<svg viewBox="0 0 696 276" style="width:100%;height:auto;display:block;">
       <rect x="4" y="4" width="332" height="268" rx="22" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="3"/>
-      <text x="170" y="44" text-anchor="middle" font-size="25" font-weight="900" fill="#065f46">${s.aTop}</text>
-      <rect x="32" y="64" width="276" height="88" rx="12" fill="#020617" stroke="#10b981" stroke-width="3"/>
-      <text x="170" y="118" text-anchor="middle" font-family="Consolas,monospace" font-size="26" font-weight="900" fill="#34d399">${s.aScreen}</text>
-      <text x="170" y="200" text-anchor="middle" font-size="25" font-weight="900" fill="#0f172a">${s.aEn}</text>
-      <text x="170" y="240" text-anchor="middle" font-size="25" font-weight="800" fill="#0f766e">${s.aTh}</text>
+      <text x="170" y="44" text-anchor="middle" font-size="25" font-weight="900" fill="#065f46"${fitAttr(s.aTop, 20, 304)}>${escSvg(s.aTop)}</text>
+      <rect x="20" y="64" width="300" height="88" rx="12" fill="#020617" stroke="#10b981" stroke-width="3"/>
+      <text x="170" y="118" text-anchor="middle" font-family="Consolas,monospace" font-size="25" font-weight="900" fill="#34d399"${fitAttr(s.aScreen, 18, 276)}>${escSvg(s.aScreen)}</text>
+      <text x="170" y="200" text-anchor="middle" font-size="25" font-weight="900" fill="#0f172a"${fitAttr(s.aEn, 21, 304)}>${escSvg(s.aEn)}</text>
+      <text x="170" y="240" text-anchor="middle" font-size="25" font-weight="800" fill="#0f766e"${fitAttr(s.aTh, 23, 304)}>${escSvg(s.aTh)}</text>
 
       <rect x="360" y="4" width="332" height="268" rx="22" fill="#fff1f2" stroke="#fda4af" stroke-width="3"/>
-      <text x="526" y="44" text-anchor="middle" font-size="25" font-weight="900" fill="#9f1239">${s.bTop}</text>
-      <rect x="388" y="64" width="276" height="88" rx="12" fill="#020617" stroke="#f43f5e" stroke-width="3"/>
-      <text x="526" y="118" text-anchor="middle" font-family="Consolas,monospace" font-size="26" font-weight="900" fill="#fde047">${s.bScreen}</text>
-      <text x="526" y="200" text-anchor="middle" font-size="25" font-weight="900" fill="#0f172a">${s.bEn}</text>
-      <text x="526" y="240" text-anchor="middle" font-size="25" font-weight="800" fill="#0f766e">${s.bTh}</text>
+      <text x="526" y="44" text-anchor="middle" font-size="25" font-weight="900" fill="#9f1239"${fitAttr(s.bTop, 20, 304)}>${escSvg(s.bTop)}</text>
+      <rect x="376" y="64" width="300" height="88" rx="12" fill="#020617" stroke="#f43f5e" stroke-width="3"/>
+      <text x="526" y="118" text-anchor="middle" font-family="Consolas,monospace" font-size="25" font-weight="900" fill="#fde047"${fitAttr(s.bScreen, 18, 276)}>${escSvg(s.bScreen)}</text>
+      <text x="526" y="200" text-anchor="middle" font-size="25" font-weight="900" fill="#0f172a"${fitAttr(s.bEn, 21, 304)}>${escSvg(s.bEn)}</text>
+      <text x="526" y="240" text-anchor="middle" font-size="25" font-weight="800" fill="#0f766e"${fitAttr(s.bTh, 23, 304)}>${escSvg(s.bTh)}</text>
     </svg>`;
   }
 
