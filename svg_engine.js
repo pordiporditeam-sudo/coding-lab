@@ -551,7 +551,189 @@
         <g transform="translate(596,202)"><circle cx="80" cy="80" r="56" fill="#020617" stroke="#a855f7" stroke-width="4"/><line x1="36" y1="80" x2="124" y2="80" stroke="#2dd4bf" stroke-width="3"/><line x1="80" y1="36" x2="80" y2="124" stroke="#2dd4bf" stroke-width="3"/><circle cx="80" cy="80" r="22" fill="none" stroke="#fde047" stroke-width="3.5"/></g>`,
       "smart-greenhouse": `
         <g transform="translate(32,196)"><polygon points="84,14 152,66 152,148 16,148 16,66" fill="#064e3b" fill-opacity="0.7" stroke="#34d399" stroke-width="4"/><path d="M 84 136 L 84 86 M 84 106 Q 56 84 62 66 Q 84 72 84 106 M 84 96 Q 112 74 106 56 Q 84 62 84 96" fill="#22c55e" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/></g>
-        <g transform="translate(596,206)"><rect x="10" y="24" width="148" height="36" rx="12" fill="#4c1d95" stroke="#e879f9" stroke-width="3.5"/><circle cx="38" cy="42" r="9" fill="#f43f5e"/><circle cx="70" cy="42" r="9" fill="#38bdf8"/><circle cx="102" cy="42" r="9" fill="#f43f5e"/><circle cx="134" cy="42" r="9" fill="#38bdf8"/></g>`
+        <g transform="translate(596,206)"><rect x="10" y="24" width="148" height="36" rx="12" fill="#4c1d95" stroke="#e879f9" stroke-width="3.5"/><circle cx="38" cy="42" r="9" fill="#f43f5e"/><circle cx="70" cy="42" r="9" fill="#38bdf8"/><circle cx="102" cy="42" r="9" fill="#f43f5e"/><circle cx="134" cy="42" r="9" fill="#38bdf8"/></g>`,
+
+      // ===== EXPANSION 61..120 (60 NEW SCENES) =====
+      "diode-or-gate": `
+        <g transform="translate(28,206)"><line x1="12" y1="36" x2="148" y2="36" stroke="#cbd5e1" stroke-width="5"/><rect x="52" y="20" width="60" height="32" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/><rect x="96" y="20" width="10" height="32" fill="#e2e8f0"/><line x1="12" y1="96" x2="148" y2="96" stroke="#cbd5e1" stroke-width="5"/><rect x="52" y="80" width="60" height="32" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/><rect x="96" y="80" width="10" height="32" fill="#e2e8f0"/></g>
+        <g transform="translate(596,204)"><rect x="10" y="18" width="146" height="96" rx="20" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/><text x="83" y="76" text-anchor="middle" font-size="30" font-weight="900" fill="#fde047">A OR B</text></g>`,
+      "diode-and-gate": `
+        <g transform="translate(28,214)"><circle cx="48" cy="64" r="34" fill="#ef4444" stroke="#fecdd3" stroke-width="4"/><circle cx="126" cy="64" r="34" fill="#ef4444" stroke="#fecdd3" stroke-width="4"/><text x="87" y="22" text-anchor="middle" font-size="26" font-weight="900" fill="#fde047">A + B</text></g>
+        <g transform="translate(604,194)"><polygon points="74,10 108,94 74,80 40,94" fill="#f8fafc" stroke="#38bdf8" stroke-width="3.5"/><polygon points="74,86 94,136 54,136" fill="#f97316"/></g>`,
+      "skin-touch-pad": `
+        <g transform="translate(34,200)"><circle cx="80" cy="80" r="56" fill="#1e293b" stroke="#fbbf24" stroke-width="4.5"/><circle cx="80" cy="80" r="34" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="10 6"/><circle cx="80" cy="80" r="14" fill="#fde047"/></g>
+        <g transform="translate(602,204)"><path d="M 52 126 L 52 46 Q 52 24 72 24 Q 92 24 92 46 L 92 126 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="3.5"/><circle cx="72" cy="18" r="16" fill="none" stroke="#38bdf8" stroke-width="4"/></g>`,
+      "halo-hourglass": `
+        <g transform="translate(38,188)"><rect x="24" y="12" width="108" height="12" rx="6" fill="#d97706"/><polygon points="32,24 124,24 84,84 124,144 32,144 72,84" fill="#0ea5e9" fill-opacity="0.3" stroke="#bae6fd" stroke-width="3.5"/><polygon points="48,138 108,138 78,96" fill="#fde047"/><rect x="24" y="144" width="108" height="12" rx="6" fill="#d97706"/></g>
+        <g transform="translate(598,198)"><circle cx="80" cy="80" r="56" fill="#0f172a" stroke="#fde047" stroke-width="4"/><circle cx="80" cy="34" r="8" fill="#fde047"/><circle cx="120" cy="58" r="8" fill="#fde047"/><circle cx="120" cy="102" r="8" fill="#fde047"/><circle cx="80" cy="126" r="8" fill="#334155"/></g>`,
+      "guitar-tuner-440": `
+        <g transform="translate(42,186)"><path d="M 52 16 L 52 84 Q 52 114 78 114 Q 104 114 104 84 L 104 16" fill="none" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round"/><line x1="78" y1="114" x2="78" y2="160" stroke="#94a3b8" stroke-width="12" stroke-linecap="round"/></g>
+        <g transform="translate(596,208)"><rect x="8" y="18" width="152" height="92" rx="18" fill="#1e293b" stroke="#2dd4bf" stroke-width="3.5"/><text x="84" y="74" text-anchor="middle" font-size="28" font-weight="900" fill="#fde047">440 Hz</text></g>`,
+      "bike-turn-signal": `
+        <g transform="translate(28,214)"><polygon points="18,64 74,20 74,44 148,44 148,84 74,84 74,108" fill="#f59e0b" stroke="#fef08a" stroke-width="3.5"/></g>
+        <g transform="translate(598,214)"><polygon points="154,64 98,20 98,44 24,44 24,84 98,84 98,108" fill="#f59e0b" stroke="#fef08a" stroke-width="3.5"/></g>`,
+      "candle-flicker": `
+        <g transform="translate(46,190)"><rect x="44" y="74" width="56" height="82" rx="10" fill="#fef3c7" stroke="#fbbf24" stroke-width="3"/><path d="M 72 14 Q 98 46 72 70 Q 46 46 72 14 Z" fill="#f97316"/><path d="M 72 30 Q 86 48 72 64 Q 58 48 72 30 Z" fill="#fde047"/></g>
+        <g transform="translate(598,202)"><circle cx="78" cy="80" r="56" fill="#fb923c" fill-opacity="0.24" stroke="#fdba74" stroke-width="3.5"/><circle cx="78" cy="80" r="30" fill="#fde047"/></g>`,
+      "tally-clicker": `
+        <g transform="translate(34,196)"><circle cx="82" cy="86" r="58" fill="#0284c7" stroke="#bae6fd" stroke-width="4"/><rect x="44" y="64" width="76" height="40" rx="8" fill="#f8fafc"/><text x="82" y="93" text-anchor="middle" font-family="Consolas,monospace" font-size="27" font-weight="900" fill="#0f172a">0128</text><rect x="68" y="12" width="28" height="20" rx="6" fill="#fde047"/></g>
+        <g transform="translate(604,212)"><circle cx="72" cy="68" r="50" fill="#10b981" stroke="#bbf7d0" stroke-width="3.5"/><text x="72" y="79" text-anchor="middle" font-size="34" font-weight="900" fill="#ffffff">+1</text></g>`,
+      "battery-fuel-gauge": `
+        <g transform="translate(36,204)"><rect x="20" y="24" width="124" height="84" rx="14" fill="#1e293b" stroke="#34d399" stroke-width="4"/><rect x="144" y="48" width="14" height="36" rx="4" fill="#34d399"/><rect x="34" y="38" width="28" height="56" rx="5" fill="#22c55e"/><rect x="68" y="38" width="28" height="56" rx="5" fill="#22c55e"/><rect x="102" y="38" width="28" height="56" rx="5" fill="#fde047"/></g>
+        <g transform="translate(602,208)"><rect x="14" y="16" width="136" height="88" rx="16" fill="#0f172a" stroke="#fde047" stroke-width="3.5"/><text x="82" y="70" text-anchor="middle" font-size="28" font-weight="900" fill="#fde047">1.58 V</text></g>`,
+      "police-siren-fader": `
+        <g transform="translate(32,204)"><path d="M 30 112 L 44 46 Q 82 22 120 46 L 134 112 Z" fill="#ef4444" stroke="#fecdd3" stroke-width="3.5"/><rect x="18" y="112" width="128" height="22" rx="8" fill="#334155"/></g>
+        <g transform="translate(598,204)"><path d="M 30 112 L 44 46 Q 82 22 120 46 L 134 112 Z" fill="#2563eb" stroke="#bfdbfe" stroke-width="3.5"/><rect x="18" y="112" width="128" height="22" rx="8" fill="#334155"/></g>`,
+      "magic-8-ball": `
+        <g transform="translate(34,194)"><circle cx="82" cy="82" r="64" fill="#020617" stroke="#64748b" stroke-width="4"/><circle cx="82" cy="82" r="32" fill="#f8fafc"/><text x="82" y="93" text-anchor="middle" font-size="34" font-weight="900" fill="#0f172a">8</text></g>
+        <g transform="translate(596,204)"><polygon points="82,16 148,128 16,128" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="3.5"/><text x="82" y="110" text-anchor="middle" font-size="26" font-weight="900" fill="#fde047">YES!</text></g>`,
+      "knob-contrast-oled": `
+        <g transform="translate(34,200)"><circle cx="80" cy="80" r="54" fill="#0f172a" stroke="#fde047" stroke-width="4"/><path d="M 80 26 A 54 54 0 0 1 80 134 Z" fill="#fde047"/></g>
+        <g transform="translate(598,210)"><rect x="10" y="20" width="148" height="82" rx="14" fill="#f8fafc" stroke="#38bdf8" stroke-width="4"/><text x="84" y="71" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">INVERT!</text></g>`,
+      "door-ajar-reminder": `
+        <g transform="translate(36,188)"><rect x="22" y="10" width="112" height="152" rx="14" fill="#e0f2fe" stroke="#38bdf8" stroke-width="4"/><line x1="22" y1="74" x2="134" y2="74" stroke="#38bdf8" stroke-width="3.5"/><rect x="112" y="34" width="8" height="26" rx="4" fill="#0284c7"/><rect x="112" y="92" width="8" height="36" rx="4" fill="#0284c7"/></g>
+        <g transform="translate(602,206)"><circle cx="76" cy="76" r="52" fill="#f59e0b" stroke="#fef08a" stroke-width="4"/><text x="76" y="88" text-anchor="middle" font-size="28" font-weight="900" fill="#0f172a">10s!</text></g>`,
+      "servo-wiper": `
+        <g transform="translate(26,206)"><path d="M 16 118 A 74 74 0 0 1 164 118 Z" fill="#bae6fd" fill-opacity="0.35" stroke="#38bdf8" stroke-width="4"/><line x1="90" y1="118" x2="132" y2="54" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><circle cx="90" cy="118" r="10" fill="#fde047"/></g>
+        <g transform="translate(606,202)"><circle cx="44" cy="48" r="10" fill="#38bdf8"/><circle cx="96" cy="36" r="10" fill="#38bdf8"/><circle cx="68" cy="92" r="10" fill="#38bdf8"/><circle cx="116" cy="86" r="10" fill="#38bdf8"/></g>`,
+      "binary-led-clock": `
+        <g transform="translate(26,220)"><rect x="6" y="20" width="166" height="58" rx="12" fill="#020617" stroke="#38bdf8" stroke-width="3.5"/><text x="89" y="59" text-anchor="middle" font-family="Consolas,monospace" font-size="26" font-weight="900" fill="#34d399">10101100</text></g>
+        <g transform="translate(602,210)"><rect x="12" y="18" width="140" height="78" rx="16" fill="#1e293b" stroke="#fde047" stroke-width="3.5"/><text x="82" y="68" text-anchor="middle" font-size="30" font-weight="900" fill="#fde047">= 172</text></g>`,
+      "arcade-coin-box": `
+        <g transform="translate(32,194)"><rect x="16" y="12" width="132" height="148" rx="16" fill="#7c3aed" stroke="#fde047" stroke-width="4"/><rect x="34" y="32" width="96" height="54" rx="8" fill="#0f172a"/><text x="82" y="68" text-anchor="middle" font-size="26" font-weight="900" fill="#2dd4bf">1UP!</text><circle cx="64" cy="116" r="14" fill="#ef4444"/><circle cx="104" cy="116" r="14" fill="#fde047"/></g>
+        <g transform="translate(604,208)"><circle cx="74" cy="74" r="50" fill="#fde047" stroke="#f59e0b" stroke-width="4"/><rect x="68" y="48" width="12" height="52" rx="4" fill="#92400e"/></g>`,
+      "high-low-guess": `
+        <g transform="translate(34,200)"><rect x="14" y="14" width="132" height="128" rx="22" fill="#1e293b" stroke="#a855f7" stroke-width="4"/><text x="80" y="96" text-anchor="middle" font-size="48" font-weight="900" fill="#fde047">?</text></g>
+        <g transform="translate(604,198)"><polygon points="74,14 118,64 30,64" fill="#22c55e"/><polygon points="74,142 118,92 30,92" fill="#fb7185"/></g>`,
+      "desk-fan-cooler": `
+        <g transform="translate(34,194)"><circle cx="82" cy="82" r="62" fill="none" stroke="#bae6fd" stroke-width="4"/><ellipse cx="82" cy="42" rx="18" ry="32" fill="#38bdf8"/><ellipse cx="116" cy="102" rx="32" ry="18" fill="#38bdf8" transform="rotate(30 116 102)"/><ellipse cx="48" cy="102" rx="32" ry="18" fill="#38bdf8" transform="rotate(-30 48 102)"/><circle cx="82" cy="82" r="14" fill="#fde047"/></g>
+        <g transform="translate(602,216)"><path d="M 12 34 Q 56 14 96 34 T 156 34" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round"/><path d="M 12 68 Q 56 48 96 68 T 156 68" fill="none" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/></g>`,
+      "ir-touchless-switch": `
+        <g transform="translate(34,204)"><path d="M 38 118 L 38 48 Q 38 30 52 30 Q 66 30 66 48 L 66 34 Q 66 20 80 20 Q 94 20 94 34 L 94 48 Q 94 34 108 34 Q 122 34 122 48 L 122 118 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="3.5"/></g>
+        <g transform="translate(602,196)"><circle cx="76" cy="72" r="46" fill="#fde047" stroke="#fef08a" stroke-width="4"/><rect x="58" y="118" width="36" height="22" rx="6" fill="#94a3b8"/></g>`,
+      "ohm-meter-oled": `
+        <g transform="translate(28,220)"><line x1="8" y1="48" x2="168" y2="48" stroke="#cbd5e1" stroke-width="6"/><rect x="42" y="28" width="92" height="40" rx="14" fill="#fde68a" stroke="#d97706" stroke-width="3.5"/><rect x="60" y="28" width="10" height="40" fill="#dc2626"/><rect x="82" y="28" width="10" height="40" fill="#dc2626"/><rect x="104" y="28" width="10" height="40" fill="#78350f"/></g>
+        <g transform="translate(598,208)"><rect x="10" y="16" width="148" height="88" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/><text x="84" y="70" text-anchor="middle" font-size="28" font-weight="900" fill="#fde047">2.2 kΩ</text></g>`,
+      "oled-snake": `
+        <g transform="translate(28,202)"><rect x="8" y="14" width="160" height="114" rx="14" fill="#020617" stroke="#22c55e" stroke-width="4"/><polyline points="30,96 30,56 76,56 76,34 116,34" fill="none" stroke="#4ade80" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="34" r="9" fill="#ef4444"/></g>
+        <g transform="translate(606,212)"><rect x="14" y="84" width="124" height="36" rx="10" fill="#1e293b"/><rect x="66" y="46" width="20" height="40" fill="#94a3b8"/><ellipse cx="76" cy="40" rx="42" ry="20" fill="#22c55e" stroke="#bbf7d0" stroke-width="3"/></g>`,
+      "oled-breakout": `
+        <g transform="translate(28,200)"><rect x="8" y="14" width="160" height="116" rx="14" fill="#020617" stroke="#38bdf8" stroke-width="4"/><g fill="#f43f5e"><rect x="22" y="28" width="34" height="12" rx="3"/><rect x="62" y="28" width="34" height="12" rx="3" fill="#fde047"/><rect x="102" y="28" width="34" height="12" rx="3" fill="#2dd4bf"/></g><circle cx="84" cy="74" r="8" fill="#ffffff"/><rect x="56" y="108" width="56" height="10" rx="5" fill="#38bdf8"/></g>
+        <g transform="translate(598,224)"><rect x="10" y="20" width="148" height="48" rx="12" fill="#be123c" stroke="#fda4af" stroke-width="3"/><rect x="78" y="6" width="26" height="76" rx="7" fill="#ffffff" stroke="#fde047" stroke-width="3"/></g>`,
+      "flappy-arcade": `
+        <g transform="translate(28,200)"><rect x="8" y="14" width="160" height="116" rx="14" fill="#082f49" stroke="#38bdf8" stroke-width="4"/><rect x="106" y="14" width="26" height="38" fill="#22c55e"/><rect x="106" y="88" width="26" height="42" fill="#22c55e"/><circle cx="56" cy="68" r="16" fill="#fde047"/><polygon points="72,68 84,63 84,73" fill="#f97316"/></g>
+        <g transform="translate(604,214)"><ellipse cx="74" cy="108" rx="64" ry="20" fill="#1e293b"/><ellipse cx="74" cy="80" rx="48" ry="30" fill="#f43f5e" stroke="#ffe4e6" stroke-width="3.5"/></g>`,
+      "dino-runner": `
+        <g transform="translate(28,202)"><rect x="8" y="14" width="160" height="112" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="4"/><rect x="34" y="54" width="28" height="44" rx="6" fill="#0f172a"/><rect x="46" y="42" width="24" height="20" rx="4" fill="#0f172a"/><rect x="116" y="66" width="16" height="34" rx="4" fill="#16a34a"/><line x1="16" y1="100" x2="156" y2="100" stroke="#475569" stroke-width="4"/></g>
+        <g transform="translate(604,210)"><circle cx="74" cy="70" r="48" fill="#22c55e" stroke="#bbf7d0" stroke-width="4"/><text x="74" y="80" text-anchor="middle" font-size="27" font-weight="900" fill="#ffffff">JUMP!</text></g>`,
+      "morse-decoder": `
+        <g transform="translate(30,212)"><rect x="8" y="18" width="156" height="86" rx="16" fill="#0f172a" stroke="#fde047" stroke-width="3.5"/><text x="86" y="72" text-anchor="middle" font-family="Consolas,monospace" font-size="28" font-weight="900" fill="#fde047">· — → A</text></g>
+        <g transform="translate(604,208)"><rect x="12" y="18" width="138" height="86" rx="16" fill="#0284c7" stroke="#bae6fd" stroke-width="3.5"/><text x="81" y="72" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff">HELLO</text></g>`,
+      "servo-winch-crane": `
+        <g transform="translate(32,186)"><rect x="24" y="16" width="18" height="148" fill="#f59e0b"/><line x1="24" y1="24" x2="138" y2="24" stroke="#fbbf24" stroke-width="14" stroke-linecap="round"/><line x1="124" y1="24" x2="124" y2="102" stroke="#e2e8f0" stroke-width="4"/><rect x="102" y="102" width="44" height="38" rx="6" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/></g>
+        <g transform="translate(604,208)"><circle cx="74" cy="74" r="50" fill="#2563eb" stroke="#93c5fd" stroke-width="4"/><circle cx="74" cy="74" r="22" fill="#fde047"/></g>`,
+      "sunrise-alarm": `
+        <g transform="translate(28,206)"><path d="M 22 106 A 62 62 0 0 1 146 106 Z" fill="#fde047" stroke="#fb923c" stroke-width="5"/><line x1="8" y1="108" x2="160" y2="108" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/></g>
+        <g transform="translate(602,204)"><circle cx="76" cy="78" r="54" fill="#1e293b" stroke="#fde047" stroke-width="4"/><text x="76" y="88" text-anchor="middle" font-size="27" font-weight="900" fill="#fde047">06:30</text></g>`,
+      "tap-bpm-finder": `
+        <g transform="translate(32,210)"><ellipse cx="82" cy="112" rx="68" ry="22" fill="#1e293b"/><ellipse cx="82" cy="82" rx="52" ry="32" fill="#38bdf8" stroke="#e0f2fe" stroke-width="4"/><text x="82" y="91" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">TAP!</text></g>
+        <g transform="translate(600,206)"><rect x="10" y="18" width="146" height="88" rx="18" fill="#0f172a" stroke="#a855f7" stroke-width="4"/><text x="83" y="72" text-anchor="middle" font-size="27" font-weight="900" fill="#fde047">128 BPM</text></g>`,
+      "sonar-bat-goggles": `
+        <g transform="translate(28,208)"><path d="M 84 48 Q 116 16 154 38 Q 128 68 144 96 Q 106 82 84 102 Q 62 82 24 96 Q 40 68 14 38 Q 52 16 84 48 Z" fill="#6366f1" stroke="#c7d2fe" stroke-width="3.5"/></g>
+        <g transform="translate(598,204)"><path d="M 24 44 A 52 52 0 0 1 24 116" fill="none" stroke="#fde047" stroke-width="6"/><path d="M 52 54 A 36 36 0 0 1 52 106" fill="none" stroke="#2dd4bf" stroke-width="6"/><rect x="108" y="24" width="28" height="112" rx="6" fill="#cbd5e1"/></g>`,
+      "keypad-music-tracker": `
+        <g transform="translate(32,196)"><rect x="14" y="12" width="132" height="136" rx="16" fill="#1e293b" stroke="#ec4899" stroke-width="3.5"/><g fill="#38bdf8"><rect x="30" y="28" width="26" height="24" rx="4"/><rect x="67" y="28" width="26" height="24" rx="4" fill="#fde047"/><rect x="104" y="28" width="26" height="24" rx="4"/><rect x="30" y="64" width="26" height="24" rx="4" fill="#ec4899"/><rect x="67" y="64" width="26" height="24" rx="4"/><rect x="104" y="64" width="26" height="24" rx="4" fill="#22c55e"/></g><circle cx="80" cy="120" r="14" fill="#ef4444"/></g>
+        <g transform="translate(604,204)"><text x="46" y="66" font-size="44" font-weight="900" fill="#fde047">♪</text><text x="98" y="102" font-size="44" font-weight="900" fill="#2dd4bf">♫</text></g>`,
+      "color-code-quiz": `
+        <g transform="translate(26,216)"><rect x="10" y="26" width="156" height="46" rx="14" fill="#fde68a" stroke="#d97706" stroke-width="3.5"/><rect x="36" y="26" width="16" height="46" fill="#78350f"/><rect x="68" y="26" width="16" height="46" fill="#0f172a"/><rect x="100" y="26" width="16" height="46" fill="#ef4444"/><rect x="132" y="26" width="10" height="46" fill="#eab308"/></g>
+        <g transform="translate(602,208)"><rect x="12" y="18" width="142" height="84" rx="18" fill="#10b981" stroke="#bbf7d0" stroke-width="3.5"/><text x="83" y="70" text-anchor="middle" font-size="27" font-weight="900" fill="#ffffff">1000 Ω?</text></g>`,
+      "tilt-maze-ball": `
+        <g transform="translate(28,198)"><rect x="10" y="12" width="156" height="122" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/><line x1="54" y1="12" x2="54" y2="92" stroke="#38bdf8" stroke-width="6"/><line x1="112" y1="52" x2="112" y2="134" stroke="#38bdf8" stroke-width="6"/><circle cx="32" cy="40" r="10" fill="#fde047"/><circle cx="140" cy="108" r="11" fill="none" stroke="#22c55e" stroke-width="4"/></g>
+        <g transform="translate(606,208)"><circle cx="72" cy="72" r="50" fill="#1e293b" stroke="#22c55e" stroke-width="4"/><text x="72" y="82" text-anchor="middle" font-size="27" font-weight="900" fill="#fde047">GOAL!</text></g>`,
+      "smart-coaster": `
+        <g transform="translate(36,192)"><ellipse cx="80" cy="136" rx="68" ry="20" fill="#0284c7" stroke="#7dd3fc" stroke-width="4"/><path d="M 42 42 L 50 128 Q 80 140 110 128 L 118 42 Z" fill="#bae6fd" fill-opacity="0.65" stroke="#ffffff" stroke-width="3.5"/></g>
+        <g transform="translate(604,206)"><path d="M 74 18 Q 116 74 74 118 Q 32 74 74 18 Z" fill="#38bdf8" stroke="#bae6fd" stroke-width="3.5"/></g>`,
+      "candela-photometer": `
+        <g transform="translate(26,214)"><rect x="10" y="38" width="84" height="36" rx="8" fill="#334155" stroke="#94a3b8" stroke-width="3"/><polygon points="94,32 114,22 114,90 94,80" fill="#fde047"/><polygon points="114,22 170,4 170,108 114,90" fill="#fef08a" fill-opacity="0.35"/></g>
+        <g transform="translate(602,206)"><rect x="12" y="16" width="142" height="90" rx="18" fill="#0f172a" stroke="#fde047" stroke-width="4"/><text x="83" y="71" text-anchor="middle" font-size="28" font-weight="900" fill="#fde047">99% LUX</text></g>`,
+      "servo-catapult": `
+        <g transform="translate(28,202)"><rect x="16" y="108" width="136" height="22" rx="6" fill="#78350f"/><line x1="42" y1="108" x2="128" y2="38" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/><circle cx="132" cy="24" r="16" fill="#f8fafc" stroke="#38bdf8" stroke-width="3"/></g>
+        <g transform="translate(602,206)"><circle cx="76" cy="76" r="52" fill="#e11d48" stroke="#fecdd3" stroke-width="4"/><text x="76" y="87" text-anchor="middle" font-size="27" font-weight="900" fill="#ffffff">3..2..1</text></g>`,
+      "dual-zone-therm": `
+        <g transform="translate(30,204)"><rect x="12" y="24" width="64" height="84" rx="12" fill="#10b981" stroke="#bbf7d0" stroke-width="3.5"/><rect x="92" y="24" width="64" height="84" rx="12" fill="#0284c7" stroke="#bae6fd" stroke-width="3.5"/><text x="44" y="76" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">T1</text><text x="124" y="76" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">T2</text></g>
+        <g transform="translate(602,208)"><rect x="12" y="18" width="142" height="84" rx="16" fill="#1e293b" stroke="#fbbf24" stroke-width="3.5"/><text x="83" y="70" text-anchor="middle" font-size="28" font-weight="900" fill="#fde047">ΔT 18°C</text></g>`,
+      "pir-people-logger": `
+        <g transform="translate(36,198)"><circle cx="80" cy="36" r="20" fill="#38bdf8"/><path d="M 46 126 L 54 68 L 106 68 L 114 126 Z" fill="#0284c7"/></g>
+        <g transform="translate(598,198)"><rect x="12" y="16" width="146" height="108" rx="14" fill="#020617" stroke="#34d399" stroke-width="3.5"/><rect x="28" y="78" width="20" height="34" fill="#22c55e"/><rect x="58" y="52" width="20" height="60" fill="#fde047"/><rect x="88" y="34" width="20" height="78" fill="#fb7185"/><rect x="118" y="64" width="20" height="48" fill="#38bdf8"/></g>`,
+      "joystick-lock-combo": `
+        <g transform="translate(28,212)"><rect x="8" y="18" width="160" height="82" rx="16" fill="#1e1b4b" stroke="#a855f7" stroke-width="3.5"/><text x="88" y="70" text-anchor="middle" font-size="28" font-weight="900" fill="#fde047">↑ ↑ ↓ ↓</text></g>
+        <g transform="translate(608,200)"><rect x="20" y="64" width="104" height="80" rx="16" fill="#10b981" stroke="#bbf7d0" stroke-width="3.5"/><path d="M 44 64 L 44 34 A 28 28 0 0 1 100 34" fill="none" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round"/></g>`,
+      "audio-vu-spectrum": `
+        <g transform="translate(30,194)"><rect x="18" y="88" width="22" height="54" rx="5" fill="#22c55e"/><rect x="48" y="58" width="22" height="84" rx="5" fill="#fde047"/><rect x="78" y="24" width="22" height="118" rx="5" fill="#f43f5e"/><rect x="108" y="46" width="22" height="96" rx="5" fill="#a855f7"/><rect x="138" y="74" width="22" height="68" rx="5" fill="#38bdf8"/></g>
+        <g transform="translate(602,202)"><circle cx="76" cy="76" r="54" fill="#1e293b" stroke="#ec4899" stroke-width="4"/><circle cx="76" cy="76" r="24" fill="#fde047"/></g>`,
+      "stopwatch-gate-pair": `
+        <g transform="translate(32,210)"><ellipse cx="78" cy="96" rx="64" ry="20" fill="#1e293b"/><ellipse cx="78" cy="68" rx="48" ry="28" fill="#22c55e" stroke="#bbf7d0" stroke-width="3.5"/><text x="78" y="77" text-anchor="middle" font-size="25" font-weight="900" fill="#052e16">START</text></g>
+        <g transform="translate(596,198)"><rect x="16" y="18" width="18" height="118" fill="#cbd5e1"/><rect x="132" y="18" width="18" height="118" fill="#cbd5e1"/><line x1="34" y1="88" x2="132" y2="88" stroke="#f43f5e" stroke-width="6" stroke-dasharray="8 6"/></g>`,
+      "photovore-rover": `
+        <g transform="translate(30,204)"><circle cx="54" cy="48" r="28" fill="#fde047" stroke="#f59e0b" stroke-width="4"/><polygon points="84,54 156,74 156,114 84,74" fill="#fef08a" fill-opacity="0.35"/></g>
+        <g transform="translate(598,210)"><rect x="24" y="34" width="118" height="74" rx="18" fill="#f59e0b" stroke="#fef08a" stroke-width="3.5"/><ellipse cx="22" cy="71" rx="12" ry="34" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/><ellipse cx="144" cy="71" rx="12" ry="34" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/></g>`,
+      "line-follower-bot": `
+        <g transform="translate(28,210)"><path d="M 12 114 Q 64 24 114 78 T 166 28" fill="none" stroke="#0f172a" stroke-width="18" stroke-linecap="round"/><path d="M 12 114 Q 64 24 114 78 T 166 28" fill="none" stroke="#fde047" stroke-width="4" stroke-dasharray="10 8"/></g>
+        <g transform="translate(598,210)"><rect x="24" y="32" width="118" height="76" rx="18" fill="#0284c7" stroke="#bae6fd" stroke-width="3.5"/><circle cx="83" cy="32" r="12" fill="#f43f5e"/></g>`,
+      "ultrasonic-air-harp": `
+        <g transform="translate(34,192)"><path d="M 28 140 L 28 24 Q 94 16 138 56 L 138 140 Z" fill="none" stroke="#fbbf24" stroke-width="8" stroke-linejoin="round"/><g stroke="#38bdf8" stroke-width="3.5"><line x1="52" y1="26" x2="52" y2="136"/><line x1="74" y1="30" x2="74" y2="136"/><line x1="96" y1="38" x2="96" y2="136"/><line x1="118" y1="48" x2="118" y2="136"/></g></g>
+        <g transform="translate(604,204)"><text x="44" y="68" font-size="42" font-weight="900" fill="#fde047">♪</text><text x="96" y="106" font-size="42" font-weight="900" fill="#fb7185">♫</text></g>`,
+      "two-factor-vault": `
+        <g transform="translate(30,196)"><rect x="12" y="12" width="140" height="140" rx="22" fill="#1e293b" stroke="#fde047" stroke-width="4"/><text x="82" y="68" text-anchor="middle" font-size="26" font-weight="900" fill="#38bdf8">1: PIN</text><text x="82" y="114" text-anchor="middle" font-size="25" font-weight="900" fill="#fde047">2: KNOCK</text></g>
+        <g transform="translate(606,202)"><path d="M 72 14 L 132 38 L 132 86 Q 132 130 72 148 Q 12 130 12 86 L 12 38 Z" fill="#7c3aed" stroke="#fde047" stroke-width="4"/><text x="72" y="92" text-anchor="middle" font-size="28" font-weight="900" fill="#ffffff">2FA</text></g>`,
+      "mp3-queue-caller": `
+        <g transform="translate(28,202)"><rect x="10" y="16" width="156" height="104" rx="16" fill="#0f172a" stroke="#22c55e" stroke-width="4"/><text x="88" y="56" text-anchor="middle" font-size="25" font-weight="900" fill="#86efac">QUEUE</text><text x="88" y="98" text-anchor="middle" font-family="Consolas,monospace" font-size="34" font-weight="900" fill="#fde047">A-042</text></g>
+        <g transform="translate(602,202)"><circle cx="76" cy="78" r="54" fill="#1d4ed8" stroke="#93c5fd" stroke-width="4"/><circle cx="76" cy="78" r="22" fill="#020617"/><text x="124" y="30" font-size="32" font-weight="900" fill="#fde047">♪</text></g>`,
+      "r2r-dac-synth": `
+        <g transform="translate(26,204)"><rect x="8" y="14" width="164" height="112" rx="14" fill="#020617" stroke="#f59e0b" stroke-width="3.5"/><polyline points="20,106 38,106 38,86 56,86 56,66 74,66 74,46 92,46 92,28 110,28 110,66 128,66 128,106 154,106" fill="none" stroke="#fde047" stroke-width="4.5"/></g>
+        <g transform="translate(602,210)"><rect x="12" y="18" width="142" height="84" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="3.5"/><text x="83" y="70" text-anchor="middle" font-size="27" font-weight="900" fill="#fde047">R-2R DAC</text></g>`,
+      "rf-interference-guard": `
+        <g transform="translate(28,200)"><rect x="10" y="16" width="156" height="108" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="3.5"/><rect x="30" y="44" width="26" height="64" fill="#ef4444"/><rect x="75" y="84" width="26" height="24" fill="#22c55e"/><rect x="120" y="54" width="26" height="54" fill="#f59e0b"/></g>
+        <g transform="translate(602,208)"><rect x="12" y="18" width="142" height="84" rx="18" fill="#10b981" stroke="#fef08a" stroke-width="4"/><text x="83" y="70" text-anchor="middle" font-size="27" font-weight="900" fill="#ffffff">CH 06 ✓</text></g>`,
+      "pid-distance-keeper": `
+        <g transform="translate(28,212)"><rect x="20" y="30" width="112" height="72" rx="16" fill="#10b981" stroke="#bbf7d0" stroke-width="3.5"/><ellipse cx="18" cy="66" rx="11" ry="30" fill="#0f172a" stroke="#fde047" stroke-width="3"/><ellipse cx="134" cy="66" rx="11" ry="30" fill="#0f172a" stroke="#fde047" stroke-width="3"/></g>
+        <g transform="translate(592,216)"><line x1="6" y1="56" x2="112" y2="56" stroke="#fde047" stroke-width="6" stroke-dasharray="8 6"/><rect x="118" y="18" width="38" height="78" rx="10" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/><text x="58" y="38" text-anchor="middle" font-size="25" font-weight="900" fill="#fde047">20 cm</text></g>`,
+      "oled-space-invaders": `
+        <g transform="translate(28,200)"><rect x="8" y="14" width="160" height="114" rx="14" fill="#020617" stroke="#a855f7" stroke-width="4"/><rect x="34" y="30" width="22" height="16" rx="3" fill="#2dd4bf"/><rect x="76" y="30" width="22" height="16" rx="3" fill="#fb7185"/><rect x="118" y="30" width="22" height="16" rx="3" fill="#fde047"/><line x1="87" y1="62" x2="87" y2="86" stroke="#fde047" stroke-width="4"/><polygon points="87,94 104,116 70,116" fill="#38bdf8"/></g>
+        <g transform="translate(604,210)"><circle cx="74" cy="72" r="50" fill="#e11d48" stroke="#fecdd3" stroke-width="4"/><text x="74" y="82" text-anchor="middle" font-size="26" font-weight="900" fill="#ffffff">FIRE!</text></g>`,
+      "morse-transceiver-uart": `
+        <g transform="translate(26,216)"><rect x="8" y="20" width="152" height="74" rx="12" fill="#10b981" stroke="#bbf7d0" stroke-width="3.5"/><text x="84" y="67" text-anchor="middle" font-size="26" font-weight="900" fill="#ffffff">· · ·  TX</text></g>
+        <g transform="translate(596,216)"><rect x="8" y="20" width="158" height="74" rx="12" fill="#2563eb" stroke="#93c5fd" stroke-width="3.5"/><text x="87" y="67" text-anchor="middle" font-size="26" font-weight="900" fill="#fde047">RX: SOS</text></g>`,
+      "smart-drawbridge": `
+        <g transform="translate(26,204)"><rect x="12" y="76" width="38" height="62" fill="#475569"/><line x1="48" y1="80" x2="132" y2="24" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/><line x1="48" y1="24" x2="132" y2="24" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 4"/></g>
+        <g transform="translate(598,216)"><polygon points="16,66 150,66 128,102 38,102" fill="#0284c7" stroke="#bae6fd" stroke-width="3.5"/><polygon points="82,18 82,62 122,56" fill="#fde047"/></g>`,
+      "multi-track-looper": `
+        <g transform="translate(32,194)"><circle cx="82" cy="82" r="64" fill="none" stroke="#ec4899" stroke-width="10" stroke-dasharray="22 10"/><circle cx="82" cy="82" r="40" fill="none" stroke="#38bdf8" stroke-width="10" stroke-dasharray="16 8"/><circle cx="82" cy="82" r="14" fill="#fde047"/></g>
+        <g transform="translate(600,208)"><rect x="10" y="18" width="146" height="84" rx="16" fill="#1e1b4b" stroke="#a855f7" stroke-width="3.5"/><text x="83" y="70" text-anchor="middle" font-size="27" font-weight="900" fill="#fde047">2 TRACKS</text></g>`,
+      "thermal-runaway-breaker": `
+        <g transform="translate(34,194)"><rect x="20" y="12" width="118" height="146" rx="16" fill="#334155" stroke="#ef4444" stroke-width="4"/><rect x="56" y="48" width="46" height="72" rx="8" fill="#0f172a"/><rect x="62" y="84" width="34" height="30" rx="5" fill="#ef4444"/></g>
+        <g transform="translate(602,204)"><polygon points="76,12 146,132 6,132" fill="#ef4444" stroke="#fde047" stroke-width="4"/><text x="76" y="116" text-anchor="middle" font-size="28" font-weight="900" fill="#ffffff">TRIP!</text></g>`,
+      "solar-dual-axis-sim": `
+        <g transform="translate(28,200)"><g transform="rotate(-18 86 72)"><rect x="20" y="34" width="132" height="68" rx="8" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="3.5"/><line x1="64" y1="34" x2="64" y2="102" stroke="#93c5fd" stroke-width="2"/><line x1="108" y1="34" x2="108" y2="102" stroke="#93c5fd" stroke-width="2"/><line x1="20" y1="68" x2="152" y2="68" stroke="#93c5fd" stroke-width="2"/></g><rect x="76" y="100" width="20" height="44" fill="#94a3b8"/></g>
+        <g transform="translate(606,198)"><circle cx="74" cy="74" r="44" fill="#fde047" stroke="#f59e0b" stroke-width="4.5"/></g>`,
+      "pio-neopixel-prism": `
+        <g transform="translate(32,198)"><polygon points="82,16 148,132 16,132" fill="#e0f2fe" fill-opacity="0.25" stroke="#ffffff" stroke-width="4"/><line x1="126" y1="66" x2="170" y2="48" stroke="#ef4444" stroke-width="6"/><line x1="130" y1="78" x2="170" y2="78" stroke="#fde047" stroke-width="6"/><line x1="134" y1="90" x2="170" y2="108" stroke="#38bdf8" stroke-width="6"/></g>
+        <g transform="translate(600,208)"><rect x="10" y="18" width="146" height="84" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="4"/><text x="83" y="70" text-anchor="middle" font-size="27" font-weight="900" fill="#fde047">PIO ASM</text></g>`,
+      "smart-vending-machine": `
+        <g transform="translate(34,186)"><rect x="16" y="8" width="126" height="160" rx="16" fill="#e11d48" stroke="#fde047" stroke-width="4"/><rect x="30" y="24" width="72" height="86" rx="8" fill="#0f172a" stroke="#7dd3fc" stroke-width="2.5"/><rect x="40" y="40" width="20" height="24" rx="4" fill="#fde047"/><rect x="70" y="40" width="20" height="24" rx="4" fill="#34d399"/><rect x="30" y="124" width="96" height="26" rx="6" fill="#1e293b"/></g>
+        <g transform="translate(604,208)"><circle cx="74" cy="74" r="50" fill="#fde047" stroke="#f59e0b" stroke-width="4"/><text x="74" y="84" text-anchor="middle" font-size="28" font-weight="900" fill="#92400e">A1 ✓</text></g>`,
+      "talking-game-master": `
+        <g transform="translate(34,194)"><rect x="56" y="20" width="44" height="72" rx="22" fill="#cbd5e1" stroke="#38bdf8" stroke-width="3.5"/><path d="M 40 66 A 38 38 0 0 0 116 66" fill="none" stroke="#fde047" stroke-width="6"/><line x1="78" y1="104" x2="78" y2="144" stroke="#fde047" stroke-width="7"/><line x1="50" y1="144" x2="106" y2="144" stroke="#fde047" stroke-width="7"/></g>
+        <g transform="translate(598,204)"><g><circle cx="44" cy="48" r="24" fill="#ef4444"/><circle cx="112" cy="48" r="24" fill="#38bdf8"/><circle cx="44" cy="108" r="24" fill="#22c55e"/><circle cx="112" cy="108" r="24" fill="#fde047"/></g></g>`,
+      "data-packet-crc-lab": `
+        <g transform="translate(26,210)"><rect x="8" y="20" width="162" height="76" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="3.5"/><text x="89" y="68" text-anchor="middle" font-family="Consolas,monospace" font-size="25" font-weight="900" fill="#7dd3fc">[DATA|CRC]</text></g>
+        <g transform="translate(604,206)"><circle cx="74" cy="72" r="50" fill="#10b981" stroke="#bbf7d0" stroke-width="4"/><polyline points="48,72 68,92 102,52" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+      "autonomous-delivery-bot": `
+        <g transform="translate(28,206)"><rect x="24" y="48" width="122" height="64" rx="16" fill="#0284c7" stroke="#bae6fd" stroke-width="3.5"/><rect x="52" y="12" width="66" height="40" rx="8" fill="#f59e0b" stroke="#fef08a" stroke-width="3"/><ellipse cx="46" cy="116" rx="18" ry="18" fill="#0f172a" stroke="#fde047" stroke-width="3"/><ellipse cx="124" cy="116" rx="18" ry="18" fill="#0f172a" stroke="#fde047" stroke-width="3"/></g>
+        <g transform="translate(606,198)"><path d="M 72 16 Q 116 16 116 58 Q 116 96 72 138 Q 28 96 28 58 Q 28 16 72 16 Z" fill="#ef4444" stroke="#ffffff" stroke-width="3.5"/><circle cx="72" cy="58" r="16" fill="#fde047"/></g>`,
+      "maker-master-console": `
+        <g transform="translate(30,194)"><circle cx="84" cy="82" r="62" fill="#1e1b4b" stroke="#fde047" stroke-width="5"/><polygon points="84,32 98,64 132,68 106,92 114,126 84,108 54,126 62,92 36,68 70,64" fill="#fde047"/></g>
+        <g transform="translate(596,206)"><rect x="8" y="18" width="154" height="88" rx="18" fill="#0f172a" stroke="#34d399" stroke-width="4"/><text x="85" y="72" text-anchor="middle" font-size="27" font-weight="900" fill="#fde047">#120 OS!</text></g>`
     };
 
     return scenes[theme] || scenes["arcade-lamp"];

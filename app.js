@@ -1,12 +1,12 @@
 /* ==========================================================================
    Maker Coding Lab — 3-Level Playful Giant-Illustrated Storybook App
-   60 Complete Globally-Inspired STEM Projects:
-     - Beginner     : 20 Projects (B-01 .. B-20)
-     - Intermediate : 20 Projects (I-01 .. I-20, including Pop-Up Monster!)
-     - Complex      : 20 Projects (C-01 .. C-20)
+   120 Complete Globally-Inspired STEM Projects:
+     - Beginner     : 40 Projects (B-01 .. B-40)
+     - Intermediate : 40 Projects (I-01 .. I-40, including Pop-Up Monster!)
+     - Complex      : 40 Projects (C-01 .. C-40)
    Flow:
      Screen 1 (#home)          -> 3 Big Playful Level Buttons
-     Screen 2 (#level/<Level>) -> 20-Project Cover Art Gallery (Hero Cover + Title)
+     Screen 2 (#level/<Level>) -> 40-Project Cover Art Gallery (Hero Cover + Title)
      Screen 3 (#project/<ID>)  -> Full Airy White Giant-Illustrated Storybook Page
    ========================================================================== */
 
@@ -37,7 +37,7 @@
       titleTh: "เริ่มต้นสร้างพื้นฐานวงจรและโค้ด",
       descEn: "Master buttons, dials, light sensors, OLED faces, musical notes, and multimeter basics!",
       descTh: "สนุกกับการต่อเซนเซอร์ ปุ่มกด เสียงดนตรี ไฟสีรุ้ง และหน้าจอ OLED ทีละก้าวอย่างมั่นใจ!",
-      ctaEn: "Explore 20 Beginner Projects →"
+      ctaEn: "Explore 40 Beginner Projects →"
     },
     Intermediate: {
       key: "Intermediate",
@@ -49,7 +49,7 @@
       titleTh: "ผสมผสานหลายโมดูล เกม และกลไกป๊อปอัป",
       descEn: "Build Pop-Up Monster, 2-player reflex duels, joystick space games, PIN vaults & sonar tools!",
       descTh: "ประดิษฐ์เจ้ามอนสเตอร์ป๊อปอัป เกมดวลความไว ตลับเมตรโซนาร์ ตู้เซฟรหัสลับ และแล็บพลังงานคู่!",
-      ctaEn: "Explore 20 Intermediate Projects →"
+      ctaEn: "Explore 40 Intermediate Projects →"
     },
     Complex: {
       key: "Complex",
@@ -61,7 +61,7 @@
       titleTh: "ระบบหุ่นยนต์ เรดาร์ สโคป และสองสมองกล",
       descEn: "Engineer 2-wheel rovers, 2.4 GHz RF spectrum scanners, OLED oscilloscopes, MP3 jukeboxes & DJ sequencers!",
       descTh: "สร้างหุ่นยนต์รถสำรวจ สแกนคลื่น Wi-Fi 2.4 GHz ออสซิลโลสโคป ตู้เพลง MP3 และเครื่องสร้างบีตดีเจ!",
-      ctaEn: "Explore 20 Complex Projects →"
+      ctaEn: "Explore 40 Complex Projects →"
     }
   };
 
