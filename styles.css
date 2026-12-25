@@ -1,33 +1,21 @@
 /* ==========================================================================
-   Maker Coding Lab — Responsive Mobile/Tablet/Desktop Interactive Web App
-   Strict Readability & Dual-Language Focus Design:
-     - English = Deep Ink Navy (#0f172a) + Warm Yellow Highlights (#fef08a)
-     - Thai    = Rich Ocean Teal (#0f766e) + Soft Mint Highlights (#ccfbf1)
-     - Large, eye-friendly typography & 48px+ touch targets on phone & tablet
+   Pop-Up Monster • Playful Giant-Illustrated Storybook Web Edition
+   Matches the approved cute 14-page SparkFun-inspired PDF aesthetic 100%:
+     - Airy, bright white storybook pages (zero cramped grey dashboard boxes!)
+     - Giant full-width 3D/vector isometric illustrations & cute Bit-Bot buddy
+     - Large >= 18pt-feel readable typography everywhere on phone, tablet & PC
+     - Dual-color language focus:
+         English = Deep Ink Navy (#0f172a) + Warm Yellow Highlights (#fef08a)
+         Thai    = Rich Ocean Teal (#0f766e) + Soft Mint Highlights (#ccfbf1)
    ========================================================================== */
 
 :root {
-  --bg: #f1f5f9;
-  --surface: #ffffff;
   --ink-en: #0f172a;
   --ink-th: #0f766e;
-  --muted: #64748b;
-  --border: #cbd5e1;
-  --sky: #0284c7;
-  --sky-soft: #e0f2fe;
-  --rose: #e11d48;
-  --rose-soft: #ffe4e6;
-  --amber: #d97706;
-  --amber-soft: #fef3c7;
-  --emerald: #059669;
-  --emerald-soft: #d1fae5;
   --hl-en: #fef08a;
   --hl-th: #ccfbf1;
-  --code-bg: #0b1528;
-  --radius-xl: 22px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10);
+  --page-bg: #f8fafc;
+  --book-bg: #ffffff;
 }
 
 * {
@@ -42,936 +30,782 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background: var(--page-bg);
   color: var(--ink-en);
   font-family: 'Segoe UI', system-ui, -apple-system, 'Leelawadee UI', Tahoma, sans-serif;
-  font-size: 19px;
-  line-height: 1.5;
-  padding-bottom: 56px;
+  font-size: 22px;
+  line-height: 1.45;
+  padding-bottom: 72px;
 }
 
 /* ===== Language Focus Modes ===== */
-body.lang-en-only .th,
-body.lang-en-only .th-inline {
+body.lang-en-only .th {
   display: none !important;
 }
-
-body.lang-th-focus .en-body {
+body.lang-th-focus .en {
+  font-size: 0.9em;
   opacity: 0.72;
-  font-size: 0.92em;
 }
 
-.en, .en-body {
-  color: var(--ink-en);
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1.42;
-}
-
-.th {
-  color: var(--ink-th);
-  font-weight: 600;
-  font-size: 1.0rem;
-  line-height: 1.52;
-  margin-top: 5px;
-}
-
-.hl-en {
-  background: var(--hl-en);
-  color: var(--ink-en);
-  padding: 1px 7px;
-  border-radius: 7px;
-  font-weight: 800;
-}
-
-.hl-th {
-  background: var(--hl-th);
-  color: #115e59;
-  padding: 1px 7px;
-  border-radius: 7px;
-  font-weight: 800;
-}
-
-.pin-pill {
-  display: inline-block;
-  background: #fde047;
-  color: #0f172a;
-  font-family: Consolas, 'Courier New', monospace;
-  font-weight: 900;
-  padding: 1px 8px;
-  border-radius: 7px;
-  border: 1.5px solid #eab308;
-}
-
-/* ===== Top Sticky App Header ===== */
-.topbar {
+/* ===== Soft Airy Floating Top Bar (Playful Pill Nav, NOT Dark ERP Bar) ===== */
+.floating-nav {
   position: sticky;
   top: 0;
-  z-index: 60;
-  background: rgba(15, 23, 42, 0.96);
-  backdrop-filter: blur(10px);
-  color: #ffffff;
-  border-bottom: 2px solid #1e293b;
-  padding: 12px 16px;
+  z-index: 80;
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid #e2e8f0;
+  padding: 10px 16px;
 }
 
-.topbar-inner {
-  max-width: 1080px;
+.nav-inner {
+  max-width: 900px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
-.brand-btn {
-  background: none;
-  border: none;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  font-size: 1.2rem;
+.search-toggle-btn {
+  border: 2.5px solid #38bdf8;
+  background: #f0f9ff;
+  color: #0369a1;
+  font-size: 1.0rem;
   font-weight: 900;
-  letter-spacing: -0.3px;
-}
-
-.brand-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  box-shadow: 0 3px 10px rgba(56, 189, 248, 0.35);
+  gap: 7px;
+  transition: all 0.16s ease;
 }
 
-.lang-switch {
-  display: inline-flex;
-  background: #1e293b;
+.search-toggle-btn:hover,
+.search-toggle-btn.open {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.jump-links {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.jump-pill {
+  text-decoration: none;
+  color: #334155;
+  background: #f1f5f9;
+  font-size: 0.92rem;
+  font-weight: 800;
+  padding: 7px 13px;
   border-radius: 999px;
+  white-space: nowrap;
+}
+
+.jump-pill:hover {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.lang-pills {
+  display: inline-flex;
+  background: #f1f5f9;
   padding: 3px;
-  border: 1px solid #334155;
+  border-radius: 999px;
+  border: 2px solid #cbd5e1;
 }
 
 .lang-btn {
   border: none;
   background: transparent;
-  color: #cbd5e1;
-  font-size: 0.92rem;
-  font-weight: 800;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 900;
   padding: 6px 13px;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.18s ease;
 }
 
 .lang-btn.active {
-  background: #38bdf8;
-  color: #0f172a;
-}
-
-/* ===== Main Container ===== */
-.container {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 18px 16px 0 16px;
-}
-
-/* ===== Hub Catalog View vs Project View Toggle ===== */
-.hub-banner {
-  background: linear-gradient(135deg, #0c253b 0%, #133b5c 100%);
-  color: #ffffff;
-  border-radius: var(--radius-xl);
-  padding: 20px 22px;
-  margin-bottom: 18px;
-  box-shadow: var(--shadow-md);
-  border: 2px solid #1e4976;
-}
-
-.hub-banner h1 {
-  font-size: 1.65rem;
-  line-height: 1.2;
-  font-weight: 900;
-  margin-bottom: 6px;
-}
-
-.hub-banner .sub-th {
-  color: #5eead4;
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-
-.search-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-
-.search-input {
-  flex: 1 1 240px;
-  min-height: 48px;
-  border-radius: 14px;
-  border: 2px solid #38bdf8;
-  background: #081c2e;
-  color: #ffffff;
-  padding: 10px 16px;
-  font-size: 1.02rem;
-  font-weight: 600;
-}
-
-.search-input::placeholder {
-  color: #94a3b8;
-}
-
-.level-pills, .chip-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.chip-row {
-  margin-top: 10px;
-}
-
-.filter-pill {
-  border: 2px solid #334155;
-  background: #0f2942;
-  color: #e2e8f0;
-  font-size: 0.95rem;
-  font-weight: 800;
-  padding: 7px 15px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.filter-pill.active {
-  background: #fde047;
-  color: #0f172a;
-  border-color: #facc15;
-}
-
-.part-chip {
-  border: 1.5px solid #334155;
-  background: rgba(15, 23, 42, 0.65);
-  color: #bae6fd;
-  font-size: 0.88rem;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.part-chip.active {
-  background: #2dd4bf;
-  color: #042f2e;
-  border-color: #5eead4;
-  font-weight: 900;
-}
-
-/* ===== Project Catalog Cards Grid ===== */
-.catalog-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
-  gap: 16px;
-  margin-bottom: 22px;
-}
-
-.proj-card {
-  background: var(--surface);
-  border: 2.5px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.16s ease, border-color 0.16s ease;
-}
-
-.proj-card.featured {
-  border-color: #0284c7;
-  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.16);
-}
-
-.proj-card.locked {
-  opacity: 0.86;
-}
-
-.badge-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.lvl-badge {
-  display: inline-block;
-  font-size: 0.88rem;
-  font-weight: 900;
-  padding: 4px 13px;
-  border-radius: 999px;
-  letter-spacing: 0.4px;
-}
-
-.lvl-Basic {
-  background: #dcfce7;
-  color: #065f46;
-  border: 2px solid #34d399;
-}
-
-.lvl-Intermediate {
-  background: #fef3c7;
-  color: #b45309;
-  border: 2px solid #f59e0b;
-}
-
-.lvl-Complex {
-  background: #ffe4e6;
-  color: #9f1239;
-  border: 2px solid #fb7185;
-}
-
-.open-btn {
-  margin-top: auto;
-  min-height: 48px;
-  border-radius: 14px;
-  border: none;
-  background: linear-gradient(135deg, #0284c7, #0369a1);
-  color: #ffffff;
-  font-size: 1.05rem;
-  font-weight: 900;
-  cursor: pointer;
-  padding: 10px 16px;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
-}
-
-.open-btn.soon {
-  background: #e2e8f0;
-  color: #475569;
-  box-shadow: none;
-  cursor: default;
-}
-
-/* ===== Active Project Workspace ===== */
-.workspace-header {
-  background: var(--surface);
-  border-radius: var(--radius-xl);
-  border: 2.5px solid var(--border);
-  padding: 16px 18px;
-  margin-bottom: 14px;
-  box-shadow: var(--shadow-sm);
-}
-
-.ws-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
-}
-
-.back-catalog-btn {
-  border: 2px solid #cbd5e1;
-  background: #f8fafc;
-  color: #0f172a;
-  font-size: 0.95rem;
-  font-weight: 800;
-  padding: 7px 14px;
-  border-radius: 12px;
-  cursor: pointer;
-}
-
-.ws-title-en {
-  font-size: 1.75rem;
-  line-height: 1.15;
-  font-weight: 900;
-  color: var(--ink-en);
-}
-
-.ws-title-th {
-  font-size: 1.25rem;
-  line-height: 1.35;
-  font-weight: 800;
-  color: var(--ink-th);
-  margin-top: 2px;
-}
-
-/* ===== 5 Mission Navigation Tabs ===== */
-.mission-tabs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(115px, 1fr));
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  margin-bottom: 16px;
-}
-
-.m-tab {
-  min-height: 54px;
-  border-radius: 16px;
-  border: 2.5px solid #cbd5e1;
-  background: #ffffff;
-  color: #334155;
-  font-size: 1.0rem;
-  font-weight: 900;
-  padding: 10px 10px;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  transition: all 0.16s ease;
-}
-
-.m-tab small {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--ink-th);
-}
-
-.m-tab.active {
   background: #0f172a;
   color: #fde047;
-  border-color: #38bdf8;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
 }
 
-.m-tab.active small {
-  color: #5eead4;
+/* ===== Slide-Down Search & Desk-Part Filter Drawer ===== */
+.search-drawer {
+  max-width: 900px;
+  margin: 14px auto 0 auto;
+  padding: 0 14px;
 }
 
-/* ===== Content Cards ===== */
-.panel-card {
-  background: var(--surface);
-  border: 2.5px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 20px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow-sm);
+.drawer-card {
+  background: #ffffff;
+  border: 3px solid #7dd3fc;
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: 0 16px 40px rgba(2, 132, 199, 0.14);
 }
 
-.panel-card h2 {
-  font-size: 1.48rem;
-  line-height: 1.2;
-  font-weight: 900;
-  margin-bottom: 10px;
-  color: var(--ink-en);
-}
-
-.panel-card h3 {
-  font-size: 1.22rem;
-  font-weight: 900;
-  color: #1e40af;
-  margin: 14px 0 8px 0;
-}
-
-/* ===== Tab 1: Live Interactive Simulator ===== */
-.sim-stage {
-  background: linear-gradient(145deg, #0b2236, #123a58);
-  border-radius: 20px;
-  border: 3px solid #38bdf8;
-  padding: 14px;
-  margin-bottom: 16px;
-  color: #ffffff;
-}
-
-.sim-controls {
-  background: rgba(15, 23, 42, 0.86);
-  border: 2px solid #334155;
-  border-radius: 16px;
-  padding: 14px 16px;
-  margin-top: 10px;
-}
-
-.sim-status-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-
-.dist-readout {
-  font-family: Consolas, monospace;
-  font-size: 1.35rem;
-  font-weight: 900;
-  padding: 4px 14px;
-  border-radius: 12px;
-  background: #064e3b;
-  color: #6ee7b7;
-  border: 2px solid #10b981;
-}
-
-.dist-readout.alert {
-  background: #881337;
-  color: #fda4af;
-  border-color: #fb7185;
-}
-
-.dist-slider {
+.search-box-input {
   width: 100%;
-  height: 14px;
-  accent-color: #38bdf8;
-  cursor: pointer;
-  margin: 8px 0;
-}
-
-.sim-btn-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-
-.sim-action-btn {
-  flex: 1 1 170px;
-  min-height: 48px;
-  border-radius: 14px;
-  border: 2px solid #f59e0b;
-  background: #fef3c7;
-  color: #92400e;
-  font-size: 1.0rem;
-  font-weight: 900;
-  cursor: pointer;
-  padding: 8px 14px;
-}
-
-.sim-action-btn.sound-btn {
-  border-color: #38bdf8;
-  background: #082f49;
-  color: #7dd3fc;
-}
-
-/* ===== Science Power Items ===== */
-.power-list {
-  display: grid;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.power-box {
-  border-left: 7px solid #0ea5e9;
+  min-height: 54px;
+  border-radius: 16px;
+  border: 2.5px solid #38bdf8;
   background: #f8fafc;
-  padding: 12px 15px;
-  border-radius: 0 14px 14px 0;
+  color: #0f172a;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 12px 18px;
+  margin: 12px 0;
 }
 
-.power-box.amber { border-left-color: #f59e0b; }
-.power-box.rose  { border-left-color: #f43f5e; }
-.power-box.green { border-left-color: #10b981; }
-
-/* ===== Tab 2: Interactive Desk Parts Grid ===== */
-.parts-progress {
+.pill-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #f0f9ff;
-  border: 2px solid #7dd3fc;
-  border-radius: 14px;
-  padding: 10px 16px;
-  margin-bottom: 14px;
-  font-weight: 900;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
 }
 
-.parts-grid {
+.lvl-filter-btn {
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.95rem;
+  font-weight: 900;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lvl-filter-btn.active {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #b45309;
+}
+
+.part-filter-chip {
+  border: 2px solid #e2e8f0;
+  background: #ffffff;
+  color: #0369a1;
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 5px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.part-filter-chip.active {
+  background: #ccfbf1;
+  border-color: #14b8a6;
+  color: #115e59;
+}
+
+.catalog-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 14px;
+  margin-top: 14px;
 }
 
-.part-card {
+.cat-item {
   background: #f8fafc;
-  border: 3px solid #cbd5e1;
+  border: 2.5px solid #cbd5e1;
   border-radius: 20px;
-  padding: 14px;
-  cursor: pointer;
-  transition: all 0.16s ease;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.part-card.checked {
-  background: #ecfdf5;
-  border-color: #10b981;
-}
-
-.part-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.box-pill {
-  font-size: 0.92rem;
-  font-weight: 900;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: #e0f2fe;
-  color: #0369a1;
-}
-
-.check-circle {
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  border: 2.5px solid #94a3b8;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 900;
-  background: #ffffff;
-  color: transparent;
-}
-
-.part-card.checked .check-circle {
-  background: #10b981;
-  border-color: #059669;
-  color: #ffffff;
-}
-
-.part-tip {
-  font-size: 0.95rem;
-  border-top: 1.5px dashed #cbd5e1;
-  padding-top: 8px;
-  margin-top: 4px;
-}
-
-/* ===== Tab 3 & 4: Stepper / Wiring Pills ===== */
-.step-switcher {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-
-.step-btn {
-  flex: 1 1 150px;
-  min-height: 48px;
-  border-radius: 14px;
-  border: 2.5px solid #cbd5e1;
-  background: #f8fafc;
-  color: #0f172a;
-  font-size: 0.98rem;
-  font-weight: 900;
-  padding: 8px 12px;
-  cursor: pointer;
-}
-
-.step-btn.active {
-  background: #e0f2fe;
+.cat-item.active-proj {
+  background: #f0f9ff;
   border-color: #0284c7;
-  color: #0369a1;
 }
 
-.svg-frame {
+/* ===== Main Airy Storybook Sheet (Matches Approved 14-Page PDF!) ===== */
+.storybook {
+  max-width: 900px;
+  margin: 18px auto 0 auto;
+  background: var(--book-bg);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 14px 44px rgba(15, 23, 42, 0.08);
+  border: 2px solid #e2e8f0;
+}
+
+@media (max-width: 920px) {
+  .storybook {
+    margin-top: 0;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+}
+
+.hero-art-bleed {
   width: 100%;
-  margin: 10px 0 14px 0;
+  background: #0c253b;
 }
 
-.svg-frame svg {
+.hero-art-bleed svg {
   width: 100%;
   height: auto;
   display: block;
 }
 
-.wire-checklist {
-  display: grid;
-  gap: 10px;
-  margin-top: 10px;
+.chapter {
+  padding: 36px 40px;
+  border-bottom: 3px dashed #e2e8f0;
 }
 
-.wire-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  background: #f8fafc;
-  border: 2.5px solid #cbd5e1;
-  border-left-width: 9px;
-  border-radius: 14px;
-  padding: 12px 14px;
-  cursor: pointer;
-  font-size: 1.02rem;
-  font-weight: 700;
+.chapter:last-child {
+  border-bottom: none;
 }
 
-.wire-row.done {
-  background: #f0fdf4;
-  border-color: #22c55e;
+@media (max-width: 640px) {
+  body {
+    font-size: 20px;
+  }
+  .chapter {
+    padding: 26px 20px;
+  }
 }
 
-/* ===== Tab 5: Interactive Code X-Ray + 3 Checkpoints ===== */
-.unlock-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  background: #fffbeb;
-  border: 3px solid #f59e0b;
-  border-radius: 18px;
-  padding: 14px 18px;
-  margin-bottom: 16px;
+/* ===== Exact Approved PDF Typography & Badges ===== */
+.kicker {
+  display: inline-block;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  padding: 5px 20px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #b45309;
+  border: 2.5px solid #f59e0b;
+  margin-bottom: 14px;
 }
 
-.unlock-banner.unlocked {
-  background: #ecfdf5;
-  border-color: #10b981;
+.kicker-blue {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #38bdf8;
 }
 
-.checkpoints-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 14px;
+.kicker-rose {
+  background: #ffe4e6;
+  color: #be123c;
+  border-color: #fb7185;
+}
+
+.kicker-green {
+  background: #dcfce7;
+  color: #047857;
+  border-color: #34d399;
+}
+
+h1.book-h1 {
+  font-size: 2.55rem;
+  line-height: 1.08;
+  font-weight: 900;
+  color: var(--ink-en);
+  letter-spacing: -0.7px;
+  margin-bottom: 8px;
+}
+
+.cover-th {
+  font-size: 1.7rem;
+  line-height: 1.3;
+  font-weight: 800;
+  color: var(--ink-th);
   margin-bottom: 18px;
 }
 
-.cp-card {
+h2.book-h2 {
+  font-size: 2.05rem;
+  line-height: 1.15;
+  font-weight: 900;
+  color: var(--ink-en);
+  letter-spacing: -0.5px;
+  margin-bottom: 14px;
+}
+
+h3.book-h3 {
+  font-size: 1.55rem;
+  line-height: 1.22;
+  font-weight: 900;
+  color: #1e40af;
+  margin: 22px 0 12px 0;
+}
+
+@media (max-width: 640px) {
+  h1.book-h1 { font-size: 2.05rem; }
+  .cover-th  { font-size: 1.42rem; }
+  h2.book-h2 { font-size: 1.72rem; }
+  h3.book-h3 { font-size: 1.38rem; }
+}
+
+.en {
+  font-size: 1.24rem;
+  line-height: 1.38;
+  font-weight: 700;
+  color: var(--ink-en);
+  margin-bottom: 6px;
+}
+
+.th {
+  font-size: 1.16rem;
+  line-height: 1.48;
+  font-weight: 600;
+  color: var(--ink-th);
+  margin-bottom: 16px;
+}
+
+.hl-en {
+  background: var(--hl-en);
+  color: var(--ink-en);
+  padding: 1px 8px;
+  border-radius: 7px;
+  font-weight: 900;
+}
+
+.hl-th {
+  background: var(--hl-th);
+  color: #115e59;
+  padding: 1px 8px;
+  border-radius: 7px;
+  font-weight: 800;
+}
+
+.pin-hl {
+  background: #fde047;
+  color: #0f172a;
+  padding: 1px 8px;
+  border-radius: 7px;
+  font-weight: 900;
+  font-family: Consolas, monospace;
+}
+
+/* ===== Cute Bit-Bot Buddy Speech Bubble (Exact PDF Style!) ===== */
+.buddy-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #f0f9ff;
+  border: 3px solid #7dd3fc;
+  border-radius: 26px;
+  padding: 18px 22px;
+  margin: 18px 0;
+}
+
+.buddy-row-amber {
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+
+.buddy-icon {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 560px) {
+  .buddy-row {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ===== Left-Accent Science / Feature Bars (Exact PDF Style!) ===== */
+.power-item {
+  border-left: 8px solid #0ea5e9;
+  padding-left: 16px;
+  margin-bottom: 16px;
+}
+.power-item-amber { border-left-color: #f59e0b; }
+.power-item-rose  { border-left-color: #f43f5e; }
+.power-item-green { border-left-color: #10b981; }
+
+/* ===== Giant 2x2 Illustrated Desk Parts Grid (Pages 3 & 4 of PDF!) ===== */
+.parts-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.parts-counter-pill {
+  font-size: 1.0rem;
+  font-weight: 900;
+  background: #ecfdf5;
+  color: #047857;
+  border: 2px solid #6ee7b7;
+  padding: 5px 15px;
+  border-radius: 999px;
+}
+
+.parts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 660px) {
+  .parts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.part-card {
   background: #f8fafc;
-  border: 2.5px solid #cbd5e1;
-  border-radius: 18px;
-  padding: 15px;
+  border: 3px solid #cbd5e1;
+  border-radius: 24px;
+  padding: 14px 14px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.part-card:hover {
+  transform: translateY(-2px);
+  border-color: #7dd3fc;
+}
+
+.part-card.checked {
+  background: #f0fdf4;
+  border-color: #10b981;
+}
+
+.part-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.part-badge {
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 3px 15px;
+  border-radius: 999px;
+}
+
+.part-badge-own {
+  color: #065f46;
+  background: #d1fae5;
+}
+
+.part-badge-craft {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.part-tick {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #64748b;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+
+.part-card.checked .part-tick {
+  background: #10b981;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+.part-title-en {
+  font-size: 1.28rem;
+  line-height: 1.24;
+  font-weight: 900;
+  color: var(--ink-en);
+  margin-top: 12px;
+  margin-bottom: 5px;
+}
+
+.part-title-th {
+  font-size: 1.14rem;
+  line-height: 1.38;
+  font-weight: 700;
+  color: var(--ink-th);
+}
+
+/* ===== Giant Full-Width Illustrations (100% Unshrunk!) ===== */
+.giant-art {
+  width: 100%;
+  margin: 12px 0 18px 0;
+}
+
+.giant-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== Playful Interactive Mini Pop-Up Tester Bar ===== */
+.play-sim-box {
+  background: #fff1f2;
+  border: 3px solid #fda4af;
+  border-radius: 26px;
+  padding: 18px 20px;
+  margin-top: 18px;
+}
+
+.sim-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.sim-range {
+  flex: 1 1 200px;
+  height: 14px;
+  accent-color: #e11d48;
+  cursor: pointer;
+}
+
+.sim-pill-btn {
+  border: 2.5px solid #e11d48;
+  background: #ffffff;
+  color: #be123c;
+  font-size: 1.0rem;
+  font-weight: 900;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.sim-pill-btn.active-alert {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+/* ===== Pastel Hookup Guide Lines (Exact Pages 9 & 10 of PDF!) ===== */
+.wire-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 12px;
+}
+
+.wire-line {
+  font-size: 1.15rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--ink-en);
+  background: #f8fafc;
+  border-left: 9px solid #0284c7;
+  border-radius: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wire-red    { border-left-color: #ef4444; background: #fef2f2; }
+.wire-amber  { border-left-color: #f59e0b; background: #fffbeb; }
+.wire-purple { border-left-color: #9333ea; background: #faf5ff; }
+.wire-green  { border-left-color: #16a34a; background: #f0fdf4; }
+.wire-orange { border-left-color: #ea580c; background: #fff7ed; }
+
+.wire-line.wired {
+  outline: 2.5px solid #10b981;
+}
+
+/* ===== Interactive Understand-to-Unlock Code Lab (PDF Dark Code Style!) ===== */
+.checkpoints-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 14px;
+  margin: 16px 0 20px 0;
+}
+
+.cp-card {
+  background: #fffbeb;
+  border: 3px solid #fcd34d;
+  border-radius: 22px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
 .cp-card.solved {
-  background: #f0fdf4;
-  border-color: #10b981;
+  background: #ecfdf5;
+  border-color: #34d399;
 }
 
-.cp-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.cp-title {
+  font-size: 0.98rem;
   font-weight: 900;
-  font-size: 0.96rem;
   color: #b45309;
+  display: flex;
+  justify-content: space-between;
 }
 
-.cp-card.solved .cp-head {
+.cp-card.solved .cp-title {
   color: #047857;
 }
 
-.cp-options {
+.cp-btns {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
 
-.cp-opt {
-  flex: 1 1 82px;
-  min-height: 44px;
-  border-radius: 12px;
-  border: 2px solid #94a3b8;
+.cp-choice {
+  flex: 1 1 75px;
+  min-height: 46px;
+  border-radius: 14px;
+  border: 2.5px solid #cbd5e1;
   background: #ffffff;
   color: #0f172a;
   font-family: Consolas, monospace;
-  font-size: 1.02rem;
+  font-size: 1.08rem;
   font-weight: 900;
   cursor: pointer;
   padding: 6px 10px;
 }
 
-.cp-opt.correct {
+.cp-choice.ok {
   background: #10b981;
-  border-color: #047857;
+  border-color: #059669;
   color: #ffffff;
 }
 
-.cp-opt.wrong {
+.cp-choice.bad {
   background: #ffe4e6;
-  border-color: #f43f5e;
+  border-color: #fb7185;
   color: #9f1239;
 }
 
-.cp-feedback {
-  font-size: 0.95rem;
-  padding: 9px 12px;
-  border-radius: 12px;
+.cp-hint {
   background: #ffffff;
-  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 10px 12px;
+  border: 2px solid #e2e8f0;
 }
 
-/* Interactive Code Viewer + X-Ray Inspector */
-.code-lab-layout {
-  display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
-  gap: 16px;
-  align-items: start;
-}
-
-@media (max-width: 860px) {
-  .code-lab-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-.code-box {
-  background: var(--code-bg);
-  border: 3px solid #38bdf8;
-  border-radius: 20px;
-  padding: 12px 0;
+.pdf-code-box {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 24px;
+  border: 3.5px solid #38bdf8;
+  padding: 14px 0;
   overflow-x: auto;
-  box-shadow: var(--shadow-md);
+  margin: 10px 0 16px 0;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
 }
 
-.code-line {
+.code-row {
   display: flex;
   align-items: baseline;
-  gap: 12px;
-  padding: 4px 16px;
+  gap: 14px;
+  padding: 4px 20px;
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 1.02rem;
-  line-height: 1.45;
-  color: #f8fafc;
-  cursor: pointer;
+  font-size: 1.15rem;
+  line-height: 1.38;
+  font-weight: 700;
   white-space: pre;
-  border-left: 5px solid transparent;
-  transition: background 0.12s ease;
+  cursor: pointer;
+  border-left: 6px solid transparent;
 }
 
-.code-line:hover {
-  background: rgba(56, 189, 248, 0.14);
+.code-row:hover {
+  background: rgba(56, 189, 248, 0.15);
 }
 
-.code-line.selected {
+.code-row.active-line {
   background: rgba(56, 189, 248, 0.25);
   border-left-color: #fde047;
 }
 
-.ln-num {
+.ln-no {
   color: #64748b;
-  user-select: none;
+  font-size: 0.92rem;
   min-width: 24px;
   text-align: right;
-  font-size: 0.88rem;
+  user-select: none;
 }
 
-.slot-blank {
-  display: inline-block;
-  background: #f59e0b;
-  color: #0f172a;
-  padding: 0 8px;
-  border-radius: 6px;
-  font-weight: 900;
-  animation: pulseSlot 1.6s infinite;
-}
-
-.slot-filled {
-  display: inline-block;
-  background: #22c55e;
-  color: #052e16;
-  padding: 0 8px;
-  border-radius: 6px;
-  font-weight: 900;
-}
-
-@keyframes pulseSlot {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-}
-
-.kw { color: #7dd3fc; font-weight: 800; }
-.fn { color: #fde047; font-weight: 800; }
+.kw { color: #7dd3fc; }
+.fn { color: #fde047; }
 .st { color: #86efac; }
 .nm { color: #fda4af; }
 
-.xray-panel {
-  position: sticky;
-  top: 76px;
-  background: #f0f9ff;
-  border: 3px solid #38bdf8;
-  border-radius: 20px;
-  padding: 18px;
-}
-
-.xray-tag {
+.slot-q {
   display: inline-block;
-  background: #0284c7;
-  color: #ffffff;
-  font-size: 0.86rem;
+  background: #f59e0b;
+  color: #0f172a;
+  padding: 0 9px;
+  border-radius: 8px;
   font-weight: 900;
-  padding: 3px 11px;
-  border-radius: 999px;
-  margin-bottom: 8px;
 }
 
-.copy-bar {
+.slot-ok {
+  display: inline-block;
+  background: #22c55e;
+  color: #052e16;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-weight: 900;
+}
+
+.copy-actions {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: 16px;
+  margin: 16px 0 24px 0;
 }
 
-.copy-btn {
-  flex: 1 1 240px;
-  min-height: 54px;
-  border-radius: 16px;
+.big-copy-btn {
+  flex: 1 1 260px;
+  min-height: 58px;
+  border-radius: 18px;
   border: none;
-  font-size: 1.08rem;
+  font-size: 1.16rem;
   font-weight: 900;
+  padding: 14px 22px;
   cursor: pointer;
-  padding: 12px 20px;
-  transition: all 0.18s ease;
 }
 
-.copy-btn.locked {
-  background: #cbd5e1;
+.big-copy-btn.locked {
+  background: #e2e8f0;
   color: #475569;
 }
 
-.copy-btn.ready {
+.big-copy-btn.unlocked {
   background: linear-gradient(135deg, #10b981, #059669);
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.34);
 }
 
-.dl-btn {
-  min-height: 54px;
-  border-radius: 16px;
-  border: 2.5px solid #0284c7;
+.big-dl-btn {
+  min-height: 58px;
+  border-radius: 18px;
+  border: 3px solid #0284c7;
   background: #ffffff;
   color: #0284c7;
-  font-size: 1.02rem;
+  font-size: 1.1rem;
   font-weight: 900;
-  padding: 12px 18px;
+  padding: 14px 20px;
   cursor: pointer;
 }
 
-.dl-btn:disabled {
+.big-dl-btn:disabled {
   border-color: #cbd5e1;
   color: #94a3b8;
   cursor: not-allowed;
-}
-
-/* Next Tab Footer Button */
-.next-mission-row {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 14px;
-}
-
-.next-mission-btn {
-  min-height: 50px;
-  border-radius: 14px;
-  border: none;
-  background: #0f172a;
-  color: #fde047;
-  font-size: 1.05rem;
-  font-weight: 900;
-  padding: 10px 22px;
-  cursor: pointer;
 }

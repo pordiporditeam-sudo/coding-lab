@@ -1,17 +1,15 @@
 /* ==========================================================================
-   Maker Coding Lab — Interactive Web App Engine (v1)
-   Features:
-     1. Dual-Language Color Focus Switcher (EN+TH / EN Only / TH Focus)
-     2. Searchable Project Catalog + Box/Hardware Filter Chips (Basic/Intermediate/Complex)
-     3. Live Interactive Monster Simulator (Distance slider, animated Chompy pop-up, OLED, RGB Ring, optional WebAudio piezo alarm)
-     4. Interactive Tap-to-Check Desk Parts & Step-by-Step Craft + Wiring Checklists
-     5. Tap-a-Line Code X-Ray + 3 "Understand-to-Unlock" Checkpoints before Copy/Download unlocks!
+   Pop-Up Monster — Playful Giant-Illustrated Storybook Web App
+   Preserves 100% of the cute giant vector illustrations, Bit-Bot character,
+   airy white SparkFun-inspired layout, large typography, and dual-color
+   EN (#0f172a) + TH (#0f766e) highlights from the approved 14-page PDF—
+   while adding Web Search, Tap-to-Tick checklists, a Live Pop-Up Tester,
+   Tap-a-Line Bit-Bot Code X-Ray, and 3 Understand-to-Unlock Checkpoints!
    ========================================================================== */
 
 (function () {
   const ART = window.MAKER_ART || {};
 
-  // ---------- Catalog Data (1 Complete Playable + 5 Searchable Preview Cards) ----------
   const CATALOG = [
     {
       id: "popup-monster",
@@ -19,1159 +17,730 @@
       titleTh: "เจ้ามอนสเตอร์ป๊อปอัปเฝ้าคลังขนม!",
       level: "Intermediate",
       ready: true,
-      parts: ["#01 Pico", "#02 Resistors", "#05 Buzzer", "#11 OLED", "#13 Sonar", "#16 4×AA", "#17 RGB Ring", "SG90 Servo"],
-      descEn: "Build Chompy—a cheeky robot monster who naps beside your cookies and JUMPS UP when sneaky hands come within 25 cm!",
-      descTh: "สร้างเจ้าชอมปี้ มอนสเตอร์หุ่นยนต์ที่แกล้งหลับเฝ้าขนม และดีดตัวป๊อปอัปพร้อมไฟไซเรนทันทีที่มีมือย่องเข้ามาใกล้!"
+      parts: ["#01 Pico", "#02 Resistors", "#05 Buzzer", "#11 OLED", "#13 Sonar", "#16 4×AA", "#17 RGB Ring", "SG90 Servo"]
     },
     {
-      id: "mood-ring-dial",
+      id: "mood-dial",
       titleEn: "Rainbow Mood Dial & Light Mixer",
       titleTh: "วงล้อผสมสีรุ้งและโคมไฟปรับอารมณ์",
       level: "Basic",
       ready: false,
-      parts: ["#01 Pico", "#04 Knob", "#17 RGB Ring", "#18 Buttons"],
-      descEn: "Turn the analog potentiometer knob to sweep 12 NeoPixel LEDs across the colour spectrum and lock your favourite room glow.",
-      descTh: "หมุนปุ่มปรับค่าความต้านทานเพื่อกวาดเฉดสีไฟ 12 ดวง และกดปุ่มล็อกโทนสีไฟประดับโต๊ะที่ชอบ"
+      parts: ["#01 Pico", "#04 Knob", "#17 RGB Ring", "#18 Buttons"]
     },
     {
-      id: "tilt-dice-oled",
+      id: "oled-dice",
       titleEn: "Shake-to-Roll Digital OLED Dice",
       titleTh: "ลูกเต๋าดิจิทัลเขย่าทอยแต้มบนจอ OLED",
       level: "Basic",
       ready: false,
-      parts: ["#01 Pico", "#05 Buzzer", "#08 Tilt", "#11 OLED"],
-      descEn: "Shake the breadboard to trigger the tilt switch, play an arcade roll tune, and animate random dice faces on the OLED screen!",
-      descTh: "เขย่าบอร์ดให้เซนเซอร์เอียงทำงานพร้อมเสียงดนตรีลุ้นแต้ม และสุ่มหน้าลูกเต๋าบนจอ OLED!"
+      parts: ["#01 Pico", "#05 Buzzer", "#08 Tilt", "#11 OLED"]
     },
     {
-      id: "secret-pin-vault",
-      titleEn: "4×4 Matrix Keypad Secret Vault Alarm",
-      titleTh: "ตู้เซฟรหัสลับคีย์แพด 16 ปุ่มพร้อมสัญญาณกันขโมย",
+      id: "pin-vault",
+      titleEn: "4×4 Keypad Secret Vault Alarm",
+      titleTh: "ตู้เซฟรหัสลับคีย์แพด 16 ปุ่ม",
       level: "Intermediate",
       ready: false,
-      parts: ["#01 Pico", "#05 Buzzer", "#11 OLED", "#12 Keypad", "#15 PIR", "SG90 Servo"],
-      descEn: "Type your 4-digit secret PIN to swing open the servo latch—or catch intruders sneaking past the PIR motion sensor!",
-      descTh: "กดรหัสผ่าน 4 หลักบนแป้นพิมพ์เมทริกซ์เพื่อปลดกลอนเซอร์โว พร้อมเซนเซอร์จับความเคลื่อนไหวกันคนแอบเปิด!"
+      parts: ["#01 Pico", "#05 Buzzer", "#11 OLED", "#12 Keypad", "#15 PIR", "SG90 Servo"]
     },
     {
-      id: "arctic-temp-probe",
-      titleEn: "Cold-Drink & Water Temperature Lab",
-      titleTh: "สถานีวัดอุณหภูมิน้ำเย็นและแจ้งเตือนจุดเดือด-จุดเยือกแข็ง",
+      id: "temp-lab",
+      titleEn: "Waterproof Drink Temperature Lab",
+      titleTh: "สถานีวัดอุณหภูมิน้ำเย็น-น้ำอุ่นแบบกันน้ำ",
       level: "Intermediate",
       ready: false,
-      parts: ["#01 Pico", "#02 Resistors", "#11 OLED", "#14 Temp Probe", "#17 RGB Ring"],
-      descEn: "Dip the waterproof stainless DS18B20 probe into ice water or warm tea to graph live Celsius readings and colour zones.",
-      descTh: "จุ่มหัววัดสเตนเลสกันน้ำลงในแก้วน้ำแข็งหรือน้ำอุ่น แสดงค่าองศาเซลเซียสสดพร้อมวงแหวนสีตามอุณหภูมิ"
+      parts: ["#01 Pico", "#02 Resistors", "#11 OLED", "#14 Temp Probe", "#17 RGB Ring"]
     },
     {
-      id: "joystick-rover- turret",
+      id: "radar-turret",
       titleEn: "Joystick Radar Turret & Voice Alert",
-      titleTh: "ป้อมเรดาร์บังคับด้วยจอยสติ๊กพร้อมเสียงพูดจริง",
+      titleTh: "ป้อมเรดาร์บังคับจอยสติ๊กพร้อมเสียงพูดจริง",
       level: "Complex",
       ready: false,
-      parts: ["#01 Pico", "#06 Joystick", "#11 OLED", "#13 Sonar", "#21 Voice", "SG90 Servo"],
-      descEn: "Steer the ultrasonic radar head with your PS2 thumb joystick, plot live targets on OLED, and trigger custom recorded voice warnings!",
-      descTh: "บังคับทิศทางหัวเรดาร์ด้วยจอยสติ๊กเกม แสดงพิกัดเป้าหมายบนจอ OLED และเล่นเสียงพูดที่อัดไว้เอง!"
+      parts: ["#01 Pico", "#06 Joystick", "#11 OLED", "#13 Sonar", "#21 Voice", "SG90 Servo"]
     }
   ];
 
-  const ALL_FILTER_CHIPS = [
+  const FILTER_CHIPS = [
     "#01 Pico", "#04 Knob", "#05 Buzzer", "#06 Joystick",
     "#11 OLED", "#12 Keypad", "#13 Sonar", "#14 Temp Probe",
     "#17 RGB Ring", "#18 Buttons", "#21 Voice", "SG90 Servo"
   ];
 
-  // ---------- Pop-Up Monster Interactive Data ----------
-  const PARTS_DATA = [
-    {
-      id: "p1",
-      badge: "BOX #01",
-      art: ART.part_pico,
-      en: "RP2040-S Pico & 400-pt Board",
-      th: "บอร์ดสมองกล USB-C และโพรโทบอร์ด 400 จุด",
-      tipEn: "Dual-core microcontroller running MicroPython.",
-      tipTh: "สมองกลหลักที่ใช้รันโค้ดภาษา MicroPython ควบคุมทุกชิ้นส่วน"
-    },
-    {
-      id: "p2",
-      badge: "BOX #13",
-      art: ART.part_sonar,
-      en: "HC-SR04 Ultrasonic Sensor",
-      th: "เซนเซอร์โซนาร์วัดระยะทางด้วยเสียง",
-      tipEn: "Fires 40 kHz sound pulses to measure 2–400 cm.",
-      tipTh: "ยิงคลื่นเสียง 40 kHz วัดระยะมือนักย่องเบาได้ไกล 2–400 ซม."
-    },
-    {
-      id: "p3",
-      badge: "BOX #11",
-      art: ART.part_oled,
-      en: '0.91" I2C OLED Display',
-      th: "จอโอแอลอีดีแสดงสีหน้ามอนสเตอร์",
-      tipEn: "128×32 crisp white pixels using only 2 data pins (GP0/GP1).",
-      tipTh: "จอความละเอียด 128×32 พิกเซล ใช้สายสัญญาณ I2C เพียง 2 เส้น"
-    },
-    {
-      id: "p4",
-      badge: "BOX #17",
-      art: ART.part_ring,
-      en: "12-LED RGB NeoPixel Ring",
-      th: "วงแหวนไฟสีรุ้งอัจฉริยะ 12 ดวง",
-      tipEn: "12 addressable RGB LEDs chained onto 1 single wire (GP28)!",
-      tipTh: "หลอดไฟ RGB 12 ดวง สั่งเปลี่ยนสีแยกดวงได้ด้วยสายสัญญาณเส้นเดียว"
-    },
-    {
-      id: "p5",
-      badge: "BOX #05",
-      art: ART.part_buzzer,
-      en: "KY-006 Passive Piezo Buzzer",
-      th: "ลำโพงเปียโซส่งเสียงไซเรนเตือนภัย",
-      tipEn: "Vibrates at any PWM frequency (e.g. 980 Hz siren tone).",
-      tipTh: "สร้างเสียงดนตรีหรือไซเรนตามความถี่ PWM ที่เราสั่งในโค้ด"
-    },
-    {
-      id: "p6",
-      badge: "BOX #02 & #16",
-      art: ART.part_power,
-      en: "1kΩ + 2kΩ Resistors & 4×AA Pack",
-      th: "ตัวต้านทานแบ่งแรงดันและรางถ่าน 6V",
-      tipEn: "Divides 5V Echo → 3.3V safe logic & powers the servo cleanly.",
-      tipTh: "ลดแรงดันขา Echo เหลือ 3.3V และจ่ายไฟแรงดีให้มอเตอร์เซอร์โว"
-    },
-    {
-      id: "p7",
-      badge: "MAKER GEAR",
-      art: ART.part_servo,
-      en: "SG90 360° Servo & 1N4002 Diode",
-      th: "เซอร์โวมอเตอร์ 360° และไดโอดลดแรงดัน",
-      tipEn: "1N4002 drops 6V battery down to safe ~5.3V and blocks reverse polarity!",
-      tipTh: "ไดโอดช่วยลดไฟถ่าน 6V ลงเหลือ ~5.3V และป้องกันการต่อขั้วถ่านสลับด้าน"
-    },
-    {
-      id: "p8",
-      badge: "CRAFT GEAR",
-      art: ART.part_craft,
-      en: "1 Paperclip, Thick Card & Clear Tape",
-      th: "คลิปหนีบกระดาษ กระดาษแข็ง และเทปใส",
-      tipEn: "Unbends into a sturdy metal push-pull linkage—no hot glue needed!",
-      tipTh: "ดัดคลิปหนีบกระดาษเป็นก้านดึงตัวมอนสเตอร์ได้ทันทีโดยไม่ต้องใช้ปืนกาวร้อน"
-    }
+  const PARTS = [
+    { id: "p1", badge: "BOX #01", cls: "", art: ART.part_pico, en: '<span class="hl-en">RP2040-S Pico</span> &amp; Board', th: "บอร์ดสมองกล USB-C และโพรโทบอร์ด 400 จุด" },
+    { id: "p2", badge: "BOX #13", cls: "", art: ART.part_sonar, en: '<span class="hl-en">HC-SR04</span> Ultrasonic', th: "เซนเซอร์โซนาร์วัดระยะทางด้วยเสียง" },
+    { id: "p3", badge: "BOX #11", cls: "", art: ART.part_oled, en: '<span class="hl-en">0.91" OLED</span> Display', th: "จอโอแอลอีดีแสดงสีหน้ามอนสเตอร์" },
+    { id: "p4", badge: "BOX #17", cls: "", art: ART.part_ring, en: '<span class="hl-en">12-LED RGB</span> Ring', th: "วงแหวนไฟสีรุ้งแจ้งเตือน 12 ดวง" },
+    { id: "p5", badge: "BOX #05", cls: "", art: ART.part_buzzer, en: '<span class="hl-en">KY-006</span> Piezo Buzzer', th: "ลำโพงเปียโซส่งเสียงไซเรนเตือน" },
+    { id: "p6", badge: "BOX #02 & #16", cls: "", art: ART.part_power, en: '<span class="hl-en">1kΩ + 2kΩ</span> &amp; 4×AA Pack', th: "ตัวต้านทานแบ่งแรงดันและรางถ่าน 6V" },
+    { id: "p7", badge: "MAKER GEAR", cls: "part-badge-own", art: ART.part_servo, en: '<span class="hl-en">SG90 360°</span> &amp; <span class="hl-en">1N4002</span>', th: "เซอร์โวมอเตอร์ 360° และไดโอดลดแรงดัน" },
+    { id: "p8", badge: "CRAFT GEAR", cls: "part-badge-craft", art: ART.part_craft, en: '<span class="hl-en">Paperclip</span>, Card &amp; Tape', th: "คลิปหนีบกระดาษ กระดาษแข็ง และเทปใส" }
   ];
 
-  const WIRING_DATA = [
-    {
-      id: "w1",
-      stage: 1,
-      color: "#ef4444",
-      htmlEn: '<strong>POWER:</strong> 4×AA (+6V) → <span class="hl-en">1N4002</span> (silver band toward Red +Rail) → <span class="pin-pill">VSYS</span>, and Battery (–) → Blue GND Rail',
-      htmlTh: 'ต่อสายบวกรางถ่านผ่านไดโอด <span class="hl-th">1N4002 (หันแถบสีเงินไปทางรางบวก)</span> เข้าขา VSYS และสายลบเข้ากราวด์'
-    },
-    {
-      id: "w2",
-      stage: 1,
-      color: "#0284c7",
-      htmlEn: '<strong>SONAR (#13):</strong> VCC → Red +Rail | Trig → <span class="pin-pill">GP2</span> | GND → Blue GND Rail',
-      htmlTh: 'ต่อไฟเลี้ยงโซนาร์เข้ารางบวก ขาสั่งยิงเสียง Trig เข้าขา <span class="hl-th">GP2</span> และ GND เข้ารางลบ'
-    },
-    {
-      id: "w3",
-      stage: 1,
-      color: "#f59e0b",
-      htmlEn: '<strong>DIVIDER (#02):</strong> Echo → <span class="hl-en">1kΩ</span> → <span class="pin-pill">GP3</span>, PLUS <span class="hl-en">2kΩ</span> from <span class="pin-pill">GP3</span> → Blue GND Rail',
-      htmlTh: 'ขา Echo ต่อผ่าน <span class="hl-th">1kΩ เข้า GP3</span> และปักตัวต้านทาน <span class="hl-th">2kΩ จาก GP3 ลงรางลบ</span> เพื่อลดไฟเหลือ 3.3V'
-    },
-    {
-      id: "w4",
-      stage: 2,
-      color: "#0ea5e9",
-      htmlEn: '<strong>OLED (#11):</strong> VCC → <span class="pin-pill">3V3</span> | GND → GND | SDA → <span class="pin-pill">GP0</span> | SCL → <span class="pin-pill">GP1</span>',
-      htmlTh: 'จอ OLED ใช้ไฟ <span class="hl-th">3V3</span> จากบอร์ด และต่อสายข้อมูล I2C เข้าขา <span class="hl-th">GP0 / GP1</span>'
-    },
-    {
-      id: "w5",
-      stage: 2,
-      color: "#9333ea",
-      htmlEn: '<strong>RGB RING (#17):</strong> 5V → Red +Rail | GND → Blue GND Rail | DI → <span class="pin-pill">GP28</span>',
-      htmlTh: 'วงแหวนไฟต่อไฟจากรางบวก และต่อขาสัญญาณขาเข้า DI เข้าที่ <span class="hl-th">GP28</span>'
-    },
-    {
-      id: "w6",
-      stage: 2,
-      color: "#16a34a",
-      htmlEn: '<strong>BUZZER (#05):</strong> S (Signal) → <span class="pin-pill">GP15</span> | – (GND) → Blue GND Rail',
-      htmlTh: 'ลำโพงเปียโซต่อขาสัญญาณ S เข้า <span class="hl-th">GP15</span> และขาลบเข้ารางกราวด์'
-    },
-    {
-      id: "w7",
-      stage: 2,
-      color: "#ea580c",
-      htmlEn: '<strong>SG90 SERVO:</strong> Red wire → Red +Rail | Brown wire → Blue GND Rail | Orange wire → <span class="pin-pill">GP16</span>',
-      htmlTh: 'เซอร์โวสายสีแดงเข้ารางบวก สายสีน้ำตาลเข้ารางลบ และสายสัญญาณสีส้มเข้า <span class="hl-th">GP16</span>'
-    }
-  ];
-
-  // ---------- 3 "Understand-to-Unlock" Checkpoints ----------
   const CHECKPOINTS = [
     {
       id: "cp1",
-      slotLabel: "Slot [1]",
-      qEn: 'Look at your Stage 1 Wiring: which Pico pin sends the trigger pulse out to HC-SR04 <span class="hl-en">Trig</span>?',
-      qTh: 'ดูจากผังต่อสายชุดที่ 1: ขาไหนของบอร์ดทำหน้าที่ส่งสัญญาณสั่งยิงเสียงไปที่ขา <span class="hl-th">Trig</span> ของโซนาร์?',
-      options: [
-        { val: "0", label: "Pin 0", ok: false, hintEn: "GP0 is used by the OLED SDA wire! Check the blue wire on HC-SR04 Trig.", hintTh: "ขา GP0 ใช้ต่อจอ OLED อยู่ค่ะ ลองดูสายสีฟ้าจากขา Trig ของโซนาร์นะคะ" },
-        { val: "2", label: "Pin 2", ok: true,  hintEn: "Spot on! Trig connects to GP2 (Pin.OUT), while Echo listens on GP3!", hintTh: "ถูกต้องเลยค่ะ! ขา Trig ต่อเข้า GP2 เพื่อสั่งยิงคลื่นเสียง ส่วน GP3 รอรับเสียงสะท้อน" },
-        { val: "16", label: "Pin 16", ok: false, hintEn: "GP16 drives the SG90 servo motor! Check HC-SR04 Trig.", hintTh: "ขา GP16 ใช้สั่งหมุนเซอร์โวมอเตอร์ค่ะ ลองเช็กขา Trig ของโซนาร์อีกครั้งนะคะ" }
+      tag: "Slot [1] • Pin Match",
+      qEn: 'Look at Hookup (1/2) above: which pin fires HC-SR04 <span class="hl-en">Trig</span>?',
+      qTh: 'ดูผังต่อสายชุดที่ 1 ด้านบน: ขาไหนสั่งยิงเสียงออกไปที่ขา <span class="hl-th">Trig</span>?',
+      opts: [
+        { v: "0", lbl: "Pin 0", ok: false, en: "GP0 is OLED SDA! Trace the blue Trig wire.", th: "ขา GP0 ใช้ต่อจอ OLED ค่ะ ลองไล่สายสีฟ้าจากขา Trig นะคะ" },
+        { v: "2", lbl: "Pin 2", ok: true,  en: "Spot on! Trig connects to GP2!", th: "ถูกต้องเลยค่ะ! ขา Trig ต่อเข้าที่ขา GP2" },
+        { v: "16", lbl: "Pin 16", ok: false, en: "GP16 controls the SG90 servo!", th: "ขา GP16 ใช้สั่งหมุนเซอร์โวค่ะ ลองดูขา Trig อีกทีนะคะ" }
       ]
     },
     {
       id: "cp2",
-      slotLabel: "Slot [2]",
-      qEn: 'Bat Sonar Physics: sound travels TO the hand AND bounces BACK (`t * 0.0343`). What must we <span class="hl-en">divide by</span> for one-way distance?',
-      qTh: 'ฟิสิกส์เสียงสะท้อน: คลื่นเสียงวิ่ง <span class="hl-th">ไปชนมือแล้วเด้งกลับ</span> รวมเป็นระยะทาง 2 เที่ยว เราต้องหารด้วยเลขอะไรจึงจะได้ระยะห่างจริง?',
-      options: [
-        { val: "2",   label: "/ 2",   ok: true,  hintEn: "Exactly! Dividing round-trip distance by 2 gives the exact centimetres to the hand!", hintTh: "แม่นมากค่ะ! หาร 2 เพื่อตัดระยะเดินทางไป-กลับให้เหลือระยะห่างจริงถึงมือ" },
-        { val: "10",  label: "/ 10",  ok: false, hintEn: "Think: how many trips does the sound wave make (there + back)?", hintTh: "ลองนึกดูนะคะ คลื่นเสียงวิ่ง 'ขาไป' + 'ขากลับ' รวมเป็นกี่เที่ยวเอ่ย?" },
-        { val: "100", label: "/ 100", ok: false, hintEn: "0.0343 is already in cm/µs! We only need to halve the round-trip.", hintTh: "ค่า 0.0343 แปลงหน่วยเป็นเซนติเมตรไว้ให้แล้วค่ะ เหลือแค่หารครึ่งระยะไป-กลับเท่านั้น" }
+      tag: "Slot [2] • Echo Physics",
+      qEn: 'Sound travels TO the hand and BACK. <span class="hl-en">Divide by</span> what for 1-way distance?',
+      qTh: 'เสียงวิ่ง <span class="hl-th">ไปชนมือแล้วเด้งกลับ</span> (2 เที่ยว) ต้องหารด้วยเลขอะไร?',
+      opts: [
+        { v: "2", lbl: "/ 2", ok: true, en: "Yes! Halving the round-trip gives exact cm!", th: "แม่นมากค่ะ! หาร 2 เพื่อให้เหลือระยะทางขาเดียวถึงมือ" },
+        { v: "10", lbl: "/ 10", ok: false, en: "Count the trips: Out (1) + Back (2)!", th: "นับจำนวนเที่ยวดูนะคะ: ขาไป (1) + ขากลับ (2) ค่ะ" },
+        { v: "100", lbl: "/ 100", ok: false, en: "0.0343 is already in cm/µs! Just halve it.", th: "0.0343 เป็นหน่วยซม.อยู่แล้วค่ะ แค่หารครึ่งระยะไป-กลับ" }
       ]
     },
     {
       id: "cp3",
-      slotLabel: "Slot [3]",
-      qEn: 'Alert Condition: which condition makes Chompy pop up ONLY when a hand sneaks <span class="hl-en">closer</span> than your guard zone?',
-      qTh: 'เงื่อนไขจับขโมย: ต้องเขียนเปรียบเทียบอย่างไร เจ้าชอมปี้ถึงจะดีดตัวเฉพาะตอนที่มีมือเข้ามา <span class="hl-th">ใกล้กว่าระยะเฝ้ายาม</span>?',
-      options: [
-        { val: "< 25", label: "< 25 cm", ok: true,  hintEn: "Awesome! '< 25' means closer than 25 cm → Intruder Alert!", hintTh: "ยอดเยี่ยมค่ะ! '< 25' แปลว่าระยะน้อยกว่า 25 ซม. (มือยื่นเข้ามาใกล้แล้ว) → ดีดตัวเตือนทันที!" },
-        { val: "< 15", label: "< 15 cm", ok: true,  hintEn: "Great choice! '< 15' sets a stealthy close-range 15 cm trap!", hintTh: "เยี่ยมเลยค่ะ! '< 15' คือตั้งกับดักระยะประชิด 15 ซม. มือเกือบแตะโหลคุกกี้ปุ๊บดีดปั๊บ!" },
-        { val: "> 25", label: "> 25 cm", ok: false, hintEn: "Careful! '> 25' means FARTHER than 25 cm—Chompy would scream non-stop when nobody is near!", hintTh: "ระวังนิดนึงค่ะ! '> 25' แปลว่าไกลกว่า 25 ซม. ชอมปี้จะร้องโวยวายตอนไม่มีคนอยู่เลย!" }
+      tag: "Slot [3] • Guard Zone",
+      qEn: 'Pop up ONLY when a hand sneaks <span class="hl-en">closer</span> than your guard distance:',
+      qTh: 'ให้ชอมปี้ดีดตัวเฉพาะเมื่อมือเข้ามา <span class="hl-th">ใกล้กว่าระยะเฝ้ายาม</span>:',
+      opts: [
+        { v: "< 25", lbl: "< 25 cm", ok: true, en: "Awesome! Closer than 25 cm → POP UP!", th: "เยี่ยมเลยค่ะ! น้อยกว่า 25 ซม. → ดีดตัวร้องเตือนทันที!" },
+        { v: "< 15", lbl: "< 15 cm", ok: true, en: "Cool! Sneaky 15 cm close-range trap!", th: "เท่มากค่ะ! ตั้งกับดักระยะประชิด 15 ซม.!" },
+        { v: "> 25", lbl: "> 25 cm", ok: false, en: "'> 25' means FARTHER than 25 cm—he'd scream when nobody is there!", th: "'> 25' แปลว่าไกลกว่า 25 ซม. ชอมปี้จะร้องตอนไม่มีคนอยู่นะคะ!" }
       ]
     }
   ];
 
-  // ---------- Line-by-Line X-Ray Code Definitions ----------
-  function getCodeLines(st) {
-    const s1 = st.cpAnswers.cp1
-      ? `<span class="slot-filled">${st.cpAnswers.cp1}</span>`
-      : `<span class="slot-blank">[1: ? ]</span>`;
-    const s2 = st.cpAnswers.cp2
-      ? `<span class="slot-filled">${st.cpAnswers.cp2}</span>`
-      : `<span class="slot-blank">[2: ? ]</span>`;
-    const s3 = st.cpAnswers.cp3
-      ? `<span class="slot-filled">${st.cpAnswers.cp3.replace("<", "&lt;")}</span>`
-      : `<span class="slot-blank">[3: ? ]</span>`;
-
-    return [
-      {
-        html: `<span class="kw">from</span> machine <span class="kw">import</span> Pin, PWM, I2C, time_pulse_us`,
-        tag: "Hardware Toolbox",
-        en: "Loads MicroPython's built-in hardware tools: digital Pins, PWM pulses (for servo & buzzer), I2C (for OLED), and microsecond stopwatch.",
-        th: "ดึงเครื่องมือควบคุมฮาร์ดแวร์ของบอร์ดออกมาใช้ ทั้งขาสัญญาณดิจิทัล, คลื่น PWM, การสื่อสารจอ I2C และนาฬิกาจับเวลาไมโครวินาที"
-      },
-      {
-        html: `<span class="kw">import</span> neopixel, ssd1306, time`,
-        tag: "Display & Ring Drivers",
-        en: "Imports drivers for the 12-LED RGB Ring (neopixel), the 0.91\" OLED screen (ssd1306), and time delays.",
-        th: "นำเข้าไลบรารีสำหรับสั่งงานวงแหวนไฟ RGB 12 ดวง (neopixel), หน้าจอ OLED (ssd1306) และคำสั่งหน่วงเวลา"
-      },
-      {
-        html: `trig = Pin(${s1}, Pin.OUT); echo = Pin(<span class="nm">3</span>, Pin.IN)`,
-        tag: "Box #13 • HC-SR04 Sonar",
-        en: "Sets GP2 as an OUTPUT mouth to fire the 40 kHz ping, and GP3 as an INPUT ear (protected by our 1kΩ + 2kΩ voltage divider!).",
-        th: "ตั้งขา GP2 เป็นขาออก (OUT) เพื่อสั่งยิงเสียงโซนาร์ และขา GP3 เป็นขาเข้า (IN) รอฟังเสียงสะท้อนที่ลดแรงดันผ่านตัวต้านทานแล้ว",
-        cpFocus: "cp1"
-      },
-      {
-        html: `buz = PWM(Pin(<span class="nm">15</span>))`,
-        tag: "Box #05 • Piezo Buzzer",
-        en: "Wraps GP15 in Pulse-Width Modulation (PWM) so we can vibrate the piezo disc at 980 Hz to make an alarm tone.",
-        th: "เปิดโหมด PWM ที่ขา GP15 เพื่อสั่งสั่นแผ่นลำโพงเปียโซด้วยความถี่ 980 Hz ให้เกิดเสียงไซเรน"
-      },
-      {
-        html: `srv = PWM(Pin(<span class="nm">16</span>)); srv.freq(<span class="nm">50</span>)`,
-        tag: "Maker Gear • SG90 Servo",
-        en: "Standard hobby servos listen to 50 pulses per second (50 Hz) on GP16 to know whether to spin forward, backward, or stop.",
-        th: "มอเตอร์เซอร์โวมาตรฐานจะรับคำสั่งที่ความถี่ 50 Hz บนขา GP16 เพื่อควบคุมจังหวะหมุนดึงก้านลวดหรือหยุดนิ่ง"
-      },
-      {
-        html: `np = neopixel.NeoPixel(Pin(<span class="nm">28</span>), <span class="nm">12</span>)`,
-        tag: "Box #17 • 12-LED RGB Ring",
-        en: "Tells Pico that 12 smart RGB LEDs are daisy-chained onto pin GP28.",
-        th: "บอกสมองกลว่ามีหลอดไฟอัจฉริยะ 12 ดวงเรียงต่อกันอยู่ที่สายสัญญาณขา GP28"
-      },
-      {
-        html: `i2c = I2C(<span class="nm">0</span>, sda=Pin(<span class="nm">0</span>), scl=Pin(<span class="nm">1</span>))`,
-        tag: "Box #11 • I2C Bus",
-        en: "Starts I2C channel 0 using GP0 for Data (SDA) and GP1 for Clock (SCL).",
-        th: "เปิดช่องสื่อสารความเร็วสูง I2C ชุดที่ 0 โดยใช้ขา GP0 ส่งข้อมูล (SDA) และ GP1 ส่งจังหวะนาฬิกา (SCL)"
-      },
-      {
-        html: `oled = ssd1306.SSD1306_I2C(<span class="nm">128</span>, <span class="nm">32</span>, i2c)`,
-        tag: "Box #11 • 128×32 OLED",
-        en: "Creates our 128-pixel wide by 32-pixel tall OLED canvas so Chompy can show cute ASCII faces!",
-        th: "สร้างกระดานวาดภาพขนาดกว้าง 128 สูง 32 พิกเซล สำหรับวาดใบหน้าเจ้าชอมปี้ขึ้นจอ"
-      },
-      {
-        html: `<span class="kw">def</span> <span class="fn">get_cm</span>():`,
-        tag: "Function • Distance Radar",
-        en: "Defines a reusable function that measures and returns the distance in centimetres every time we call get_cm().",
-        th: "สร้างฟังก์ชันวัดระยะทาง เพื่อให้เรียกใช้งานซ้ำได้เรื่อย ๆ ในลูปหลัก"
-      },
-      {
-        html: `    trig.low(); time.sleep_us(<span class="nm">2</span>); trig.high(); time.sleep_us(<span class="nm">10</span>); trig.low()`,
-        tag: "10-Microsecond Ping",
-        en: "Pulses the Trig pin HIGH for 10 millionths of a second (10 µs), telling HC-SR04 to fire 8 ultrasonic chirps!",
-        th: "ยกไฟขา Trig ขึ้นเป็น HIGH นาน 10 ไมโครวินาที เพื่อกระตุ้นให้โมดูลยิงคลื่นเสียงอัลตราโซนิกออกไป 8 ลูกคลื่น"
-      },
-      {
-        html: `    t = time_pulse_us(echo, <span class="nm">1</span>, <span class="nm">25000</span>)`,
-        tag: "Microsecond Stopwatch",
-        en: "Measures how many microseconds Echo stays HIGH (with a 25,000 µs timeout so the code never freezes if nothing is in front).",
-        th: "จับเวลาเป็นไมโครวินาทีว่าขา Echo ค้างสถานะ HIGH นานเท่าไหร่ (ตั้งเวลาตัดที่ 25,000 µs กันโปรแกรมค้างเมื่อไม่มีวัตถุ)"
-      },
-      {
-        html: `    <span class="kw">return</span> <span class="nm">999</span> <span class="kw">if</span> t &lt; <span class="nm">0</span> <span class="kw">else</span> (t * <span class="nm">0.0343</span>) / ${s2}`,
-        tag: "Speed of Sound Formula",
-        en: "Sound travels 0.0343 cm per microsecond. Dividing by 2 converts the round-trip echo into actual distance to the hand!",
-        th: "เสียงเดินทางได้ 0.0343 ซม. ต่อไมโครวินาที เมื่อคูณเวลาแล้วหาร 2 (ไป-กลับ) จะได้ระยะห่างจริงเป็นเซนติเมตร!",
-        cpFocus: "cp2"
-      },
-      {
-        html: `<span class="kw">def</span> <span class="fn">spin</span>(us, ms):`,
-        tag: "Function • 360° Servo Pulse",
-        en: "Spins the continuous SG90 servo for 'ms' milliseconds, then sends 1500000 ns (1.5 ms neutral pulse) to brake!",
-        th: "ฟังก์ชันสั่งเซอร์โว 360° ให้หมุนดึงก้านลวดเป็นเวลาสั้น ๆ (ms) แล้วส่งค่ากลาง 1.5 มิลลิวินาทีเพื่อเบรกให้หยุดนิ่ง"
-      },
-      {
-        html: `    srv.duty_ns(us * <span class="nm">1000</span>); time.sleep_ms(ms); srv.duty_ns(<span class="nm">1500000</span>)`,
-        tag: "Servo Brake Secret",
-        en: "1800 µs spins one way (pop up!), 1200 µs spins back (lie flat!), and 1500000 ns stops a 360° servo dead in its tracks.",
-        th: "ค่า 1800 หมุนดึงตัวขึ้น, ค่า 1200 ผ่อนกลับลงนอน และ 1500000 ns คือจุดหยุดหมุนของเซอร์โวรุ่น 360 องศา"
-      },
-      {
-        html: `<span class="kw">def</span> <span class="fn">mood</span>(txt, r, g):`,
-        tag: "Function • Face + Lights",
-        en: "Updates BOTH Chompy's OLED face text and all 12 RGB LEDs in one clean command!",
-        th: "ฟังก์ชันรวมร่าง สั่งเปลี่ยนทั้งข้อความหน้ามอนสเตอร์บนจอ OLED และสีไฟวงแหวนพร้อมกันในคำสั่งเดียว"
-      },
-      {
-        html: `    oled.fill(<span class="nm">0</span>); oled.text(txt, <span class="nm">0</span>, <span class="nm">12</span>); oled.show(); np.fill((r, g, <span class="nm">0</span>)); np.write()`,
-        tag: "Screen Wipe & NeoPixel Write",
-        en: "oled.fill(0) erases old letters first so text never overlaps; np.write() blasts the RGB colour out to the ring.",
-        th: "ล้างหน้าจอดำด้วย fill(0) ก่อนพิมพ์ข้อความใหม่ไม่ให้ซ้อนกัน แล้วใช้ np.write() ส่งค่าสีไฟออกไปที่วงแหวนจริง"
-      },
-      {
-        html: `up = <span class="kw">False</span>`,
-        tag: "State Memory Flag",
-        en: "Remembers whether Chompy is currently standing up (True) or napping flat (False) so the 360° motor doesn't keep spinning forever!",
-        th: "ตัวแปรความจำคอยเช็กว่าชอมปี้ดีดตัวขึ้นไปหรือยัง มอเตอร์ 360° จะได้หมุนดึงแค่จังหวะเดียว ไม่หมุนค้างตลอดเวลา"
-      },
-      {
-        html: `<span class="kw">while</span> <span class="kw">True</span>:`,
-        tag: "Infinite Guard Loop",
-        en: "Repeats Chompy's radar check forever—about 8 times every second!",
-        th: "ลูปไม่รู้จบ ให้เจ้าชอมปี้ตรวจเรดาร์เฝ้าโหลขนมซ้ำไปเรื่อย ๆ ประมาณ 8 ครั้งต่อวินาที!"
-      },
-      {
-        html: `    <span class="kw">if</span> <span class="fn">get_cm</span>() ${s3}:`,
-        tag: "Intruder Trigger!",
-        en: "Checks if a sneaky hand has entered Chompy's guard zone! If true, runs the alarm block right underneath.",
-        th: "ตรวจว่าระยะมือน้อยกว่าโซนเฝ้ายามที่ตั้งไว้หรือไม่ ถ้าใช่ ให้เข้าสู่โหมดดีดตัวและเปิดไซเรนทันที!",
-        cpFocus: "cp3"
-      },
-      {
-        html: `        <span class="fn">mood</span>(<span class="st">"(&gt;O&lt;) HANDS OFF!"</span>, <span class="nm">90</span>, <span class="nm">0</span>)`,
-        tag: "Angry Face + Red Ring",
-        en: "Shows '(>O<) HANDS OFF!' on the OLED and lights all 12 RGB LEDs bright crimson red (Red=90, Green=0).",
-        th: "เปลี่ยนหน้าจอเป็นหน้าดุ '(>O<) HANDS OFF!' พร้อมเปิดไฟวงแหวนสีแดงสดทั้ง 12 ดวง"
-      },
-      {
-        html: `        <span class="kw">if not</span> up: <span class="fn">spin</span>(<span class="nm">1800</span>, <span class="nm">180</span>); up = <span class="kw">True</span>`,
-        tag: "0.18s Pop-Up Jump!",
-        en: "If Chompy was napping, spins the servo for 180 ms (0.18s) to yank the paperclip rod upright to 90°, then sets up = True!",
-        th: "ถ้าเดิมนอนอยู่ ให้หมุนเซอร์โว 0.18 วินาทีเพื่อกระตุกก้านคลิปหนีบกระดาษให้ชอมปี้ดีดตั้งฉาก 90° แล้วจำค่า up = True"
-      },
-      {
-        html: `        buz.freq(<span class="nm">980</span>); buz.duty_u16(<span class="nm">25000</span>); time.sleep_ms(<span class="nm">120</span>); buz.duty_u16(<span class="nm">0</span>)`,
-        tag: "Piezo Siren Beep",
-        en: "Plays a crisp 980 Hz warning beep for 0.12 seconds, then silences duty_u16(0) between beeps so it pulses like a real alarm!",
-        th: "ส่งเสียงร้องเตือนความถี่ 980 Hz นาน 0.12 วินาที แล้วตัดเสียงเป็นจังหวะปี๊บ-ปี๊บเหมือนสัญญาณกันขโมยจริง"
-      },
-      {
-        html: `    <span class="kw">else</span>:`,
-        tag: "Coast is Clear",
-        en: "Runs whenever nothing is closer than your guard distance.",
-        th: "ทำงานเมื่อไม่มีมือใครยื่นเข้ามาในระยะเฝ้ายาม"
-      },
-      {
-        html: `        <span class="kw">if</span> up: <span class="fn">spin</span>(<span class="nm">1200</span>, <span class="nm">160</span>); up = <span class="kw">False</span>`,
-        tag: "Return to Nap",
-        en: "If Chompy was standing up, reverses the servo (1200 µs) for 0.16s to lay him back down flat and resets up = False.",
-        th: "ถ้าชอมปี้เพิ่งยืนขู่เสร็จ ให้หมุนเซอร์โวย้อนกลับ (1200) นาน 0.16 วินาทีเพื่อพับตัวลงนอนพักเหมือนเดิม"
-      },
-      {
-        html: `        <span class="fn">mood</span>(<span class="st">"(-_-) zZz SAFE"</span>, <span class="nm">0</span>, <span class="nm">25</span>); time.sleep_ms(<span class="nm">120</span>)`,
-        tag: "Sleepy Face + Soft Green",
-        en: "Displays '(-_-) zZz SAFE' with a calm emerald-green glow (Green=25) and waits 0.12s before the next radar ping.",
-        th: "แสดงหน้าหลับปุ๋ย '(-_-) zZz SAFE' พร้อมไฟสีเขียวอ่อนสบายตา แล้วพัก 0.12 วินาทีก่อนยิงเรดาร์รอบถัดไป"
-      }
-    ];
-  }
-
-  function buildRawMicroPython(st) {
-    const pin = st.cpAnswers.cp1 || "2";
-    const div = st.cpAnswers.cp2 || "2";
-    const cond = st.cpAnswers.cp3 || "< 25";
-    return [
-      "from machine import Pin, PWM, I2C, time_pulse_us",
-      "import neopixel, ssd1306, time",
-      "",
-      `trig = Pin(${pin}, Pin.OUT)`,
-      "echo = Pin(3, Pin.IN)",
-      "buz = PWM(Pin(15))",
-      "srv = PWM(Pin(16)); srv.freq(50)",
-      "np = neopixel.NeoPixel(Pin(28), 12)",
-      "i2c = I2C(0, sda=Pin(0), scl=Pin(1))",
-      "oled = ssd1306.SSD1306_I2C(128, 32, i2c)",
-      "",
-      "def get_cm():",
-      "    trig.low(); time.sleep_us(2)",
-      "    trig.high(); time.sleep_us(10)",
-      "    trig.low()",
-      "    t = time_pulse_us(echo, 1, 25000)",
-      `    return 999 if t < 0 else (t * 0.0343) / ${div}`,
-      "",
-      "def spin(us, ms):",
-      "    srv.duty_ns(us * 1000)",
-      "    time.sleep_ms(ms)",
-      "    srv.duty_ns(1500000)",
-      "",
-      "def mood(txt, r, g):",
-      "    oled.fill(0); oled.text(txt, 0, 12)",
-      "    oled.show()",
-      "    np.fill((r, g, 0)); np.write()",
-      "",
-      "up = False",
-      "while True:",
-      `    if get_cm() ${cond}:`,
-      '        mood("(>O<) HANDS OFF!", 90, 0)',
-      "        if not up:",
-      "            spin(1800, 180); up = True",
-      "        buz.freq(980); buz.duty_u16(25000)",
-      "        time.sleep_ms(120); buz.duty_u16(0)",
-      "    else:",
-      "        if up:",
-      "            spin(1200, 160); up = False",
-      '        mood("(-_-) zZz SAFE", 0, 25)',
-      "    time.sleep_ms(120)"
-    ].join("\n");
-  }
-
-  // ---------- Application State ----------
   const state = {
-    view: "project", // starts right on Pop-Up Monster so mobile visitors can play immediately!
-    search: "",
-    levelFilter: "All",
-    partFilter: null,
-    activeTab: "sim",
-    simDist: 52,
-    simSound: false,
-    checkedParts: {},
-    craftStep: 1,
-    wiringStage: 1,
-    checkedWires: {},
-    selectedLine: 2,
-    cpAnswers: { cp1: null, cp2: null, cp3: null },
-    cpFeedback: {}
+    drawerOpen: false,
+    q: "",
+    lvl: "All",
+    partChip: null,
+    partsDone: {},
+    wiresDone: {},
+    simCm: 55,
+    simBeep: false,
+    activeLine: 2,
+    ans: { cp1: null, cp2: null, cp3: null },
+    hints: {}
   };
 
-  // Optional gentle WebAudio 980Hz beep when Sound toggle is ON
   let audioCtx = null;
-  function playPiezoBeep() {
-    if (!state.simSound) return;
+  function beep980() {
+    if (!state.simBeep) return;
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "square";
-      osc.frequency.value = 980;
-      gain.gain.value = 0.05;
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.11);
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "square";
+      o.frequency.value = 980;
+      g.gain.value = 0.05;
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start();
+      o.stop(audioCtx.currentTime + 0.12);
     } catch (_) {}
   }
 
-  // ---------- Top-Level View & Language Handlers ----------
-  const catalogView = document.getElementById("catalogView");
-  const projectView = document.getElementById("projectView");
-  const tabContent = document.getElementById("tabContent");
+  function getCodeRows() {
+    const s1 = state.ans.cp1 ? `<span class="slot-ok">${state.ans.cp1}</span>` : `<span class="slot-q">[1: ? ]</span>`;
+    const s2 = state.ans.cp2 ? `<span class="slot-ok">${state.ans.cp2}</span>` : `<span class="slot-q">[2: ? ]</span>`;
+    const s3 = state.ans.cp3 ? `<span class="slot-ok">${state.ans.cp3.replace("<", "&lt;")}</span>` : `<span class="slot-q">[3: ? ]</span>`;
 
-  function setView(v) {
-    state.view = v;
-    catalogView.style.display = v === "catalog" ? "block" : "none";
-    projectView.style.display = v === "project" ? "block" : "none";
-    if (v === "catalog") renderCatalog();
-    else renderActiveTab();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    return [
+      { code: `<span class="kw">from</span> machine <span class="kw">import</span> Pin, PWM, I2C, time_pulse_us`, en: "Loads Pico's hardware tools: digital Pins, PWM pulses, I2C screen bus, and microsecond timer.", th: "ดึงเครื่องมือสั่งงานบอร์ด ทั้งขาสัญญาณ Pin, คลื่น PWM, จอ I2C และตัวจับเวลาไมโครวินาที" },
+      { code: `<span class="kw">import</span> neopixel, ssd1306, time`, en: "Imports drivers for the 12-LED RGB Ring (neopixel), OLED screen (ssd1306), and delays.", th: "นำเข้าชุดคำสั่งควบคุมวงแหวนไฟ 12 ดวง (neopixel), จอ OLED (ssd1306) และคำสั่งหน่วงเวลา" },
+      { code: `trig = Pin(${s1}, Pin.OUT); echo = Pin(<span class="nm">3</span>, Pin.IN)`, en: "GP2 fires the 40 kHz ultrasonic ping out; GP3 listens for the 3.3V echo coming back!", th: "ตั้งขา GP2 เป็นขาออกสั่งยิงคลื่นเสียง และ GP3 เป็นขาเข้ารอรับเสียงสะท้อนที่ลดแรงดันแล้ว", cp: "cp1" },
+      { code: `buz = PWM(Pin(<span class="nm">15</span>))`, en: "Connects the KY-006 piezo buzzer on GP15 to PWM so we can play a 980 Hz alarm tone.", th: "เปิดโหมด PWM ที่ขา GP15 เพื่อสั่งสั่นลำโพงเปียโซสร้างเสียงไซเรนเตือนภัย" },
+      { code: `srv = PWM(Pin(<span class="nm">16</span>)); srv.freq(<span class="nm">50</span>)`, en: "Servos listen to 50 pulses per second (50 Hz) on GP16 to spin or stop.", th: "ตั้งความถี่มาตรฐานเซอร์โว 50 Hz บนขา GP16 เพื่อสั่งหมุนดึงก้านลวด" },
+      { code: `np = neopixel.NeoPixel(Pin(<span class="nm">28</span>), <span class="nm">12</span>)`, en: "Sets up all 12 addressable RGB LEDs on single data pin GP28.", th: "ตั้งค่าหลอดไฟอัจฉริยะ RGB ทั้ง 12 ดวงที่ต่อพ่วงบนสายสัญญาณขา GP28" },
+      { code: `i2c = I2C(<span class="nm">0</span>, sda=Pin(<span class="nm">0</span>), scl=Pin(<span class="nm">1</span>))`, en: "Opens I2C bus 0 on GP0 (Data) and GP1 (Clock) for the OLED screen.", th: "เปิดช่องสื่อสาร I2C ที่ขา GP0 (ข้อมูล) และ GP1 (สัญญาณนาฬิกา) สำหรับจอภาพ" },
+      { code: `oled = ssd1306.SSD1306_I2C(<span class="nm">128</span>, <span class="nm">32</span>, i2c)`, en: "Creates our 128×32 pixel screen canvas to draw Chompy's cute expressions!", th: "สร้างหน้าจอกว้าง 128 สูง 32 พิกเซล สำหรับแสดงสีหน้าเจ้าชอมปี้" },
+      { code: `<span class="kw">def</span> <span class="fn">get_cm</span>():`, en: "Reusable radar function that returns the hand distance in centimetres.", th: "ฟังก์ชันเรดาร์วัดระยะทาง คืนค่ากลับมาเป็นหน่วยเซนติเมตร" },
+      { code: `    trig.low(); time.sleep_us(<span class="nm">2</span>); trig.high(); time.sleep_us(<span class="nm">10</span>); trig.low()`, en: "Fires a tiny 10-microsecond HIGH trigger pulse to launch the sonar wave!", th: "ส่งสัญญาณไฟ HIGH สั้น ๆ 10 ไมโครวินาที เพื่อสั่งยิงคลื่นเสียงอัลตราโซนิกออกไป" },
+      { code: `    t = time_pulse_us(echo, <span class="nm">1</span>, <span class="nm">25000</span>)`, en: "Counts microseconds while Echo is HIGH (25,000 µs timeout prevents freezing).", th: "จับเวลาเป็นไมโครวินาทีตอนขา Echo รับเสียงสะท้อน (มีตัวตัดเวลา 25,000 µs กันค้าง)" },
+      { code: `    <span class="kw">return</span> <span class="nm">999</span> <span class="kw">if</span> t &lt; <span class="nm">0</span> <span class="kw">else</span> (t * <span class="nm">0.0343</span>) / ${s2}`, en: "Multiplies time by speed of sound (0.0343 cm/µs) and divides by 2 for one-way distance!", th: "เอาเวลาคูณความเร็วเสียง 0.0343 แล้วหาร 2 (ตัดระยะไป-กลับ) ได้ระยะห่างจริงเป็นซม.!", cp: "cp2" },
+      { code: `<span class="kw">def</span> <span class="fn">spin</span>(us, ms):`, en: "Spins the 360° servo for 'ms' milliseconds, then sends 1500000 ns neutral brake!", th: "ฟังก์ชันหมุนเซอร์โว 360° ตามเวลาที่กำหนด แล้วส่งสัญญาณกลาง 1500000 ns เพื่อเบรกให้หยุด" },
+      { code: `    srv.duty_ns(us * <span class="nm">1000</span>); time.sleep_ms(ms); srv.duty_ns(<span class="nm">1500000</span>)`, en: "1800 spins up, 1200 spins back down, and 1500000 stops the motor cleanly.", th: "1800 หมุนดึงตัวชอมปี้ขึ้น, 1200 ผ่อนกลับลงนอน และ 1500000 สั่งหยุดหมุนทันที" },
+      { code: `<span class="kw">def</span> <span class="fn">mood</span>(txt, r, g):`, en: "Helper function that updates both the OLED face and RGB Ring colour together!", th: "ฟังก์ชันเปลี่ยนข้อความใบหน้าบนจอ OLED พร้อมเปลี่ยนสีวงแหวนไฟในคำสั่งเดียว" },
+      { code: `    oled.fill(<span class="nm">0</span>); oled.text(txt, <span class="nm">0</span>, <span class="nm">12</span>); oled.show(); np.fill((r, g, <span class="nm">0</span>)); np.write()`, en: "Clears old pixels with fill(0), draws new face text, and blasts RGB colour to all 12 LEDs.", th: "ล้างจอดำก่อนวาดข้อความใหม่ไม่ให้ตัวอักษรซ้อนกัน แล้วส่งสีไฟออกหลอดทั้ง 12 ดวง" },
+      { code: `up = <span class="kw">False</span>`, en: "Memory flag! Remembers if Chompy is already popped up so the 360° servo spins only once.", th: "ตัวแปรจำสถานะว่าชอมปี้ดีดตัวขึ้นหรือยัง มอเตอร์ 360° จะได้ไม่หมุนดึงซ้ำค้างตลอดเวลา" },
+      { code: `<span class="kw">while</span> <span class="kw">True</span>:`, en: "Main loop that guards your snack jar non-stop!", th: "ลูปหลักที่คอยตรวจเฝ้าโหลขนมซ้ำไปเรื่อย ๆ ไม่หยุดพัก!" },
+      { code: `    <span class="kw">if</span> <span class="fn">get_cm</span>() ${s3}:`, en: "Checks if a sneaky hand came closer than your guard threshold!", th: "เช็กว่ามีมือยื่นเข้ามาใกล้กว่าระยะเฝ้ายามที่เราตั้งไว้หรือไม่!", cp: "cp3" },
+      { code: `        <span class="fn">mood</span>(<span class="st">"(&gt;O&lt;) HANDS OFF!"</span>, <span class="nm">90</span>, <span class="nm">0</span>)`, en: "Shows angry face '(>O<) HANDS OFF!' and flashes the RGB ring bright red!", th: "โชว์หน้าดุ '(>O<) HANDS OFF!' บนจอ OLED พร้อมเปิดไฟวงแหวนสีแดงสด!" },
+      { code: `        <span class="kw">if not</span> up: <span class="fn">spin</span>(<span class="nm">1800</span>, <span class="nm">180</span>); up = <span class="kw">True</span>`, en: "Yanks the paperclip linkage for 0.18s so Chompy pops upright to 90°!", th: "สั่งเซอร์โวดึงก้านลวด 0.18 วินาที ให้ชอมปี้ดีดตัวตั้งฉาก 90° แล้วจำสถานะ up = True!" },
+      { code: `        buz.freq(<span class="nm">980</span>); buz.duty_u16(<span class="nm">25000</span>); time.sleep_ms(<span class="nm">120</span>); buz.duty_u16(<span class="nm">0</span>)`, en: "Beeps a 980 Hz siren pulse for 0.12s!", th: "ส่งเสียงร้องเตือนความถี่ 980 Hz เป็นจังหวะปี๊บ-ปี๊บ!" },
+      { code: `    <span class="kw">else</span>:`, en: "When the hand retreats safely outside the guard zone...", th: "เมื่อมือถอยออกไปพ้นระยะเฝ้ายามแล้ว..." },
+      { code: `        <span class="kw">if</span> up: <span class="fn">spin</span>(<span class="nm">1200</span>, <span class="nm">160</span>); up = <span class="kw">False</span>`, en: "Gently lowers Chompy back down flat to nap again!", th: "หมุนเซอร์โวย้อนกลับ 0.16 วินาที พับตัวชอมปี้ลงกลับไปนอนพักเหมือนเดิม" },
+      { code: `        <span class="fn">mood</span>(<span class="st">"(-_-) zZz SAFE"</span>, <span class="nm">0</span>, <span class="nm">25</span>); time.sleep_ms(<span class="nm">120</span>)`, en: "Shows sleepy face '(-_-) zZz SAFE' with calm green LEDs.", th: "ขึ้นหน้าหลับปุ๋ย '(-_-) zZz SAFE' พร้อมไฟสีเขียวสบายตา" }
+    ];
   }
 
-  document.getElementById("openCatalogBtn").addEventListener("click", () => setView("catalog"));
-  document.getElementById("brandHomeBtn").addEventListener("click", () => {
-    setView(state.view === "catalog" ? "project" : "catalog");
+  function rawPython() {
+    const p = state.ans.cp1 || "2";
+    const d = state.ans.cp2 || "2";
+    const c = state.ans.cp3 || "< 25";
+    return `from machine import Pin, PWM, I2C, time_pulse_us
+import neopixel, ssd1306, time
+
+trig = Pin(${p}, Pin.OUT)
+echo = Pin(3, Pin.IN)
+buz = PWM(Pin(15))
+srv = PWM(Pin(16)); srv.freq(50)
+np = neopixel.NeoPixel(Pin(28), 12)
+i2c = I2C(0, sda=Pin(0), scl=Pin(1))
+oled = ssd1306.SSD1306_I2C(128, 32, i2c)
+
+def get_cm():
+    trig.low(); time.sleep_us(2)
+    trig.high(); time.sleep_us(10)
+    trig.low()
+    t = time_pulse_us(echo, 1, 25000)
+    return 999 if t < 0 else (t * 0.0343) / ${d}
+
+def spin(us, ms):
+    srv.duty_ns(us * 1000)
+    time.sleep_ms(ms)
+    srv.duty_ns(1500000)
+
+def mood(txt, r, g):
+    oled.fill(0); oled.text(txt, 0, 12)
+    oled.show()
+    np.fill((r, g, 0)); np.write()
+
+up = False
+while True:
+    if get_cm() ${c}:
+        mood("(>O<) HANDS OFF!", 90, 0)
+        if not up:
+            spin(1800, 180); up = True
+        buz.freq(980); buz.duty_u16(25000)
+        time.sleep_ms(120); buz.duty_u16(0)
+    else:
+        if up:
+            spin(1200, 160); up = False
+        mood("(-_-) zZz SAFE", 0, 25)
+    time.sleep_ms(120)
+`;
+  }
+
+  // ---------- Render Complete Cute Storybook ----------
+  const root = document.getElementById("storybookRoot");
+
+  function renderBook() {
+    const pCount = Object.values(state.partsDone).filter(Boolean).length;
+    const solved = Object.values(state.ans).filter(Boolean).length;
+    const unlocked = solved === 3;
+    const rows = getCodeRows();
+    const cur = rows[state.activeLine] || rows[2];
+    const isAlert = state.simCm < 25;
+
+    root.innerHTML = `
+      <!-- GIANT FULL-BLEED ISOMETRIC HERO COVER (FROM PAGE 1 OF APPROVED PDF!) -->
+      <div class="hero-art-bleed">${ART.hero_cover || ""}</div>
+
+      <!-- CHAPTER 1: COVER INTRO & MISSION STORY WITH BIT-BOT -->
+      <section class="chapter" id="sec-story">
+        <div class="kicker">INTERMEDIATE</div>
+        <h1 class="book-h1">Snack-Guard Pop-Up Monster!</h1>
+        <div class="cover-th th">เจ้ามอนสเตอร์ป๊อปอัปเฝ้าคลังขนม!</div>
+
+        <p class="en">Build <span class="hl-en">Chompy</span>—a cheeky robot monster who naps beside your cookies and <span class="hl-en">JUMPS UP</span> when sneaky hands come close!</p>
+        <p class="th">ประดิษฐ์ <span class="hl-th">"เจ้าชอมปี้"</span> หุ่นยนต์มอนสเตอร์จอมกวนที่แกล้งหลับเฝ้าขนม และ <span class="hl-th">ดีดตัวป๊อปอัป</span> พร้อมร้องเตือนทันทีที่มีมือแอบย่องเข้ามาใกล้!</p>
+
+        <div class="buddy-row">
+          <div class="buddy-icon">${ART.bitbot_wave || ""}</div>
+          <div>
+            <div class="en">"Hi Maker! I'm <span class="hl-en">Bit-Bot</span>. Let's combine your sensor modules with an <span class="hl-en">SG90 servo</span>!"</div>
+            <div class="th" style="margin-bottom:0;">"สวัสดีนักประดิษฐ์! เราชื่อบิตบอท มาจับคู่โมดูลเซนเซอร์เข้ากับ <span class="hl-th">เซอร์โว SG90</span> กันเลย!"</div>
+          </div>
+        </div>
+
+        <h3 class="book-h3">Science Powers You'll Gain</h3>
+        <div class="power-item">
+          <div class="en">1. <span class="hl-en">Ultrasonic Echolocation</span> — Measure distance with 40 kHz waves.</div>
+          <div class="th" style="margin-bottom:0;">วัดระยะทางด้วย <span class="hl-th">คลื่นเสียงความถี่สูง 40 kHz</span> เหมือนค้างคาว</div>
+        </div>
+        <div class="power-item power-item-amber">
+          <div class="en">2. <span class="hl-en">Voltage Divider</span> — Step 5V Echo down to 3.3V (1kΩ + 2kΩ).</div>
+          <div class="th" style="margin-bottom:0;"><span class="hl-th">วงจรแบ่งแรงดันไฟฟ้า</span> ลดไฟ 5V เหลือ 3.3V อย่างปลอดภัย</div>
+        </div>
+        <div class="power-item power-item-rose" style="margin-bottom:0;">
+          <div class="en">3. <span class="hl-en">Linkage Mechanics</span> — Turn motor spin into a 90° pop-up jump!</div>
+          <div class="th" style="margin-bottom:0;"><span class="hl-th">กลไกก้านกระทุ้ง</span> เปลี่ยนแรงหมุนมอเตอร์เป็นแรงดึงป๊อปอัป 90°!</div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2: GIANT ILLUSTRATED DESK PARTS (PAGES 3 & 4 OF PDF!) -->
+      <section class="chapter" id="sec-parts">
+        <div class="parts-header-bar">
+          <h2 class="book-h2" style="margin-bottom:0;">What You Need on Your Desk</h2>
+          <span class="parts-counter-pill" id="partsCounterPill">✓ ${pCount} / 8 Ready on Desk</span>
+        </div>
+        <p class="th">แตะที่การ์ดอุปกรณ์แต่ละชิ้นเมื่อหยิบเตรียมไว้บนโต๊ะครบแล้วได้เลยค่ะ</p>
+
+        <div class="parts-grid" id="partsGridArea">
+          ${PARTS.map((p) => {
+            const ck = !!state.partsDone[p.id];
+            return `
+              <div class="part-card ${ck ? "checked" : ""}" data-partcard="${p.id}">
+                <div class="part-card-head">
+                  <span class="part-badge ${p.cls}">${p.badge}</span>
+                  <span class="part-tick">${ck ? "✓ Ready!" : "Tap ✓"}</span>
+                </div>
+                <div class="giant-art" style="margin:0;">${p.art || ""}</div>
+                <div class="part-title-en">${p.en}</div>
+                <div class="part-title-th th" style="margin-bottom:0;">${p.th}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: SCIENCE CONCEPTS (BAT SONAR & 3D PAPERCLIP LINKAGE) -->
+      <section class="chapter">
+        <div class="kicker kicker-blue">SCIENCE CONCEPT 1</div>
+        <h2 class="book-h2">How Chompy Sees: Bat Sonar!</h2>
+        <div class="giant-art">${ART.sonar_diagram || ""}</div>
+
+        <p class="en">Speaker <span class="hl-en">"T"</span> fires an ultrasonic <span class="hl-en">40 kHz</span> ping. When a hand steps closer than <span class="hl-en">25 cm</span>, the echo bounces back into microphone <span class="hl-en">"R"</span>!</p>
+        <p class="th">ลำโพงข้าง "T" ยิงคลื่นเสียงความถี่สูง 40 kHz ออกไป เมื่อมีมือยื่นเข้ามาใกล้กว่า <span class="hl-th">25 ซม.</span> <span class="hl-th">เสียงสะท้อน (Echo)</span> จะเด้งกลับเข้าไมโครโฟนข้าง "R"!</p>
+
+        <div class="power-item power-item-amber" style="margin-bottom:0;">
+          <div class="en">Why <span class="hl-en">1kΩ + 2kΩ</span>? Dividing <span class="hl-en">5V → 3.3V</span>!</div>
+          <div class="th" style="margin-bottom:0;">ขา Echo ส่งไฟ 5V ออกมา ตัวต้านทานคู่จึงช่วย <span class="hl-th">แบ่งแรงดันไฟฟ้าเหลือ 3.3V</span> เพื่อปกป้องชิป RP2040!</div>
+        </div>
+      </section>
+
+      <section class="chapter" id="sec-craft">
+        <div class="kicker">SCIENCE CONCEPT 2</div>
+        <h2 class="book-h2">How Chompy Jumps: Wire Linkage!</h2>
+        <div class="giant-art">${ART.paperclip_diagram || ""}</div>
+
+        <p class="en">Unbend 1 metal paperclip into an L-shaped push-pull rod (<span class="hl-en">2.5 cm + 7 cm</span>) with a tiny <span class="hl-en">3 mm Z-hook</span> on the tip.</p>
+        <p class="th">กางคลิปหนีบกระดาษเหล็ก 1 ตัว ดัดเป็น <span class="hl-th">ก้านส่งกำลังรูปตัว L</span> (ยาว 2.5 ซม. และ 7 ซม.) แล้วพับปลายสุดเป็น <span class="hl-th">ตะขอตัว Z ยาว 3 มม.</span></p>
+
+        <div class="buddy-row buddy-row-amber" style="margin-bottom:0;">
+          <div class="buddy-icon">${ART.bitbot_goggles || ""}</div>
+          <div>
+            <div class="en"><span class="hl-en">Clear tape</span> holds the 2.5 cm arm flat behind Chompy—zero hot glue needed!</div>
+            <div class="th" style="margin-bottom:0;">ใช้แค่ <span class="hl-th">เทปใส</span> แปะทาบก้านส่วน 2.5 ซม. ไว้ด้านหลังตัวชอมปี้ได้เลย ไม่ต้องใช้ปืนกาวร้อน!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: GIANT CRAFT STEPS 1, 2 & 3 + INTERACTIVE POP-UP PLAY BAR -->
+      <section class="chapter">
+        <div class="kicker kicker-rose">CRAFT BUILD (1/2)</div>
+        <h2 class="book-h2">Steps 1 &amp; 2: Cut &amp; Hook the Arm!</h2>
+        <div class="giant-art">${ART.cutout_horn || ""}</div>
+        <p class="en">Fold along the <span class="hl-en">blue hinge line</span> and tape the bottom flap to your desk, then slip the Z-hook into the <span class="hl-en">outer hole</span> of the servo horn.</p>
+        <p class="th" style="margin-bottom:28px;">พับครึ่งตาม <span class="hl-th">เส้นประสีฟ้า</span> แล้วแปะแถบฐานติดกับพื้นโต๊ะ จากนั้นคล้องปลายตะขอตัว Z เข้าที่ <span class="hl-th">รูริมสุด</span> ของแขนพลาสติกเซอร์โว</p>
+
+        <div class="kicker kicker-green">CRAFT BUILD (2/2)</div>
+        <h2 class="book-h2">Step 3: Napping vs Pop-Up Action!</h2>
+        <div class="giant-art">${ART.popup_states || ""}</div>
+        <p class="en"><span class="hl-en">360° Servo Secret:</span> Tape a small folded <span class="hl-en">card stopper</span> behind Chompy so a short <span class="hl-en">0.18-second</span> spin pulls him upright to 90° every time!</p>
+        <p class="th">เคล็ดลับเซอร์โว 360°: แปะกระดาษแข็งพับเป็น <span class="hl-th">เสากั้นด้านหลัง</span> เมื่อสั่งหมุนสั้น ๆ <span class="hl-th">0.18 วินาที</span> ตัวชอมปี้จะตั้งฉาก 90° เป๊ะทุกครั้ง!</p>
+
+        <!-- Playful Interactive Distance Slider Tester -->
+        <div class="play-sim-box">
+          <div class="en" id="simLiveStatus">
+            🎮 Test Chompy's Radar: <span class="hl-en">${state.simCm} cm</span> →
+            ${isAlert ? '<span style="color:#e11d48;">BOING! 90° POP UP! (&gt;O&lt;) HANDS OFF!</span>' : '<span style="color:#059669;">Napping Flat (-_-) zZz SAFE</span>'}
+          </div>
+          <div class="th" style="margin-bottom:4px;">ลองเลื่อนระยะมือเล่นดูได้เลยค่ะ ถ้าน้อยกว่า 25 ซม. เจ้าชอมปี้จะดีดตัวพร้อมร้องเตือน!</div>
+          <div class="sim-slider-row">
+            <input id="simRangeInput" class="sim-range" type="range" min="5" max="75" value="${state.simCm}" />
+            <button class="sim-pill-btn ${isAlert ? "active-alert" : ""}" id="simSneakBtn" type="button">👋 Sneak Hand (12 cm)</button>
+            <button class="sim-pill-btn" id="simSafeBtn" type="button" style="border-color:#059669;color:#047857;">🏃 Step Back (55 cm)</button>
+            <button class="sim-pill-btn" id="simSoundBtn" type="button" style="border-color:#0284c7;color:#0369a1;">
+              ${state.simBeep ? "🔊 Beep: ON" : "🔇 Beep: OFF"}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5: GIANT BREADBOARD HOOKUP (1/2) & (2/2) -->
+      <section class="chapter" id="sec-hookup">
+        <h2 class="book-h2">Hookup (1/2): Power &amp; Sonar</h2>
+        <div class="giant-art">${ART.hookup_1 || ""}</div>
+
+        <div class="wire-list">
+          <div class="wire-line wire-red ${state.wiresDone.w1 ? "wired" : ""}" data-wire="w1">
+            <span>● POWER: 4×AA (+6V) → <span class="hl-en">1N4002</span> (silver band to +Rail) → <span class="pin-hl">VSYS</span> | (–) → GND</span>
+            <span>${state.wiresDone.w1 ? "✅" : "⬜"}</span>
+          </div>
+          <div class="wire-line ${state.wiresDone.w2 ? "wired" : ""}" data-wire="w2">
+            <span>● SONAR (#13): VCC → Red +Rail | Trig → <span class="pin-hl">GP2</span> | GND → Blue GND Rail</span>
+            <span>${state.wiresDone.w2 ? "✅" : "⬜"}</span>
+          </div>
+          <div class="wire-line wire-amber ${state.wiresDone.w3 ? "wired" : ""}" data-wire="w3">
+            <span>● DIVIDER (#02): Echo → 1kΩ → <span class="pin-hl">GP3</span>, plus 2kΩ from <span class="pin-hl">GP3</span> → Blue GND Rail</span>
+            <span>${state.wiresDone.w3 ? "✅" : "⬜"}</span>
+          </div>
+        </div>
+
+        <h2 class="book-h2" style="margin-top:34px;">Hookup (2/2): Screen &amp; Servo</h2>
+        <div class="giant-art">${ART.hookup_2 || ""}</div>
+
+        <div class="wire-list">
+          <div class="wire-line ${state.wiresDone.w4 ? "wired" : ""}" data-wire="w4">
+            <span>● OLED (#11): VCC → <span class="pin-hl">3V3</span> | GND → GND | SDA → <span class="pin-hl">GP0</span> | SCL → <span class="pin-hl">GP1</span></span>
+            <span>${state.wiresDone.w4 ? "✅" : "⬜"}</span>
+          </div>
+          <div class="wire-line wire-purple ${state.wiresDone.w5 ? "wired" : ""}" data-wire="w5">
+            <span>● RGB RING (#17): 5V → Red +Rail | GND → GND | DI → <span class="pin-hl">GP28</span></span>
+            <span>${state.wiresDone.w5 ? "✅" : "⬜"}</span>
+          </div>
+          <div class="wire-line wire-green ${state.wiresDone.w6 ? "wired" : ""}" data-wire="w6">
+            <span>● BUZZER (#05): S (Signal) → <span class="pin-hl">GP15</span> | – (GND) → Blue GND Rail</span>
+            <span>${state.wiresDone.w6 ? "✅" : "⬜"}</span>
+          </div>
+          <div class="wire-line wire-orange ${state.wiresDone.w7 ? "wired" : ""}" data-wire="w7">
+            <span>● SG90 SERVO: Red → Red +Rail | Brown → GND | Orange → <span class="pin-hl">GP16</span></span>
+            <span>${state.wiresDone.w7 ? "✅" : "⬜"}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 6: INTERACTIVE MONSTER CODE + BIT-BOT X-RAY + 3 CHECKPOINTS + GIANT COMIC -->
+      <section class="chapter" id="sec-code">
+        <div class="kicker kicker-blue">UNDERSTAND-TO-UNLOCK CODE LAB</div>
+        <h2 class="book-h2">Monster Brain Code (main.py)</h2>
+        <p class="en">Tap <span class="hl-en">any line of code</span> to ask Bit-Bot what it does, and solve the <span class="hl-en">3 golden slots</span> to unlock <span class="hl-en">Copy Code</span>!</p>
+        <p class="th">แตะบรรทัดโค้ดเพื่อให้อธิบายรายบรรทัด และตอบคำถามความเข้าใจ <span class="hl-th">3 ช่องสีส้ม</span> ให้ครบเพื่อปลดล็อกปุ่ม Copy ไปวางใน Thonny ค่ะ!</p>
+
+        <!-- 3 Understand-to-Unlock Cards -->
+        <div class="checkpoints-wrap" id="cpSection">
+          ${CHECKPOINTS.map((cp, i) => {
+            const pickedOk = state.ans[cp.id];
+            const h = state.hints[cp.id];
+            return `
+              <div class="cp-card ${pickedOk ? "solved" : ""}" id="cpcard_${cp.id}">
+                <div class="cp-title">
+                  <span>CHECKPOINT ${i + 1} • ${cp.tag}</span>
+                  <span>${pickedOk ? "✓ Unlocked!" : "Solve me"}</span>
+                </div>
+                <div class="en" style="font-size:1.06rem;">${cp.qEn}</div>
+                <div class="th" style="font-size:1.0rem;margin-bottom:4px;">${cp.qTh}</div>
+                <div class="cp-btns">
+                  ${cp.opts
+                    .map((o) => {
+                      let cls = "";
+                      if (pickedOk === o.v) cls = "ok";
+                      else if (h && h.v === o.v && !o.ok) cls = "bad";
+                      return `<button class="cp-choice ${cls}" data-cpid="${cp.id}" data-opt="${o.v}" type="button">${o.lbl}</button>`;
+                    })
+                    .join("")}
+                </div>
+                ${
+                  h
+                    ? `<div class="cp-hint">
+                        <div class="en" style="font-size:0.98rem;color:${h.ok ? "#065f46" : "#be123c"};">${h.en}</div>
+                        <div class="th" style="font-size:0.94rem;margin-bottom:0;">${h.th}</div>
+                      </div>`
+                    : ""
+                }
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <!-- Bit-Bot Live X-Ray Speech Bubble for Selected Code Line -->
+        <div class="buddy-row" id="xrayBubble" style="margin-bottom:14px;">
+          <div class="buddy-icon">${ART.bitbot_wave || ""}</div>
+          <div>
+            <div style="font-size:0.95rem;font-weight:900;color:#0284c7;margin-bottom:4px;">
+              🔍 BIT-BOT CODE X-RAY • LINE ${state.activeLine + 1} (Tap any line below!)
+            </div>
+            <div class="en">${cur.en}</div>
+            <div class="th" style="margin-bottom:0;">${cur.th}</div>
+          </div>
+        </div>
+
+        <!-- Big Dark-Navy Code Box (Exact PDF Look, Every Line Tappable!) -->
+        <div class="pdf-code-box">
+          ${rows
+            .map(
+              (r, idx) => `
+            <div class="code-row ${idx === state.activeLine ? "active-line" : ""}" data-ln="${idx}">
+              <span class="ln-no">${idx + 1}</span>
+              <span>${r.code}</span>
+            </div>`
+            )
+            .join("")}
+        </div>
+
+        <!-- Unlockable Copy & Download Buttons -->
+        <div class="copy-actions">
+          <button class="big-copy-btn ${unlocked ? "unlocked" : "locked"}" id="copyPyBtn" type="button">
+            ${
+              unlocked
+                ? "📋 Copy Complete MicroPython Code (main.py)"
+                : `🔒 Answer ${3 - solved} More Checkpoint(s) Above to Unlock Copy`
+            }
+          </button>
+          <button class="big-dl-btn" id="dlPyBtn" type="button" ${unlocked ? "" : "disabled"}>
+            ⬇ Download main.py
+          </button>
+        </div>
+
+        <!-- GIANT TWO-STATE COMIC (FROM PAGE 12 OF APPROVED PDF!) -->
+        <div class="giant-art">${ART.comic_states || ""}</div>
+
+        <!-- ENGINEER NOTES & TROUBLESHOOTING (FROM PAGE 13 OF PDF!) -->
+        <h3 class="book-h3">Code Secrets &amp; Quick Fixes</h3>
+        <div class="power-item">
+          <div class="en"><span class="hl-en">time_pulse_us(echo, 1, 25000)</span> — Times Echo in µs (× 0.0343 ÷ 2 = cm).</div>
+          <div class="th">จับเวลาเสียงสะท้อนเป็น <span class="hl-th">ไมโครวินาที</span> แล้วคูณความเร็วเสียงหารสองเพื่อหาระยะทาง</div>
+        </div>
+        <div class="power-item power-item-green">
+          <div class="en">Why <span class="hl-en">"up = True"</span>? Remembers Chompy popped up so the 360° servo stops!</div>
+          <div class="th"><span class="hl-th">ตัวแปรจำสถานะ</span> ว่าดีดตัวขึ้นแล้ว มอเตอร์ 360° จึงหมุนครั้งเดียวไม่หมุนค้าง</div>
+        </div>
+        <div class="power-item power-item-amber">
+          <div class="en">1. Stuck at <span class="hl-en">999 cm</span>? Check 1kΩ + 2kΩ on GP3 and VCC on Red +Rail.</div>
+          <div class="th">เช็ก <span class="hl-th">ตัวต้านทานที่ขา GP3</span> และสายไฟเลี้ยง VCC ของเซนเซอร์โซนาร์</div>
+        </div>
+        <div class="power-item power-item-rose" style="margin-bottom:0;">
+          <div class="en">2. Servo twitches or reversed? Turn ON 4×AA, share <span class="hl-en">GND</span>, swap <span class="hl-en">1800 ↔ 1200</span>.</div>
+          <div class="th" style="margin-bottom:0;">เปิดสวิตช์รางถ่าน <span class="hl-th">เชื่อม GND ร่วมกัน</span> และสลับเลข 1800 กับ 1200 หากหมุนกลับด้าน</div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 7: PLAYFUL REMIX MISSIONS WITH SUPERHERO-CAPE BIT-BOT (PAGE 14 OF PDF!) -->
+      <section class="chapter">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <div class="kicker kicker-rose" style="margin-bottom:8px;">LEVEL-UP</div>
+            <h2 class="book-h2" style="margin-bottom:0;">Playful Remix Missions!</h2>
+          </div>
+          <div>${ART.bitbot_cape || ""}</div>
+        </div>
+
+        <div class="power-item">
+          <div class="en">1. Raid Counter (<span class="hl-en">Box #11 OLED</span>) — Add <span class="hl-en">count += 1</span> on every pop-up raid!</div>
+          <div class="th">เพิ่ม <span class="hl-th">ตัวแปรนับจำนวนครั้ง</span> ที่จับคนแอบหยิบขนมแล้วแสดงผลบนหน้าจอ OLED!</div>
+        </div>
+
+        <div class="power-item power-item-green">
+          <div class="en">2. VIP Pass Button (<span class="hl-en">Box #18</span>) — Wire a button to <span class="hl-en">GP14</span> for a 10s snack pause!</div>
+          <div class="th">ต่อปุ่มกดเข้าขา <span class="hl-th">GP14</span> เป็นปุ่มลับกดพักเวรชอมปี้ 10 วินาทีตอนเราจะหยิบขนมเอง!</div>
+        </div>
+
+        <div class="power-item power-item-amber" style="margin-bottom:0;">
+          <div class="en">3. Real Monster Roar (<span class="hl-en">Box #21</span>) — Swap buzzer for <span class="hl-en">ISD1820</span> voice module!</div>
+          <div class="th" style="margin-bottom:0;">เปลี่ยนบัซเซอร์เป็น <span class="hl-th">โมดูลอัดเสียง Box #21</span> แล้วอัดเสียงคำรามมอนสเตอร์ด้วยตัวเองเลย!</div>
+        </div>
+      </section>
+    `;
+
+    bindStorybookEvents(unlocked);
+  }
+
+  function bindStorybookEvents(unlocked) {
+    // Desk parts tap-to-check
+    root.querySelectorAll("[data-partcard]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-partcard");
+        state.partsDone[id] = !state.partsDone[id];
+        renderBook();
+      });
+    });
+
+    // Wiring tap-to-check
+    root.querySelectorAll("[data-wire]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-wire");
+        state.wiresDone[id] = !state.wiresDone[id];
+        renderBook();
+      });
+    });
+
+    // Interactive Pop-Up Distance Tester
+    const rng = document.getElementById("simRangeInput");
+    const statusEl = document.getElementById("simLiveStatus");
+    const sneakBtn = document.getElementById("simSneakBtn");
+    const applySim = (val, forceBeep) => {
+      const wasAlert = state.simCm < 25;
+      state.simCm = Number(val);
+      const alertNow = state.simCm < 25;
+      rng.value = state.simCm;
+      sneakBtn.classList.toggle("active-alert", alertNow);
+      statusEl.innerHTML = `🎮 Test Chompy's Radar: <span class="hl-en">${state.simCm} cm</span> → ${
+        alertNow
+          ? '<span style="color:#e11d48;">BOING! 90° POP UP! (&gt;O&lt;) HANDS OFF!</span>'
+          : '<span style="color:#059669;">Napping Flat (-_-) zZz SAFE</span>'
+      }`;
+      if (alertNow && (!wasAlert || forceBeep)) beep980();
+    };
+    rng.addEventListener("input", (e) => applySim(e.target.value, false));
+    sneakBtn.addEventListener("click", () => applySim(12, true));
+    document.getElementById("simSafeBtn").addEventListener("click", () => applySim(55, false));
+    document.getElementById("simSoundBtn").addEventListener("click", () => {
+      state.simBeep = !state.simBeep;
+      if (state.simBeep) beep980();
+      renderBook();
+    });
+
+    // Checkpoint choices
+    root.querySelectorAll("[data-cpid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cpid = btn.getAttribute("data-cpid");
+        const val = btn.getAttribute("data-opt");
+        const cp = CHECKPOINTS.find((c) => c.id === cpid);
+        const opt = cp.opts.find((o) => o.v === val);
+        state.hints[cpid] = { v: val, ok: opt.ok, en: opt.en, th: opt.th };
+        if (opt.ok) state.ans[cpid] = val;
+        renderBook();
+      });
+    });
+
+    // Tap any line of code -> update Bit-Bot X-Ray bubble!
+    root.querySelectorAll("[data-ln]").forEach((row) => {
+      row.addEventListener("click", () => {
+        const idx = Number(row.getAttribute("data-ln"));
+        state.activeLine = idx;
+        renderBook();
+      });
+    });
+
+    // Copy & Download MicroPython
+    document.getElementById("copyPyBtn").addEventListener("click", async (e) => {
+      if (!unlocked) {
+        document.getElementById("cpSection").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      const py = rawPython();
+      try {
+        await navigator.clipboard.writeText(py);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = py;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      e.currentTarget.textContent = "✅ Copied main.py! Paste into Thonny & Run!";
+    });
+
+    document.getElementById("dlPyBtn").addEventListener("click", () => {
+      if (!unlocked) return;
+      const blob = new Blob([rawPython()], { type: "text/x-python;charset=utf-8" });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = u;
+      a.download = "main.py";
+      a.click();
+      URL.revokeObjectURL(u);
+    });
+  }
+
+  // ---------- Search & Part Filter Drawer ----------
+  const drawer = document.getElementById("searchDrawer");
+  const toggleBtn = document.getElementById("searchToggleBtn");
+
+  function toggleDrawer(force) {
+    state.drawerOpen = typeof force === "boolean" ? force : !state.drawerOpen;
+    drawer.style.display = state.drawerOpen ? "block" : "none";
+    toggleBtn.classList.toggle("open", state.drawerOpen);
+    if (state.drawerOpen) renderDrawerCatalog();
+  }
+
+  toggleBtn.addEventListener("click", () => toggleDrawer());
+  document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleDrawer(false));
+
+  const chipsWrap = document.getElementById("partChipsRow");
+  chipsWrap.innerHTML = FILTER_CHIPS.map(
+    (c) => `<button class="part-filter-chip" data-chip="${c}" type="button">${c}</button>`
+  ).join("");
+
+  chipsWrap.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-chip]");
+    if (!b) return;
+    const c = b.getAttribute("data-chip");
+    state.partChip = state.partChip === c ? null : c;
+    chipsWrap.querySelectorAll(".part-filter-chip").forEach((el) => {
+      el.classList.toggle("active", el.getAttribute("data-chip") === state.partChip);
+    });
+    renderDrawerCatalog();
   });
 
+  document.getElementById("levelRow").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lvl]");
+    if (!b) return;
+    state.lvl = b.getAttribute("data-lvl");
+    document.querySelectorAll("#levelRow .lvl-filter-btn").forEach((el) => {
+      el.classList.toggle("active", el === b);
+    });
+    renderDrawerCatalog();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    state.q = e.target.value.trim().toLowerCase();
+    renderDrawerCatalog();
+  });
+
+  function renderDrawerCatalog() {
+    const box = document.getElementById("catalogCards");
+    const items = CATALOG.filter((p) => {
+      if (state.lvl !== "All" && p.level !== state.lvl) return false;
+      if (state.partChip && !p.parts.includes(state.partChip)) return false;
+      if (state.q) {
+        const hay = (p.titleEn + " " + p.titleTh + " " + p.parts.join(" ")).toLowerCase();
+        if (!hay.includes(state.q)) return false;
+      }
+      return true;
+    });
+
+    if (!items.length) {
+      box.innerHTML = `<div class="cat-item"><div class="en" style="font-size:1.05rem;">No match yet—tap All or clear the part filter!</div><div class="th" style="margin:0;font-size:0.98rem;">ลองกดล้างตัวกรองด้านบนเพื่อดูทุกโปรเจกต์นะคะ</div></div>`;
+      return;
+    }
+
+    box.innerHTML = items
+      .map(
+        (p) => `
+      <div class="cat-item ${p.ready ? "active-proj" : ""}">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="kicker" style="font-size:0.84rem;padding:2px 12px;margin:0;">${p.level.toUpperCase()}</span>
+          <span style="font-size:0.88rem;font-weight:900;color:${p.ready ? "#0284c7" : "#64748b"};">
+            ${p.ready ? "★ Open Now" : "Coming Next"}
+          </span>
+        </div>
+        <div class="en" style="font-size:1.12rem;margin:2px 0 0 0;">${p.titleEn}</div>
+        <div class="th" style="font-size:1.0rem;margin:0;">${p.titleTh}</div>
+        <div style="font-size:0.86rem;font-weight:700;color:#475569;">${p.parts.join(" • ")}</div>
+        ${
+          p.ready
+            ? `<button class="lvl-filter-btn active" data-openproj="1" type="button" style="margin-top:auto;">📖 Read Storybook</button>`
+            : ""
+        }
+      </div>`
+      )
+      .join("");
+
+    box.querySelectorAll("[data-openproj]").forEach((b) => {
+      b.addEventListener("click", () => toggleDrawer(false));
+    });
+  }
+
+  // ---------- Language Focus Mode ----------
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       document.body.classList.remove("lang-en-only", "lang-th-focus");
-      const mode = btn.getAttribute("data-lang");
-      if (mode === "en-only") document.body.classList.add("lang-en-only");
-      if (mode === "th-focus") document.body.classList.add("lang-th-focus");
+      const m = btn.getAttribute("data-lang");
+      if (m === "en-only") document.body.classList.add("lang-en-only");
+      if (m === "th-focus") document.body.classList.add("lang-th-focus");
     });
   });
 
-  // ---------- Catalog Search & Part Filter ----------
-  function initCatalogControls() {
-    const chipRow = document.getElementById("partChipRow");
-    chipRow.innerHTML = ALL_FILTER_CHIPS.map(
-      (c) => `<button class="part-chip" data-part="${c}" type="button">${c}</button>`
-    ).join("");
-
-    chipRow.addEventListener("click", (e) => {
-      const btn = e.target.closest(".part-chip");
-      if (!btn) return;
-      const p = btn.getAttribute("data-part");
-      state.partFilter = state.partFilter === p ? null : p;
-      chipRow.querySelectorAll(".part-chip").forEach((el) => {
-        el.classList.toggle("active", el.getAttribute("data-part") === state.partFilter);
-      });
-      renderCatalog();
-    });
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      state.search = e.target.value.trim().toLowerCase();
-      renderCatalog();
-    });
-
-    document.getElementById("levelFilterRow").addEventListener("click", (e) => {
-      const btn = e.target.closest(".filter-pill");
-      if (!btn) return;
-      state.levelFilter = btn.getAttribute("data-level");
-      document.querySelectorAll("#levelFilterRow .filter-pill").forEach((el) => {
-        el.classList.toggle("active", el === btn);
-      });
-      renderCatalog();
-    });
-  }
-
-  function renderCatalog() {
-    const grid = document.getElementById("catalogGrid");
-    const filtered = CATALOG.filter((item) => {
-      if (state.levelFilter !== "All" && item.level !== state.levelFilter) return false;
-      if (state.partFilter && !item.parts.includes(state.partFilter)) return false;
-      if (state.search) {
-        const hay = (
-          item.titleEn + " " + item.titleTh + " " + item.descEn + " " + item.descTh + " " + item.parts.join(" ")
-        ).toLowerCase();
-        if (!hay.includes(state.search)) return false;
-      }
-      return true;
-    });
-
-    if (!filtered.length) {
-      grid.innerHTML = `<div class="panel-card"><div class="en">No matching projects for that filter yet—tap "All Levels" or clear the part chip!</div><div class="th">ยังไม่พบโปรเจกต์ที่ตรงกับตัวกรองนี้ ลองกดล้างตัวกรองอุปกรณ์ด้านบนนะคะ</div></div>`;
-      return;
-    }
-
-    grid.innerHTML = filtered
-      .map((p) => {
-        const tags = p.parts
-          .map((pt) => `<span class="box-pill" style="font-size:0.8rem;">${pt}</span>`)
-          .join(" ");
-        return `
-        <article class="proj-card ${p.ready ? "featured" : "locked"}">
-          <div class="badge-row">
-            <span class="lvl-badge lvl-${p.level}">${p.level.toUpperCase()}</span>
-            <span style="font-size:0.86rem;font-weight:800;color:${p.ready ? "#0284c7" : "#64748b"};">
-              ${p.ready ? "★ Interactive Lab Ready" : "Preview Blueprint"}
-            </span>
-          </div>
-          <div class="en" style="font-size:1.25rem;">${p.titleEn}</div>
-          <div class="th" style="margin-top:0;font-weight:800;">${p.titleTh}</div>
-          <p class="en-body" style="font-size:0.96rem;font-weight:600;">${p.descEn}</p>
-          <p class="th" style="font-size:0.93rem;">${p.descTh}</p>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0;">${tags}</div>
-          ${
-            p.ready
-              ? `<button class="open-btn" data-open="${p.id}" type="button">🚀 Open Interactive Project</button>`
-              : `<button class="open-btn soon" type="button" disabled>Next Release in Series</button>`
-          }
-        </article>`;
-      })
-      .join("");
-
-    grid.querySelectorAll("[data-open]").forEach((btn) => {
-      btn.addEventListener("click", () => setView("project"));
-    });
-  }
-
-  // ---------- Mission Tabs Navigation ----------
-  function updateTabCounters() {
-    const pCount = Object.values(state.checkedParts).filter(Boolean).length;
-    const wCount = Object.values(state.checkedWires).filter(Boolean).length;
-    const solved = Object.values(state.cpAnswers).filter(Boolean).length;
-
-    document.getElementById("partsTabLabel").textContent = `2. Parts (${pCount}/8)`;
-    document.getElementById("wiresTabLabel").textContent = `4. Wiring (${wCount}/7)`;
-    document.getElementById("codeTabLabel").textContent =
-      solved === 3 ? "5. Code Lab 🔓" : `5. Code (${solved}/3) 🔒`;
-  }
-
-  function switchTab(tabId) {
-    state.activeTab = tabId;
-    document.querySelectorAll(".m-tab").forEach((b) => {
-      b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
-    });
-    renderActiveTab();
-  }
-
-  document.getElementById("missionTabs").addEventListener("click", (e) => {
-    const btn = e.target.closest(".m-tab");
-    if (!btn) return;
-    switchTab(btn.getAttribute("data-tab"));
-  });
-
-  // ---------- Live Simulator SVG Builder ----------
-  function buildLiveSimSVG(dist) {
-    const alert = dist < 25;
-    // Hand X slides from 590 (at 80cm) down to 430 (at 5cm)
-    const handX = Math.round(420 + ((dist - 5) / 75) * 185);
-    const chompyTransform = alert
-      ? "translate(145, 42) rotate(0 58 145)"
-      : "translate(145, 118) rotate(-78 58 145)";
-    const oledText = alert ? "(>O<) HANDS OFF!" : "(-_-) zZz SAFE";
-    const oledColor = alert ? "#fb7185" : "#34d399";
-    const ringCol1 = alert ? "#ef4444" : "#10b981";
-    const ringCol2 = alert ? "#fde047" : "#059669";
-    const waveColor = alert ? "#fb7185" : "#38bdf8";
-
-    return `
-    <svg viewBox="0 0 740 310" style="width:100%;height:auto;display:block;border-radius:14px;">
-      <rect width="740" height="310" rx="14" fill="#091e32"/>
-      <!-- Cookie Jar Left -->
-      <g transform="translate(22, 96)">
-        <rect x="8" y="34" width="108" height="145" rx="24" fill="#bae6fd" fill-opacity="0.28" stroke="#7dd3fc" stroke-width="3"/>
-        <circle cx="44" cy="142" r="22" fill="#d97706"/><circle cx="80" cy="144" r="22" fill="#b45309"/><circle cx="62" cy="112" r="23" fill="#f59e0b"/>
-        <rect x="18" y="14" width="88" height="20" rx="8" fill="#f43f5e"/>
-        <rect x="16" y="60" width="92" height="30" rx="7" fill="#fef3c7"/>
-        <text x="62" y="82" text-anchor="middle" font-size="19" font-weight="900" fill="#b45309">COOKIES</text>
-      </g>
-
-      <!-- Animated Pop-Up Chompy -->
-      <g transform="${chompyTransform}" style="transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);">
-        <path d="M 8 145 L 8 50 Q 8 8 56 8 Q 104 8 104 50 L 104 145 Z" fill="#ffffff" stroke="${alert ? "#fde047" : "#94a3b8"}" stroke-width="4"/>
-        <path d="M 15 139 L 15 52 Q 15 16 56 16 Q 97 16 97 52 L 97 139 Z" fill="${alert ? "#e11d48" : "#fb7185"}"/>
-        <polygon points="22,22 10,0 38,14" fill="#2dd4bf"/><polygon points="90,22 102,0 74,14" fill="#2dd4bf"/>
-        <circle cx="40" cy="54" r="13" fill="#ffffff"/><circle cx="42" cy="54" r="6.5" fill="#0f172a"/>
-        <circle cx="72" cy="54" r="13" fill="#ffffff"/><circle cx="70" cy="54" r="6.5" fill="#0f172a"/>
-        ${
-          alert
-            ? `<path d="M 30 78 Q 56 112 82 78 Z" fill="#4c0519"/><polygon points="40,80 45,94 50,80" fill="#fff"/><polygon points="62,80 67,94 72,80" fill="#fff"/>`
-            : `<line x1="36" y1="86" x2="76" y2="86" stroke="#4c0519" stroke-width="5" stroke-linecap="round"/>`
-        }
-      </g>
-
-      ${alert ? `<text x="195" y="34" text-anchor="middle" font-size="25" font-weight="900" fill="#fde047">BOING! 90°</text>` : `<text x="210" y="138" font-size="23" font-weight="900" fill="#7dd3fc">z Z z . . .</text>`}
-
-      <!-- Desk Breadboard + Servo + OLED + Ring + HC-SR04 -->
-      <rect x="148" y="236" width="290" height="36" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
-      <rect x="215" y="224" width="110" height="16" rx="4" fill="#10b981"/>
-      <rect x="158" y="192" width="54" height="44" rx="6" fill="#2563eb"/>
-
-      <!-- Live OLED Screen -->
-      <rect x="230" y="54" width="186" height="58" rx="9" fill="#1d4ed8" stroke="#60a5fa" stroke-width="3"/>
-      <rect x="238" y="62" width="170" height="42" rx="5" fill="#020617"/>
-      <text x="323" y="90" text-anchor="middle" font-family="Consolas,monospace" font-size="18" font-weight="900" fill="${oledColor}">${oledText}</text>
-
-      <!-- Live 12-LED RGB Ring -->
-      <g transform="translate(310, 128)">
-        <circle cx="38" cy="38" r="34" fill="#0f172a" stroke="#475569" stroke-width="2.5"/>
-        <circle cx="38" cy="11" r="5.5" fill="${ringCol1}"/><circle cx="57" cy="19" r="5.5" fill="${ringCol2}"/>
-        <circle cx="65" cy="38" r="5.5" fill="${ringCol1}"/><circle cx="57" cy="57" r="5.5" fill="${ringCol2}"/>
-        <circle cx="38" cy="65" r="5.5" fill="${ringCol1}"/><circle cx="19" cy="57" r="5.5" fill="${ringCol2}"/>
-        <circle cx="11" cy="38" r="5.5" fill="${ringCol1}"/><circle cx="19" cy="19" r="5.5" fill="${ringCol2}"/>
-      </g>
-
-      <!-- HC-SR04 Ultrasonic Sensor Facing Right -->
-      <rect x="394" y="168" width="44" height="68" rx="8" fill="#2563eb" stroke="#93c5fd" stroke-width="2.5"/>
-      <circle cx="436" cy="186" r="11" fill="#e2e8f0"/><circle cx="436" cy="218" r="11" fill="#e2e8f0"/>
-
-      <!-- Sonar Waves -->
-      <path d="M 454 176 A 34 34 0 0 1 454 228" fill="none" stroke="${waveColor}" stroke-width="4" stroke-linecap="round"/>
-      <path d="M 476 162 A 54 54 0 0 1 476 242" fill="none" stroke="${waveColor}" stroke-width="3.5" stroke-dasharray="7 6"/>
-
-      <!-- Movable Sneaking Hand -->
-      <g transform="translate(${handX}, 152)">
-        <path d="M 135 30 L 68 30 Q 50 30 42 42 L 16 42 Q 4 42 4 52 Q 4 62 18 62 L 38 62 L 12 68 Q 2 72 4 82 Q 6 90 20 88 L 44 82 L 22 92 Q 14 98 18 106 Q 24 114 36 108 L 62 94 Q 78 100 96 92 L 135 92 Z" fill="#fed7aa" stroke="#c2410c" stroke-width="3"/>
-        <rect x="102" y="22" width="38" height="78" rx="7" fill="#0284c7"/>
-        <text x="64" y="12" text-anchor="middle" font-size="20" font-weight="900" fill="${alert ? "#fde047" : "#bae6fd"}">${dist} cm</text>
-      </g>
-    </svg>`;
-  }
-
-  // ---------- Render Active Tab ----------
-  function renderActiveTab() {
-    updateTabCounters();
-
-    if (state.activeTab === "sim") {
-      const isAlert = state.simDist < 25;
-      tabContent.innerHTML = `
-        <div class="panel-card">
-          <h2>Interactive Monster Simulator</h2>
-          <div class="th" style="margin-bottom:12px;">ลองเลื่อนระยะมือแอบหยิบขนมด้านล่าง เพื่อดูการทำงานของโซนาร์ จอ OLED วงแหวนไฟ และกลไกดีดตัวชอมปี้ก่อนลงมือต่อจริง!</div>
-
-          <div class="sim-stage">
-            <div id="liveSimCanvas">${buildLiveSimSVG(state.simDist)}</div>
-
-            <div class="sim-controls">
-              <div class="sim-status-row">
-                <div>
-                  <strong style="font-size:1.05rem;">Hand Distance (ระยะห่างของมือ):</strong>
-                </div>
-                <span id="simDistBadge" class="dist-readout ${isAlert ? "alert" : ""}">
-                  ${state.simDist} cm • ${isAlert ? "ALERT! POP UP!" : "SAFE (Napping)"}
-                </span>
-              </div>
-
-              <input id="simSlider" class="dist-slider" type="range" min="5" max="80" value="${state.simDist}" />
-
-              <div class="sim-btn-row">
-                <button class="sim-action-btn" id="btnSneak" type="button">👋 Sneak Hand In (14 cm)</button>
-                <button class="sim-action-btn" id="btnRetreat" type="button" style="background:#e0f2fe;border-color:#38bdf8;color:#0369a1;">🏃 Step Back (58 cm)</button>
-                <button class="sim-action-btn sound-btn" id="btnToggleSound" type="button">
-                  ${state.simSound ? "🔊 Piezo Beep: ON" : "🔇 Piezo Beep: OFF"}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <h3>3 Science Powers Inside This Build</h3>
-          <div class="power-list">
-            <div class="power-box">
-              <div class="en">1. <span class="hl-en">Ultrasonic Echolocation</span> — Measure distance with invisible 40 kHz sound waves.</div>
-              <div class="th">วัดระยะทางด้วย <span class="hl-th">คลื่นเสียงความถี่สูง 40 kHz</span> เหมือนค้างคาว โดยคำนวณเวลาที่เสียงวิ่งไปชนมือแล้วสะท้อนกลับ</div>
-            </div>
-            <div class="power-box amber">
-              <div class="en">2. <span class="hl-en">Voltage Divider (5V → 3.3V)</span> — Protect RP2040 pins using <span class="hl-en">1kΩ + 2kΩ</span> resistors.</div>
-              <div class="th"><span class="hl-th">วงจรแบ่งแรงดันไฟฟ้า</span> ลดไฟ 5V จากขา Echo ลงเหลือ 3.3V อย่างปลอดภัยก่อนเข้าชิปสมองกล</div>
-            </div>
-            <div class="power-box rose">
-              <div class="en">3. <span class="hl-en">Crank-Slider Wire Linkage</span> — Convert rotary servo spin into a <span class="hl-en">90° pop-up jump</span>!</div>
-              <div class="th"><span class="hl-th">กลไกก้านกระทุ้ง</span> ดัดคลิปหนีบกระดาษเปลี่ยนแรงหมุนมอเตอร์ให้กลายเป็นแรงดึงมอนสเตอร์ตั้งฉาก 90°!</div>
-            </div>
-          </div>
-
-          <div class="next-mission-row">
-            <button class="next-mission-btn" data-goto="parts" type="button">Next: Check Your 8 Parts →</button>
-          </div>
-        </div>
-      `;
-
-      const slider = document.getElementById("simSlider");
-      const updateSim = (val, beepIfAlert) => {
-        const prevAlert = state.simDist < 25;
-        state.simDist = Number(val);
-        const nowAlert = state.simDist < 25;
-        slider.value = state.simDist;
-        document.getElementById("liveSimCanvas").innerHTML = buildLiveSimSVG(state.simDist);
-        const badge = document.getElementById("simDistBadge");
-        badge.className = "dist-readout " + (nowAlert ? "alert" : "");
-        badge.textContent = `${state.simDist} cm • ${nowAlert ? "ALERT! POP UP!" : "SAFE (Napping)"}`;
-        if (nowAlert && (!prevAlert || beepIfAlert)) playPiezoBeep();
-      };
-
-      slider.addEventListener("input", (e) => updateSim(e.target.value, false));
-      document.getElementById("btnSneak").addEventListener("click", () => updateSim(14, true));
-      document.getElementById("btnRetreat").addEventListener("click", () => updateSim(58, false));
-      document.getElementById("btnToggleSound").addEventListener("click", () => {
-        state.simSound = !state.simSound;
-        if (state.simSound) playPiezoBeep();
-        renderActiveTab();
-      });
-    } else if (state.activeTab === "parts") {
-      const pCount = Object.values(state.checkedParts).filter(Boolean).length;
-      tabContent.innerHTML = `
-        <div class="panel-card">
-          <h2>What You Need on Your Desk</h2>
-          <div class="th" style="margin-bottom:12px;">แตะที่การ์ดอุปกรณ์แต่ละชิ้นเมื่อหยิบวางบนโต๊ะครบแล้ว (เช็กได้ทีละชิ้นเลยค่ะ)</div>
-
-          <div class="parts-progress">
-            <span class="en">Desk Checklist: <span class="hl-en">${pCount} / 8</span> Ready</span>
-            <button class="back-catalog-btn" id="checkAllPartsBtn" type="button">
-              ${pCount === 8 ? "↺ Reset Checklist" : "✓ Check All 8"}
-            </button>
-          </div>
-
-          <div class="parts-grid">
-            ${PARTS_DATA.map((p) => {
-              const ck = !!state.checkedParts[p.id];
-              return `
-                <div class="part-card ${ck ? "checked" : ""}" data-part-id="${p.id}">
-                  <div class="part-card-top">
-                    <span class="box-pill">${p.badge}</span>
-                    <span class="check-circle">✓</span>
-                  </div>
-                  <div class="svg-frame" style="margin:4px 0;">${p.art || ""}</div>
-                  <div class="en">${p.en}</div>
-                  <div class="th" style="margin-top:0;">${p.th}</div>
-                  <div class="part-tip">
-                    <div class="en-body" style="font-size:0.92rem;font-weight:600;">${p.tipEn}</div>
-                    <div class="th" style="font-size:0.9rem;">${p.tipTh}</div>
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-
-          <div class="next-mission-row">
-            <button class="next-mission-btn" data-goto="craft" type="button">Next: Build the Pop-Up Linkage →</button>
-          </div>
-        </div>
-      `;
-
-      tabContent.querySelectorAll("[data-part-id]").forEach((card) => {
-        card.addEventListener("click", () => {
-          const id = card.getAttribute("data-part-id");
-          state.checkedParts[id] = !state.checkedParts[id];
-          renderActiveTab();
-        });
-      });
-
-      document.getElementById("checkAllPartsBtn").addEventListener("click", () => {
-        const allChecked = pCount === 8;
-        PARTS_DATA.forEach((p) => {
-          state.checkedParts[p.id] = !allChecked;
-        });
-        renderActiveTab();
-      });
-    } else if (state.activeTab === "craft") {
-      const s = state.craftStep;
-      let stepBody = "";
-      if (s === 1) {
-        stepBody = `
-          <div class="svg-frame">${ART.paperclip_diagram || ""}</div>
-          <div class="en">Unbend 1 metal paperclip into an L-shaped push-pull rod (<span class="hl-en">2.5 cm + 7 cm</span>) with a tiny <span class="hl-en">3 mm Z-hook</span> at the tip. Tape the 2.5 cm arm flat behind Chompy!</div>
-          <div class="th">กางคลิปหนีบกระดาษเหล็ก 1 ตัว ดัดเป็น <span class="hl-th">ก้านส่งกำลังรูปตัว L</span> (2.5 ซม. + 7 ซม.) พับปลายเป็น <span class="hl-th">ตะขอตัว Z ยาว 3 มม.</span> แล้วใช้เทปใสแปะทาบด้านหลังตัวชอมปี้โดยไม่ต้องใช้ปืนกาวร้อน</div>
-        `;
-      } else if (s === 2) {
-        stepBody = `
-          <div class="svg-frame">${ART.cutout_horn || ""}</div>
-          <div class="en">Fold along the <span class="hl-en">blue dashed hinge</span> and tape the bottom flap to your desk. Slip the Z-hook into the <span class="hl-en">outer hole</span> of the white servo arm for maximum throw!</div>
-          <div class="th">พับครึ่งตาม <span class="hl-th">เส้นประสีฟ้า</span> เป็นบานพับแล้วแปะฐานติดพื้นโต๊ะ จากนั้นคล้องปลายตะขอตัว Z เข้าที่ <span class="hl-th">รูริมสุด</span> ของแขนพลาสติกเซอร์โว</div>
-        `;
-      } else {
-        stepBody = `
-          <div class="svg-frame">${ART.popup_states || ""}</div>
-          <div class="en"><span class="hl-en">360° Continuous Servo Secret:</span> Tape a small folded <span class="hl-en">cardboard stopper</span> behind Chompy so a short <span class="hl-en">0.18-second</span> spin pulls him upright to 90° cleanly every single time!</div>
-          <div class="th">เคล็ดลับเซอร์โว 360°: แปะกระดาษแข็งพับเป็น <span class="hl-th">เสากั้นด้านหลัง</span> เมื่อสั่งหมุนสั้น ๆ <span class="hl-th">0.18 วินาที</span> ตัวชอมปี้จะดีดตั้งฉาก 90° เป๊ะทุกครั้ง!</div>
-        `;
-      }
-
-      tabContent.innerHTML = `
-        <div class="panel-card">
-          <h2>Craft the Pop-Up Monster Mechanism</h2>
-          <div class="th" style="margin-bottom:12px;">กดเลือกดูทีละขั้นตอน ภาพขนาดใหญ่เห็นจุดพับและจุดคล้องลวดชัดเจนค่ะ</div>
-
-          <div class="step-switcher">
-            <button class="step-btn ${s === 1 ? "active" : ""}" data-cstep="1" type="button">Step 1: Paperclip Rod</button>
-            <button class="step-btn ${s === 2 ? "active" : ""}" data-cstep="2" type="button">Step 2: Cut &amp; Servo Hole</button>
-            <button class="step-btn ${s === 3 ? "active" : ""}" data-cstep="3" type="button">Step 3: 90° Pop-Up Test</button>
-          </div>
-
-          ${stepBody}
-
-          <div class="next-mission-row">
-            <button class="next-mission-btn" data-goto="wiring" type="button">Next: Breadboard Hookup Guide →</button>
-          </div>
-        </div>
-      `;
-
-      tabContent.querySelectorAll("[data-cstep]").forEach((b) => {
-        b.addEventListener("click", () => {
-          state.craftStep = Number(b.getAttribute("data-cstep"));
-          renderActiveTab();
-        });
-      });
-    } else if (state.activeTab === "wiring") {
-      const stg = state.wiringStage;
-      const rows = WIRING_DATA.filter((w) => w.stage === stg);
-
-      tabContent.innerHTML = `
-        <div class="panel-card">
-          <h2>Interactive Breadboard Wiring Map</h2>
-          <div class="th" style="margin-bottom:12px;">แบ่งการต่อสายเป็น 2 ช่วงไม่ให้ลายตา — เสียบสายเส้นไหนเสร็จแล้วแตะติ๊กถูกได้เลยค่ะ!</div>
-
-          <div class="step-switcher">
-            <button class="step-btn ${stg === 1 ? "active" : ""}" data-wstage="1" type="button">Stage 1: Power, 1N4002 &amp; Sonar</button>
-            <button class="step-btn ${stg === 2 ? "active" : ""}" data-wstage="2" type="button">Stage 2: OLED, Ring, Buzzer &amp; Servo</button>
-          </div>
-
-          <div class="svg-frame">${stg === 1 ? ART.hookup_1 : ART.hookup_2}</div>
-
-          <div class="wire-checklist">
-            ${rows
-              .map((w) => {
-                const done = !!state.checkedWires[w.id];
-                return `
-                <div class="wire-row ${done ? "done" : ""}" data-wire-id="${w.id}" style="border-left-color:${w.color};">
-                  <span class="check-circle" style="${done ? "background:#10b981;border-color:#059669;color:#fff;" : ""}">✓</span>
-                  <div style="flex:1;">
-                    <div class="en">${w.htmlEn}</div>
-                    <div class="th">${w.htmlTh}</div>
-                  </div>
-                </div>`;
-              })
-              .join("")}
-          </div>
-
-          ${
-            stg === 1
-              ? `<div class="svg-frame" style="margin-top:18px;">${ART.sonar_diagram || ""}</div>`
-              : ""
-          }
-
-          <div class="next-mission-row">
-            ${
-              stg === 1
-                ? `<button class="next-mission-btn" id="toStage2Btn" type="button">Next: Stage 2 Wiring →</button>`
-                : `<button class="next-mission-btn" data-goto="code" type="button">Next: Interactive Code Lab 🧠 →</button>`
-            }
-          </div>
-        </div>
-      `;
-
-      tabContent.querySelectorAll("[data-wstage]").forEach((b) => {
-        b.addEventListener("click", () => {
-          state.wiringStage = Number(b.getAttribute("data-wstage"));
-          renderActiveTab();
-        });
-      });
-
-      const s2Btn = document.getElementById("toStage2Btn");
-      if (s2Btn) {
-        s2Btn.addEventListener("click", () => {
-          state.wiringStage = 2;
-          renderActiveTab();
-          window.scrollTo({ top: 120, behavior: "smooth" });
-        });
-      }
-
-      tabContent.querySelectorAll("[data-wire-id]").forEach((row) => {
-        row.addEventListener("click", () => {
-          const id = row.getAttribute("data-wire-id");
-          state.checkedWires[id] = !state.checkedWires[id];
-          renderActiveTab();
-        });
-      });
-    } else if (state.activeTab === "code") {
-      const solvedCount = Object.values(state.cpAnswers).filter(Boolean).length;
-      const unlocked = solvedCount === 3;
-      const lines = getCodeLines(state);
-      const activeLine = lines[state.selectedLine] || lines[0];
-
-      tabContent.innerHTML = `
-        <div class="panel-card">
-          <h2>Understand-to-Unlock Code Lab</h2>
-          <div class="en">Explore how every line works, then solve the <span class="hl-en">3 Engineer Checkpoints</span> below to fill in the code slots and unlock <span class="hl-en">Copy Code</span>!</div>
-          <div class="th" style="margin-bottom:14px;">แตะบรรทัดไหนในโค้ดก็ได้เพื่ออ่านคำอธิบายรายบรรทัด และตอบคำถามความเข้าใจ <span class="hl-th">3 จุดสำคัญ</span> เพื่อเติมโค้ดให้สมบูรณ์ก่อนปลดล็อกปุ่ม Copy ค่ะ!</div>
-
-          <div class="unlock-banner ${unlocked ? "unlocked" : ""}">
-            <div>
-              <div class="en">${
-                unlocked
-                  ? "🔓 All 3 Checkpoints Mastered! Full MicroPython Code Unlocked!"
-                  : `🔒 Understand-to-Unlock Progress: ${solvedCount} / 3 Checkpoints Solved`
-              }</div>
-              <div class="th" style="margin-top:2px;">${
-                unlocked
-                  ? "เข้าใจหัวใจของวงจรและโค้ดครบทั้ง 3 จุดแล้ว! กดปุ่ม Copy ด้านล่างไปวางใน Thonny ได้เลยค่ะ"
-                  : "เติมช่องว่างสีส้ม [1], [2], [3] ด้านล่างให้ครบก่อน ปุ่มก๊อปปี้โค้ดเต็มจึงจะเปิดใช้งานค่ะ"
-              }</div>
-            </div>
-          </div>
-
-          <!-- 3 Interactive Checkpoints -->
-          <div class="checkpoints-grid" id="checkpointsArea">
-            ${CHECKPOINTS.map((cp, idx) => {
-              const ans = state.cpAnswers[cp.id];
-              const fb = state.cpFeedback[cp.id];
-              return `
-                <div class="cp-card ${ans ? "solved" : ""}" id="card_${cp.id}">
-                  <div class="cp-head">
-                    <span>CHECKPOINT ${idx + 1} • ${cp.slotLabel}</span>
-                    <span>${ans ? "✓ Solved" : "Required"}</span>
-                  </div>
-                  <div class="en" style="font-size:0.98rem;">${cp.qEn}</div>
-                  <div class="th" style="font-size:0.94rem;">${cp.qTh}</div>
-                  <div class="cp-options">
-                    ${cp.options
-                      .map((opt) => {
-                        let cls = "";
-                        if (ans === opt.val) cls = "correct";
-                        else if (fb && fb.picked === opt.val && !opt.ok) cls = "wrong";
-                        return `<button class="cp-opt ${cls}" data-cp="${cp.id}" data-val="${opt.val}" type="button">${opt.label}</button>`;
-                      })
-                      .join("")}
-                  </div>
-                  ${
-                    fb
-                      ? `<div class="cp-feedback">
-                          <div class="en" style="font-size:0.92rem;color:${fb.ok ? "#065f46" : "#9f1239"};">${fb.en}</div>
-                          <div class="th" style="font-size:0.9rem;">${fb.th}</div>
-                        </div>`
-                      : ""
-                  }
-                </div>
-              `;
-            }).join("")}
-          </div>
-
-          <!-- Tap-a-Line Interactive Code Viewer + Sticky X-Ray Card -->
-          <h3>Tap Any Line of Code for X-Ray Explanation 👇</h3>
-          <div class="code-lab-layout">
-            <div class="code-box" id="codeLinesBox">
-              ${lines
-                .map(
-                  (ln, i) => `
-                <div class="code-line ${i === state.selectedLine ? "selected" : ""}" data-line="${i}">
-                  <span class="ln-num">${i + 1}</span>
-                  <span>${ln.html}</span>
-                </div>`
-                )
-                .join("")}
-            </div>
-
-            <aside class="xray-panel" id="xrayPanel">
-              <span class="xray-tag">🔍 LINE ${state.selectedLine + 1} • ${activeLine.tag}</span>
-              <div class="en" style="margin-bottom:8px;">${activeLine.en}</div>
-              <div class="th">${activeLine.th}</div>
-            </aside>
-          </div>
-
-          <!-- Copy & Download Bar -->
-          <div class="copy-bar">
-            <button class="copy-btn ${unlocked ? "ready" : "locked"}" id="copyCodeBtn" type="button">
-              ${
-                unlocked
-                  ? "📋 Copy Complete MicroPython Code (main.py)"
-                  : `🔒 Solve ${3 - solvedCount} More Checkpoint(s) to Unlock Copy`
-              }
-            </button>
-            <button class="dl-btn" id="dlCodeBtn" type="button" ${unlocked ? "" : "disabled"}>
-              ⬇ Download main.py
-            </button>
-          </div>
-        </div>
-
-        <!-- Remix Missions Card -->
-        <div class="panel-card">
-          <h2>Playful Remix Missions!</h2>
-          <div class="power-list">
-            <div class="power-box">
-              <div class="en">1. Raid Counter Screen (<span class="hl-en">Box #11 OLED</span>) — Add <span class="hl-en">count += 1</span> on every pop-up raid!</div>
-              <div class="th">เพิ่ม <span class="hl-th">ตัวแปรนับจำนวนครั้ง</span> ที่จับคนแอบหยิบขนมแล้วโชว์สถิติบนหน้าจอ OLED!</div>
-            </div>
-            <div class="power-box green">
-              <div class="en">2. VIP Pass Button (<span class="hl-en">Box #18</span>) — Wire a pushbutton to <span class="hl-en">GP14</span> for a 10-second owner pause!</div>
-              <div class="th">ต่อปุ่มกดเข้าขา <span class="hl-th">GP14</span> เป็นปุ่มลับกดพักเวรชอมปี้ 10 วินาทีตอนเราจะหยิบขนมกินเอง!</div>
-            </div>
-            <div class="power-box amber">
-              <div class="en">3. Real Monster Roar (<span class="hl-en">Box #21</span>) — Swap buzzer for the <span class="hl-en">ISD1820</span> Voice Recorder module!</div>
-              <div class="th">เปลี่ยนบัซเซอร์เป็น <span class="hl-th">โมดูลอัดเสียง Box #21</span> แล้วอัดเสียงคำรามมอนสเตอร์ด้วยตัวเองเลย!</div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      // Checkpoint option clicks
-      tabContent.querySelectorAll("[data-cp]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const cpId = btn.getAttribute("data-cp");
-          const val = btn.getAttribute("data-val");
-          const cpObj = CHECKPOINTS.find((c) => c.id === cpId);
-          const optObj = cpObj.options.find((o) => o.val === val);
-          state.cpFeedback[cpId] = {
-            picked: val,
-            ok: optObj.ok,
-            en: optObj.hintEn,
-            th: optObj.hintTh
-          };
-          if (optObj.ok) {
-            state.cpAnswers[cpId] = val;
-          }
-          renderActiveTab();
-        });
-      });
-
-      // Code line X-Ray clicks
-      tabContent.querySelectorAll("[data-line]").forEach((row) => {
-        row.addEventListener("click", () => {
-          const idx = Number(row.getAttribute("data-line"));
-          state.selectedLine = idx;
-          const ln = lines[idx];
-          if (ln.cpFocus && !state.cpAnswers[ln.cpFocus]) {
-            const targetCard = document.getElementById("card_" + ln.cpFocus);
-            if (targetCard) targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
-          renderActiveTab();
-        });
-      });
-
-      // Copy & Download button actions
-      document.getElementById("copyCodeBtn").addEventListener("click", async (e) => {
-        if (!unlocked) {
-          document.getElementById("checkpointsArea").scrollIntoView({ behavior: "smooth", block: "start" });
-          return;
-        }
-        const code = buildRawMicroPython(state);
-        try {
-          await navigator.clipboard.writeText(code);
-          e.currentTarget.textContent = "✅ Copied main.py! Paste into Thonny & Run!";
-        } catch (_) {
-          const ta = document.createElement("textarea");
-          ta.value = code;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-          e.currentTarget.textContent = "✅ Copied main.py! Paste into Thonny & Run!";
-        }
-      });
-
-      const dlBtn = document.getElementById("dlCodeBtn");
-      if (dlBtn) {
-        dlBtn.addEventListener("click", () => {
-          if (!unlocked) return;
-          const blob = new Blob([buildRawMicroPython(state)], { type: "text/x-python;charset=utf-8" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "main.py";
-          a.click();
-          URL.revokeObjectURL(url);
-        });
-      }
-    }
-
-    // Bind any "Next Mission" buttons
-    tabContent.querySelectorAll("[data-goto]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        switchTab(btn.getAttribute("data-goto"));
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    });
-  }
-
-  initCatalogControls();
-  renderActiveTab();
+  renderBook();
 })();
