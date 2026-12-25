@@ -4065,5 +4065,2810 @@ window.PROJECTS_COMPLEX = [
         "th": "ใช้เซนเซอร์แสง <span class=\"hl-th\">LDR Box #06</span> โบกมือกลางอากาศดัดคีย์เสียงซินธ์ไปพร้อมกับบีตที่กำลังวนลูป!"
       }
     ]
+  },
+  {
+    "id": "C-13",
+    "level": "Complex",
+    "coverPill": "PIR + Sonar Sentry",
+    "titleEn": "PIR + Sonar Smart Wake-Up Sentry Turret!",
+    "titleTh": "ป้อมยามอัจฉริยะตื่นอัตโนมัติด้วย PIR พร้อมหันโซนาร์ล็อกเป้า!",
+    "theme": "beacon-radar",
+    "oledPreview": "WAKE! LOCK: 24 cm",
+    "callout": "LOCK ON!",
+    "introEn": "Engineer an energy-saving <span class=\"hl-en\">2-Stage Smart Sentry Turret</span>! Your system sleeps quietly at 0 mA motor load until <span class=\"hl-en\">PIR Motion (#07)</span> senses warm body heat, then wakes <span class=\"hl-en\">SG90 + Sonar (#13)</span> to sweep Left/Center/Right and lock onto the closest target!",
+    "introTh": "ออกแบบวิศวกรรม <span class=\"hl-th\">ป้อมยามประหยัดพลังงาน 2 ขั้นตอน</span>! ระบบจะหลับเงียบกินไฟต่ำสุดจนกว่า <span class=\"hl-th\">เซนเซอร์ความร้อน PIR (#07)</span> จะตรวจพบคนเดินเข้ามา จึงปลุก <span class=\"hl-th\">เซอร์โวและโซนาร์ (#13)</span> กวาดสแกน 3 ทิศทางเพื่อหันล็อกระยะเป้าหมายที่ใกล้ที่สุด!",
+    "buddyEn": "\"Battery-powered wildlife cameras and Mars rovers use this exact Wake-on-Motion architecture: a tiny microamp PIR sensor wakes up power-hungry motors & radars ONLY when needed!\"",
+    "buddyTh": "\"กล้องดักถ่ายสัตว์ป่าและยานสำรวจดาวอังคารใช้สถาปัตยกรรมปลุกเมื่อมีความเคลื่อนไหว (Wake-on-Motion) แบบนี้เลย: ให้เซนเซอร์กินไฟต่ำเฝ้ายาม แล้วค่อยปลุกมอเตอร์และเรดาร์เฉพาะตอนมีเหตุการณ์จริง!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">Hierarchical Sensor Fusion</span> — Passive IR (`#07`) wakes active Ultrasonic Sonar (`#13`).",
+        "th": "<span class=\"hl-th\">การผสานเซนเซอร์แบบลำดับขั้น</span> ใช้เซนเซอร์พาสซีฟปลุกเรดาร์แอกทีฟช่วยยืดอายุแบตเตอรี่หลายเท่า"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">3-Sector Minimum Argmin Search</span> — Scans Left, Center, Right and aims back at `min(dists)`!",
+        "th": "<span class=\"hl-th\">อัลกอริทึมหาทิศทางใกล้สุด</span> สแกนเทียบ 3 มุมแล้วหันหัวป้อมกลับไปล็อกมุมที่มีระยะใกล้ที่สุด"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Directional Halo Spotlight</span> — Lights the exact Halo arc (`Left/Top/Right`) facing the visitor!",
+        "th": "<span class=\"hl-th\">ไฟสปอตไลต์ชี้ทิศผู้มาเยือน</span> สว่างเฉพาะซีกของวงแหวนไฟที่ตรงกับมุมเป้าหมาย!"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b07",
+      "b13",
+      "b02",
+      "servo",
+      "b17",
+      "b11",
+      "b16"
+    ],
+    "concept": {
+      "inLabel": "PIR #07 → Sonar #13",
+      "inSub": "จับความร้อน → วัดระยะ",
+      "mcuLabel": "best = min(L,C,R)",
+      "mcuSub": "เลือกมุมเป้าใกล้สุด",
+      "outLabel": "SG90 + Halo Arc",
+      "outSub": "หันล็อกเป้า + ไฟชี้ทิศ!",
+      "formula": "Sleep (PIR=0) → Wake (PIR=1) → Scan [L, C, R] → Lock Min!"
+    },
+    "conceptEn": "Walk past your desk—PIR (#07) wakes the sleeping `( - _ - )` OLED into `( O _ O ) SCANNING!`, sweeps the sonar turret across 3 sectors, and points straight at you!",
+    "conceptTh": "ลองเดินผ่านหน้าโต๊ะ เซนเซอร์ PIR จะปลุกหน้าจอจากหลับ `( - _ - )` ให้ตื่นขึ้นกวาดป้อมโซนาร์ 3 มุม ซ้าย-กลาง-ขวา แล้วหันกลับมาจ้องล็อกระยะที่คุณยืนอยู่เป๊ะ!",
+    "gogglesEn": "Leave slack in the 4 HC-SR04 jumper wires and keep the `1kΩ + 2kΩ` voltage divider on `Echo → GP3`!",
+    "gogglesTh": "เผื่อความยาวสายไฟของหัวโซนาร์ให้หย่อนพอหมุนซ้าย-ขวาได้คล่อง และคงตัวต้านทาน `1kΩ + 2kΩ` ที่ขา `GP3` เสมอค่ะ!",
+    "sim": {
+      "labelEn": "Simulate Target Distance Found During Wake Sweep (8 – 80 cm):",
+      "labelTh": "ลองเลื่อนจำลองระยะเป้าหมายที่ป้อมยามสแกนเจอหลังตื่น (8 – 80 ซม.):",
+      "min": 8,
+      "max": 80,
+      "init": 22,
+      "unit": "cm",
+      "cut": 35,
+      "op": "<=",
+      "btnA": "🚶 Visitor Close! (18 cm)",
+      "valA": 18,
+      "btnB": "💤 Room Empty (75 cm)",
+      "valB": 75,
+      "alertTxt": "PIR WAKE + TARGET LOCKED (<= 35 cm)! Spotlight Arc Active!",
+      "safeTxt": "Low-Power Sleep Standby • 0 mA Servo Draw"
+    },
+    "hookupModules": [
+      {
+        "name": "PIR #7 + SONAR",
+        "pin": "GP17 & GP2/3",
+        "picoPin": "GP2/3/17",
+        "color": "#0284c7"
+      },
+      {
+        "name": "SG90 TURRET",
+        "pin": "SIG → GP16",
+        "picoPin": "GP16",
+        "color": "#ea580c"
+      },
+      {
+        "name": "OLED + RING #17",
+        "pin": "GP0/1 & GP28",
+        "picoPin": "GP0/1/28",
+        "color": "#10b981"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-red",
+        "txt": "● POWER (#16 + 1N4002): 4×AA (+6V) → 1N4002 → Red +Rail → <span class=\"pin-hl\">VSYS</span>, PIR VCC, Sonar VCC &amp; Servo Red"
+      },
+      {
+        "cls": "wire-amber",
+        "txt": "● PIR (#07) &amp; SONAR (#13 + #02): PIR OUT → <span class=\"pin-hl\">GP17</span> | Trig → <span class=\"pin-hl\">GP2</span>, Echo → 1kΩ/2kΩ → <span class=\"pin-hl\">GP3</span>"
+      },
+      {
+        "cls": "wire-green",
+        "txt": "● TURRET, RING (#17) &amp; OLED (#11): Servo → <span class=\"pin-hl\">GP16</span> | Ring → <span class=\"pin-hl\">GP28</span> | OLED → <span class=\"pin-hl\">GP0/GP1</span>"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • PIR Wake Signal",
+        "qEn": "HC-SR505 PIR outputs `1` (3.3V HIGH) when body motion enters view. Wake when `pir.value() == ...`:",
+        "qTh": "เมื่อมีคนเดินผ่านหน้าเซนเซอร์ PIR ขาสัญญาณจะส่งค่าใดเพื่อปลุกป้อมยามให้ตื่น?",
+        "opts": [
+          {
+            "v": "1",
+            "lbl": "1",
+            "ok": true,
+            "en": "Yes! PIR = 1 wakes the sentry from low-power sleep!",
+            "th": "ถูกต้องค่ะ! PIR ส่งลอจิก 1 ทันทีที่ตรวจพบรังสีความร้อนเคลื่อนไหว"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "0 is the empty-room sleep state!",
+            "th": "0 คือสถานะห้องว่างตอนป้อมยามหลับพักค่ะ"
+          },
+          {
+            "v": "99",
+            "lbl": "99",
+            "ok": false,
+            "en": "Digital pins only read 0 or 1!",
+            "th": "ขาดิจิทัลอ่านค่าได้แค่ 0 กับ 1 ค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Closest Sector",
+        "qEn": "Given `d = [left_cm, mid_cm, right_cm]`, which function finds the <span class=\"hl-en\">closest</span> distance `best = ...(d)`?",
+        "qTh": "จากลิสต์ระยะทาง 3 ทิศ `d` ต้องใช้ฟังก์ชันใดเพื่อหาเป้าหมายที่อยู่ <span class=\"hl-th\">ใกล้ที่สุด</span>?",
+        "opts": [
+          {
+            "v": "min",
+            "lbl": "min",
+            "ok": true,
+            "en": "Target acquired! min(d) picks the smallest cm reading (closest visitor)!",
+            "th": "ล็อกเป้าแม่นยำค่ะ! min(d) เลือกระยะทางที่น้อยที่สุดซึ่งคือจุดที่คนยืนอยู่ใกล้สุด"
+          },
+          {
+            "v": "max",
+            "lbl": "max",
+            "ok": false,
+            "en": "max(d) would aim at the empty back wall instead of the visitor!",
+            "th": "max(d) จะหันไปมองกำแพงไกลสุดแทนคนค่ะ"
+          },
+          {
+            "v": "len",
+            "lbl": "len",
+            "ok": false,
+            "en": "len(d) is always 3!",
+            "th": "len(d) จะได้จำนวนสมาชิกคือ 3 เสมอค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Turret Brake",
+        "qEn": "Inside `turn(us, ms)`, stop the 360° servo after `ms` milliseconds with `srv.duty_ns(...)`:",
+        "qTh": "ในฟังก์ชัน `turn` หลังหมุนหัวป้อมครบเวลาแล้ว ต้องส่งพัลส์กี่นาโนวินาทีเพื่อเบรกหยุดล็อกเป้า?",
+        "opts": [
+          {
+            "v": "1500000",
+            "lbl": "1500000",
+            "ok": true,
+            "en": "Rock steady! 1,500,000 ns holds the turret locked on target.",
+            "th": "ถูกต้องค่ะ! 1500000 ns หยุดมอเตอร์ให้นิ่งล็อกเป้าหมาย"
+          },
+          {
+            "v": "1800000",
+            "lbl": "1800000",
+            "ok": false,
+            "en": "1800000 ns keeps spinning forever!",
+            "th": "1800000 ns ป้อมจะหมุนติ้วไม่ยอมหยุดค่ะ"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "Use 1500000 ns standard neutral pulse!",
+            "th": "ใช้สัญญาณกลางมาตรฐาน 1500000 ns ค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, PWM, I2C, time_pulse_us",
+        "en": "Imports Pin, PWM servo, I2C OLED, and sonar timer.",
+        "th": "ดึงคำสั่งขา Pin, เซอร์โว PWM, จอ I2C และตัวจับเวลาโซนาร์"
+      },
+      {
+        "c": "import ssd1306, neopixel, time",
+        "en": "Imports OLED, 12-LED Halo Ring, and delays.",
+        "th": "นำเข้าจอภาพ วงแหวนไฟ 12 ดวง และเวลา"
+      },
+      {
+        "c": "pir = Pin(17, Pin.IN); trig = Pin(2, Pin.OUT); echo = Pin(3, Pin.IN)",
+        "en": "PIR wake sensor on GP17 and Sonar on GP2/GP3.",
+        "th": "เซนเซอร์ปลุก PIR ที่ GP17 และโซนาร์วัดระยะที่ GP2/3"
+      },
+      {
+        "c": "srv = PWM(Pin(16)); srv.freq(50); np = neopixel.NeoPixel(Pin(28), 12)",
+        "en": "Turret servo on GP16 and 12-LED spotlight halo on GP28.",
+        "th": "เซอร์โวป้อมเรดาร์ที่ GP16 และไฟสปอตไลต์วงแหวนที่ GP28"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "Sentry HUD OLED.",
+        "th": "หน้าจอแสดงสถานะป้อมยาม"
+      },
+      {
+        "c": "def turn(us, ms): srv.duty_ns(us*1000); time.sleep_ms(ms); srv.duty_ns({{3}})",
+        "en": "Pans turret for 'ms' and locks neutral brake!",
+        "th": "หันหัวป้อมตามเวลาที่กำหนดแล้วเบรกหยุดนิ่ง!",
+        "cp": "cp3"
+      },
+      {
+        "c": "def ping():",
+        "en": "Measures ultrasonic distance in cm.",
+        "th": "ฟังก์ชันยิงโซนาร์วัดระยะเป็นซม."
+      },
+      {
+        "c": "    trig.low(); time.sleep_us(2); trig.high(); time.sleep_us(10); trig.low()",
+        "en": "10 µs sonar trigger.",
+        "th": "ส่งพัลส์ยิงคลื่นเสียง 10 µs"
+      },
+      {
+        "c": "    t = time_pulse_us(echo, 1, 22000); return 99 if t < 0 else int((t*0.0343)/2)",
+        "en": "Returns distance cm (or 99 if open).",
+        "th": "คำนวณระยะทางซม."
+      },
+      {
+        "c": "while True:",
+        "en": "2-Stage Sleep / Wake Sentry loop!",
+        "th": "ลูปเฝ้ายาม 2 ขั้นตอน หลับประหยัดไฟ / ตื่นสแกนเป้า!"
+      },
+      {
+        "c": "    if pir.value() == {{1}}:",
+        "en": "STAGE 1 TRIGGERED! Motion detected → Wake turret!",
+        "th": "ขั้นที่ 1 ทำงาน! พบความเคลื่อนไหว → ปลุกป้อมโซนาร์ตื่นทันที!",
+        "cp": "cp1"
+      },
+      {
+        "c": "        oled.fill(0); oled.text(\"(O_O) SCANNING!\", 4, 12); oled.show()",
+        "en": "Opens wide sentry eyes on OLED!",
+        "th": "ลืมตาโตเริ่มสแกนพื้นที่!"
+      },
+      {
+        "c": "        turn(1250, 200); dL = ping()",
+        "en": "Pans Left and pings Left distance.",
+        "th": "หันซ้ายแล้ววัดระยะโซนซ้าย"
+      },
+      {
+        "c": "        turn(1750, 200); dC = ping()",
+        "en": "Pans Center and pings Center distance.",
+        "th": "หันกลางแล้ววัดระยะโซนกลาง"
+      },
+      {
+        "c": "        turn(1750, 200); dR = ping(); turn(1250, 200)",
+        "en": "Pans Right, pings Right, and returns Center.",
+        "th": "หันขวาวัดระยะโซนขวา แล้วกลับมาตั้งหลักตรงกลาง"
+      },
+      {
+        "c": "        d = [dL, dC, dR]; best = {{2}}(d); sec = d.index(best)",
+        "en": "Finds closest target sector (0=LEFT, 1=CENTER, 2=RIGHT)!",
+        "th": "คำนวณหาทิศทางที่เป้าหมายอยู่ใกล้ที่สุด!",
+        "cp": "cp2"
+      },
+      {
+        "c": "        NAMES = [\"LEFT\", \"CENTER\", \"RIGHT\"]; ARCS = [(8,9,10), (11,0,1), (2,3,4)]",
+        "en": "Maps sector to name and 3 directional Halo LEDs.",
+        "th": "จับคู่ทิศทางเข้ากับกลุ่มหลอดไฟสปอตไลต์บนวงแหวน"
+      },
+      {
+        "c": "        np.fill((0,0,0))",
+        "en": "Clears ring before aiming spotlight.",
+        "th": "ล้างไฟก่อนเปิดสปอตไลต์ชี้ทิศ"
+      },
+      {
+        "c": "        for p in ARCS[sec]: np[p] = (95, 30, 0)",
+        "en": "Lights bright orange-gold spotlight toward visitor!",
+        "th": "ส่องไฟสีส้มทองชี้ไปทางทิศที่ผู้มาเยือนยืนอยู่!"
+      },
+      {
+        "c": "        np.write(); oled.fill(0); oled.text(\"LOCK: \" + NAMES[sec], 14, 2)",
+        "en": "Displays locked sector direction!",
+        "th": "โชว์ทิศที่ล็อกเป้าสำเร็จ"
+      },
+      {
+        "c": "        oled.text(\"DIST: \" + str(best) + \" cm\", 14, 18); oled.show(); time.sleep_ms(2200)",
+        "en": "Holds target lock readout for 2.2 seconds!",
+        "th": "แสดงระยะห่างเป้าหมายค้างไว้ 2.2 วินาที!"
+      },
+      {
+        "c": "    else:",
+        "en": "Room quiet—enter zero-motor Eco Sleep!",
+        "th": "เมื่อห้องสงบ กลับเข้าโหมดหลับประหยัดพลังงาน!"
+      },
+      {
+        "c": "        np.fill((0, 8, 6)); np.write(); oled.fill(0); oled.text(\"(-_-) ECO SLEEP\", 4, 12); oled.show()",
+        "en": "Soft breathing standby face.",
+        "th": "ขึ้นหน้าหลับพักผ่อนกินไฟต่ำสุด"
+      },
+      {
+        "c": "        time.sleep_ms(200)",
+        "en": "Low-power polling interval.",
+        "th": "รอตรวจความเคลื่อนไหวรอบถัดไป"
+      }
+    ],
+    "states": {
+      "aTop": "EMPTY ROOM (PIR = 0)",
+      "aScreen": "(-_-) ECO SLEEP",
+      "aEn": "0 mA Motor • Calm Mint",
+      "aTh": "หลับประหยัดไฟ • มอเตอร์พัก",
+      "bTop": "VISITOR ENTERS (PIR = 1)",
+      "bScreen": "LOCK: LEFT | DIST: 22 cm",
+      "bEn": "3-Sector Sweep & Spotlight!",
+      "bTh": "ตื่นกวาดโซนาร์ • ไฟชี้ทิศเป้า!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Give <span class=\"hl-en\">HC-SR505 PIR (#07)</span> 10 seconds to stabilize after turning on the 4×AA battery switch!",
+        "th": "หลังเปิดสวิตช์รางถ่าน รอประมาณ 10 วินาทีให้เซนเซอร์ <span class=\"hl-th\">PIR (#07)</span> ปรับสมดุลอุณหภูมิห้องก่อนนะคะ"
+      },
+      {
+        "color": "rose",
+        "en": "2. Turret drifts off center after many sweeps? Fine-tune return `200` ms to `190` or `210` ms so CW and CCW match 1:1!",
+        "th": "หากหันซ้าย-ขวาหลายรอบแล้วจุดกลางเคลื่อนเล็กน้อย ปรับเวลาขากลับจาก `200` เป็น `190` หรือ `210` ms ให้สมดุลได้เลยค่ะ"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Voice Greeting Sentry (<span class=\"hl-en\">Box #21 MP3</span>) — Speak `\"Target locked on left sector!\"` out the 8Ω speaker!",
+        "th": "พ่วงลำโพง <span class=\"hl-th\">MP3 Box #21</span> ให้พูดทักทายบอกทิศทางผู้มาเยือนเป็นเสียงพูดจริง!"
+      },
+      {
+        "color": "green",
+        "en": "2. Manual Override Button (<span class=\"hl-en\">Box #18</span>) — Press the Arcade Button to trigger an immediate 3-sector sweep anytime!",
+        "th": "ต่อปุ่มอาเขตไว้กดสั่งสแกน 3 ทิศทางแบบแมนนวลได้ทันทีที่ต้องการ!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Visitor Log Counter — Count total wake events while you're away from your desk!",
+        "th": "บันทึกจำนวนครั้งที่มีคนเดินผ่านโต๊ะระหว่างไม่อยู่ห้อง!"
+      }
+    ]
+  },
+  {
+    "id": "C-14",
+    "level": "Complex",
+    "coverPill": "Talking Voice Temp",
+    "titleEn": "Talking MP3 Voice Thermometer & Drink Butler!",
+    "titleTh": "เครื่องวัดอุณหภูมิพูดรายงานผลด้วยเสียง MP3 ออกลำโพงจริง!",
+    "theme": "talking-temp",
+    "oledPreview": "41.5C -> SPEAK #02!",
+    "callout": "SPEAKING!",
+    "introEn": "Combine <span class=\"hl-en\">DS18B20 Waterproof Probe (#08)</span> + <span class=\"hl-en\">DFPlayer Mini MP3 &amp; 8Ω Speaker (#21)</span> + <span class=\"hl-en\">Arcade Button (#18)</span> into an assistive <span class=\"hl-en\">Talking Drink Butler</span> that announces temperature zones out loud!",
+    "introTh": "ผสานหัววัดกันน้ำ <span class=\"hl-th\">DS18B20 (#08)</span> เข้ากับชุดเครื่องเล่นเสียง <span class=\"hl-th\">MP3 และลำโพง 8Ω (#21)</span> เพียงจุ่มวัดแก้วเครื่องดื่มแล้วกด <span class=\"hl-th\">ปุ่มอาเขต (#18)</span> เครื่องจะพูดรายงานด้วยเสียงจริงทันทีว่าน้ำเย็นจัด อุ่นกำลังดี หรือร้อนเกินไป!",
+    "buddyEn": "\"Assistive medical thermometers and smart kitchen gadgets help elders and visually impaired users by turning sensor numbers into clear spoken voice alerts!\"",
+    "buddyTh": "\"เทอร์โมมิเตอร์ทางการแพทย์และเครื่องครัวอัจฉริยะเพื่อผู้สูงอายุหรือผู้พิการทางสายตา ใช้วิธีแปลงตัวเลขเซนเซอร์ให้เป็นเสียงพูดชัดเจนเพื่อป้องกันอันตรายจากน้ำร้อนลวก!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">Dual-Protocol Orchestration</span> — Bridges `1-Wire` (`GP22`) input directly to `UART` (`GP8`) audio!",
+        "th": "<span class=\"hl-th\">การประสานงาน 2 โปรโตคอลดิจิทัล</span> อ่านค่าความร้อนผ่าน `1-Wire` แล้วสั่งเล่นเสียงพูดผ่าน `UART`"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">4-Tier Voice Classification</span> — Selects Track 1 (`Ice <15°C`), Track 2 (`Room 15–36°C`), Track 3 (`Perfect Warm 36–46°C`), Track 4 (`Caution Hot >46°C`)!",
+        "th": "<span class=\"hl-th\">ระบบคัดแยกเสียงพากย์ 4 ระดับ</span> เลือกไฟล์เสียงพูดให้ตรงกับช่วงอุณหภูมิเครื่องดื่มอัตโนมัติ"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Synchronized Visual Halo</span> — Matches RGB Ring colour to the spoken voice announcement!",
+        "th": "<span class=\"hl-th\">แสงสีประสานเสียงพูด</span> เปลี่ยนสีไฟวงแหวน 12 ดวงควบคู่ไปกับประโยคที่ลำโพงกำลังพูด!"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b08",
+      "b02",
+      "b21",
+      "b18",
+      "b11",
+      "b17"
+    ],
+    "concept": {
+      "inLabel": "DS18B20 + Btn #18",
+      "inSub": "จุ่มวัดน้ำ + กดถาม",
+      "mcuLabel": "1-Wire → UART1",
+      "mcuSub": "เลือกไฟล์เสียง 1..4",
+      "outLabel": "8Ω Speaker + OLED",
+      "outSub": "พูดบอกผล + ไฟสี!",
+      "formula": "0001=Ice • 0002=Cool • 0003=Warm Sip • 0004=Too Hot!"
+    },
+    "conceptEn": "Record 4 fun voice MP3s on your phone/PC (`0001.mp3`: *\"Brrr! Ice cold!\"*, `0002.mp3`: *\"Refreshing room temperature!\"*, `0003.mp3`: *\"Perfect warm drink, enjoy!\"*, `0004.mp3`: *\"Warning! Too hot to sip!\"*) onto microSD!",
+    "conceptTh": "อัดเสียงพากย์สนุก ๆ ของตัวเอง 4 ไฟล์ลงการ์ด microSD (`0001.mp3`: *\"เย็นเจี๊ยบชื่นใจ!\"*, `0002.mp3`: *\"อุณหภูมิปกติพร้อมดื่มค่ะ\"*, `0003.mp3`: *\"อุ่นกำลังดีจิบได้เลย!\"*, `0004.mp3`: *\"ระวังร้อนนะคะ เป่าก่อนดื่ม!\"*)!",
+    "gogglesEn": "Include BOTH key resistors from Box #02: `4.7kΩ` pull-up on `GP22` (DS18B20) AND `1kΩ` series hum-filter on `GP8 → DFPlayer RX`!",
+    "gogglesTh": "ใช้ตัวต้านทานจาก Box #02 ครบทั้ง 2 จุด: `4.7kΩ` ดึงไฟขึ้นที่ขา `GP22` ของหัววัด และ `1kΩ` คั่นสาย `GP8 → RX` เพื่อให้เสียงพูดใสกิ๊งไร้เสียงรบกวน!",
+    "sim": {
+      "labelEn": "Dip Talking Probe & Press Speak Button (0°C – 65°C):",
+      "labelTh": "ลองเลื่อนอุณหภูมิแก้วน้ำแล้วฟังว่าพ่อบ้านอัจฉริยะจะเลือกพูดแทร็กไหน:",
+      "min": 0,
+      "max": 65,
+      "init": 41,
+      "unit": "°C",
+      "cut": 46,
+      "op": ">",
+      "btnA": "☕ Piping Hot Tea (54°C → Track #4!)",
+      "valA": 54,
+      "btnB": "🍵 Perfect Warm Cocoa (41°C → Track #3)",
+      "valB": 41,
+      "alertTxt": "SPEAKING 0004.mp3 (> 46°C)! 'Caution! Too Hot!' + Red Ring!",
+      "safeTxt": "SPEAKING 0001–0003.mp3 (<= 46°C) • Safe Drink Temp!"
+    },
+    "hookupModules": [
+      {
+        "name": "DS18B20 #8+4.7k",
+        "pin": "DATA → GP22",
+        "picoPin": "GP22",
+        "color": "#f59e0b"
+      },
+      {
+        "name": "MP3 + SPK #21",
+        "pin": "RX ← GP8 (1kΩ)",
+        "picoPin": "GP8",
+        "color": "#0284c7"
+      },
+      {
+        "name": "BTN #18+OLED+RING",
+        "pin": "GP14, 0/1, 28",
+        "picoPin": "GP0/1/14/28",
+        "color": "#10b981"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-amber",
+        "txt": "● DS18B20 (#08 + #02): Red → <span class=\"pin-hl\">3V3</span> | Black → GND | Data → <span class=\"pin-hl\">GP22</span> (+ <span class=\"hl-en\">4.7kΩ</span> pull-up to 3V3)"
+      },
+      {
+        "cls": "wire-line",
+        "txt": "● DFPLAYER MP3 (#21 + #02): VCC → <span class=\"pin-hl\">VBUS (5V)</span> | GND → GND | RX ← <span class=\"hl-en\">1kΩ</span> ← <span class=\"pin-hl\">GP8</span> | SPK_1/2 → 8Ω Speaker"
+      },
+      {
+        "cls": "wire-green",
+        "txt": "● BUTTON (#18), OLED (#11) &amp; RING (#17): Button → <span class=\"pin-hl\">GP14</span> | OLED → <span class=\"pin-hl\">GP0/GP1</span> | Ring → <span class=\"pin-hl\">GP28</span>"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • Set Voice Volume",
+        "qEn": "DFPlayer command `0x06` sets speaker volume (`0..30`). Send crisp loud level `24` on startup:",
+        "qTh": "ตั้งระดับความดังเสียงพูดตอนเปิดเครื่อง (`ช่วง 0..30`) ที่ความดังชัดเจนระดับ `24`:",
+        "opts": [
+          {
+            "v": "24",
+            "lbl": "24",
+            "ok": true,
+            "en": "Clear room-filling voice volume without distortion!",
+            "th": "ความดังระดับ 24 ชัดแจ๋วกำลังดี ไม่แตกพร่าค่ะ"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "Volume 0 mutes the speaker completely!",
+            "th": "ระดับ 0 ลำโพงจะเงียบไม่ได้ยินเสียงพูดเลยค่ะ"
+          },
+          {
+            "v": "999",
+            "lbl": "999",
+            "ok": false,
+            "en": "DFPlayer max volume is 30!",
+            "th": "ชิป MP3 รับค่าความดังสูงสุดที่ 30 ค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Caution Hot Cut",
+        "qEn": "Pick Track `4` (*\"Caution! Too Hot!\"*) whenever drink temperature `t > 46` °C:",
+        "qTh": "ให้เลือกเล่นไฟล์เสียงเตือนน้ำร้อนจัด (แทร็ก `4`) เมื่ออุณหภูมิ `t` สูงกว่า `46` องศา:",
+        "opts": [
+          {
+            "v": "> 46",
+            "lbl": "> 46",
+            "ok": true,
+            "en": "Smart burn-prevention! Warns before sipping scalding hot drinks!",
+            "th": "ช่วยเตือนป้องกันน้ำร้อนลวกปากได้อย่างปลอดภัยค่ะ!"
+          },
+          {
+            "v": "< 0",
+            "lbl": "< 0",
+            "ok": false,
+            "en": "< 0°C is solid frozen ice!",
+            "th": "ต่ำกว่า 0°C คือน้ำแข็ง ไม่ใช่น้ำร้อนค่ะ"
+          },
+          {
+            "v": "== -99",
+            "lbl": "== -99",
+            "ok": false,
+            "en": "Water on your desk is never -99°C!",
+            "th": "ไม่มีทางติดลบถึง -99°C ค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Play Voice Cmd",
+        "qEn": "When the user presses the Arcade Button (`btn.value() == 0`), send DFPlayer Play-Track command `0x03`:",
+        "qTh": "เมื่อกดปุ่มอาเขตให้พูดรายงานผล ต้องส่งรหัสคำสั่งเล่นแทร็ก `0x03` ไปที่โมดูล MP3:",
+        "opts": [
+          {
+            "v": "0x03",
+            "lbl": "0x03",
+            "ok": true,
+            "en": "Spot on! df_cmd(0x03, trk) speaks the matching voice clip out the 8Ω speaker!",
+            "th": "ถูกต้องค่ะ! คำสั่ง 0x03 สั่งเล่นไฟล์เสียงพูดตามโซนอุณหภูมิทันที"
+          },
+          {
+            "v": "0x00",
+            "lbl": "0x00",
+            "ok": false,
+            "en": "0x00 does not trigger playback!",
+            "th": "0x00 ไม่ใช่คำสั่งเล่นไฟล์เสียงค่ะ"
+          },
+          {
+            "v": "0x06",
+            "lbl": "0x06",
+            "ok": false,
+            "en": "0x06 changes volume instead of playing a track!",
+            "th": "0x06 เป็นคำสั่งปรับเสียง ไม่ใช่คำสั่งเริ่มพูดค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, UART, I2C",
+        "en": "Imports Pin, UART1 voice bus, and I2C OLED.",
+        "th": "ดึงคำสั่งขา Pin, พอร์ตเสียง UART1 และจอ I2C"
+      },
+      {
+        "c": "import onewire, ds18x20, ssd1306, neopixel, time",
+        "en": "Imports 1-Wire probe, OLED, and Halo Ring.",
+        "th": "นำเข้าไดรเวอร์หัววัดอุณหภูมิ จอภาพ และวงแหวนไฟ"
+      },
+      {
+        "c": "ds = ds18x20.DS18X20(onewire.OneWire(Pin(22))); rom = ds.scan()[0]",
+        "en": "Waterproof temperature probe on GP22.",
+        "th": "เชื่อมต่อหัววัดสเตนเลสที่ขา GP22"
+      },
+      {
+        "c": "uart = UART(1, baudrate=9600, tx=Pin(8), rx=Pin(9))",
+        "en": "9600-baud UART1 talking to DFPlayer Mini on GP8.",
+        "th": "เปิดช่องสื่อสารสั่งชิปเสียง MP3 ที่ขา GP8"
+      },
+      {
+        "c": "btn = Pin(14, Pin.IN, Pin.PULL_UP); np = neopixel.NeoPixel(Pin(28), 12)",
+        "en": "Speak button on GP14 and 12-LED Halo on GP28.",
+        "th": "ปุ่มกดถามอุณหภูมิที่ GP14 และวงแหวนไฟ 12 ดวง GP28"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "Drink butler OLED screen.",
+        "th": "หน้าจอแสดงองศาและคำแนะนำ"
+      },
+      {
+        "c": "def df_cmd(c, p): uart.write(bytes([0x7E,0xFF,0x06,c,0,p>>8,p&0xFF,0xEF]))",
+        "en": "Sends 8-byte binary packet to DFPlayer Mini.",
+        "th": "ฟังก์ชันส่งแพ็กเก็ตคำสั่งไปที่โมดูล MP3"
+      },
+      {
+        "c": "time.sleep_ms(500); df_cmd(0x06, {{1}})",
+        "en": "Sets clear voice volume (24/30) after SD boot!",
+        "th": "ตั้งระดับความดังลำโพงที่ 24 หลังอ่านการ์ดพร้อมใช้งาน!",
+        "cp": "cp1"
+      },
+      {
+        "c": "TAGS = [\"\", \"ICE COLD!\", \"COOL OK\", \"PERFECT SIP\", \"TOO HOT!!\"]",
+        "en": "Labels matching voice tracks 0001..0004.mp3!",
+        "th": "ข้อความสถานะคู่กับไฟล์เสียงพูด 1..4"
+      },
+      {
+        "c": "COLS = [(0,0,0),(0,55,95),(0,75,30),(90,55,0),(95,0,10)]",
+        "en": "Halo colours for Ice, Cool, Warm, and Hot!",
+        "th": "สีไฟวงแหวนประจำแต่ละระดับความร้อน"
+      },
+      {
+        "c": "while True:",
+        "en": "Live measure + press-to-speak loop!",
+        "th": "ลูปวัดอุณหภูมิสดและรอกดปุ่มสั่งพูด!"
+      },
+      {
+        "c": "    ds.convert_temp(); time.sleep_ms(750); t = ds.read_temp(rom)",
+        "en": "Reads exact liquid temperature in °C.",
+        "th": "อ่านค่าองศาเซลเซียสปัจจุบัน"
+      },
+      {
+        "c": "    trk = 1 if t < 15 else (4 if t {{2}} else (3 if t >= 36 else 2))",
+        "en": "Classifies temperature into Voice Track 1, 2, 3, or 4!",
+        "th": "คัดแยกช่วงอุณหภูมิเข้าสู่ไฟล์เสียงพูดแทร็ก 1, 2, 3 หรือ 4!",
+        "cp": "cp2"
+      },
+      {
+        "c": "    np.fill(COLS[trk]); np.write(); oled.fill(0)",
+        "en": "Updates thermal halo colour.",
+        "th": "แสดงสีไฟวงแหวนตามระดับความร้อน"
+      },
+      {
+        "c": "    oled.text(\"{:.1f}C \".format(t) + TAGS[trk], 0, 2)",
+        "en": "Shows °C and zone label on top row.",
+        "th": "โชว์ตัวเลข °C คู่กับคำแนะนำบนหน้าจอ"
+      },
+      {
+        "c": "    oled.text(\"PRESS BTN: SPEAK\", 0, 18); oled.show()",
+        "en": "Invites user to press Arcade Dome for voice report.",
+        "th": "แจ้งว่ากดปุ่มอาเขตเพื่อให้พูดรายงานผลได้ทันที"
+      },
+      {
+        "c": "    if btn.value() == 0:",
+        "en": "Button pressed! Announce out loud!",
+        "th": "กดปุ่มแล้ว! สั่งพูดรายงานผลออกลำโพง!"
+      },
+      {
+        "c": "        df_cmd({{3}}, trk); time.sleep_ms(1200)",
+        "en": "Plays spoken voice MP3 #1..#4!",
+        "th": "เล่นไฟล์เสียงพากย์ MP3 ที่ตรงกับอุณหภูมิน้ำ!",
+        "cp": "cp3"
+      }
+    ],
+    "states": {
+      "aTop": "WARM COCOA (41.5°C)",
+      "aScreen": "41.5C PERFECT SIP ♪ #03",
+      "aEn": "Gold Ring + Warm Voice!",
+      "aTh": "ไฟสีทอง • พูดบอกอุ่นพร้อมดื่ม!",
+      "bTop": "BOILING TEA (56.0°C)",
+      "bScreen": "56.0C TOO HOT!! ♪ #04",
+      "bEn": "Red Ring + Caution Voice!",
+      "bTh": "ไฟสีแดง • เสียงพูดเตือนระวังร้อน!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Remember FAT32 microSD naming: `0001.mp3` (Ice), `0002.mp3` (Cool), `0003.mp3` (Warm), `0004.mp3` (Hot)!",
+        "th": "ตั้งชื่อไฟล์เสียงพากย์ในการ์ด microSD เรียงเป็น `0001.mp3` ถึง `0004.mp3` ให้ตรงกับทั้ง 4 โซนนะคะ"
+      },
+      {
+        "color": "rose",
+        "en": "2. Only dip the stainless steel tip into drinks—keep the breadboard &amp; speaker dry!",
+        "th": "จุ่มเฉพาะปลายแท่งสเตนเลสลงในแก้วน้ำ ระวังอย่าให้น้ำกระเด็นโดนลำโพงและบอร์ดนะคะ"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Auto-Speak When Ready — Automatically speak *\"Your tea is ready to drink!\"* the moment hot tea cools from `>50°C` down into `42°C`!",
+        "th": "ตั้งโหมดเฝ้าแก้วชา พูดเรียกเจ้าของแก้วอัตโนมัติทันทีที่ชาร้อนเย็นลงแตะ `42°C`!"
+      },
+      {
+        "color": "green",
+        "en": "2. Bilingual Voice Toggle (<span class=\"hl-en\">Box #03</span>) — Store Thai clips in `0001–0004.mp3` and English clips in `0005–0008.mp3` (`trk + 4`)!",
+        "th": "เพิ่มปุ่มสลับภาษาเสียงพากย์ ไทย (`แทร็ก 1–4`) กับ อังกฤษ (`แทร็ก 5–8`)!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Volume Knob (<span class=\"hl-en\">Box #04</span>) — Add live voice volume control via ADC(26)!",
+        "th": "เพิ่มปุ่มหมุนปรับระดับเสียงพูดได้ตามต้องการ!"
+      }
+    ]
+  },
+  {
+    "id": "C-15",
+    "level": "Complex",
+    "coverPill": "F1 Grand Prix Timer",
+    "titleEn": "Grand Prix F1 Start Gantry & IR Lap Timer!",
+    "titleTh": "ซุ้มไฟปล่อยตัว F1 และลำแสงจับเวลาต่อรอบสนามแข่งรถ!",
+    "theme": "ir-lap-race",
+    "oledPreview": "LAP 3: 2.418s BEST!",
+    "callout": "LIGHTS OUT!",
+    "introEn": "Build a full <span class=\"hl-en\">Formula-1 Race Control Gantry</span>! Press <span class=\"hl-en\">Arcade Button (#18)</span> for the dramatic 5-Red-Lights-Out start sequence on <span class=\"hl-en\">Halo Ring (#17)</span>, then clock every toy-car lap to `0.001s` with <span class=\"hl-en\">IR Beam (#10)</span> and track `BEST LAP` on OLED!",
+    "introTh": "สร้างซุ้มควบคุมสนามแข่งรถ <span class=\"hl-th\">Formula-1 เต็มระบบ</span>! กด <span class=\"hl-th\">ปุ่มอาเขต (#18)</span> เริ่มสัญญาณไฟแดง 5 ดวงเรียงดับปล่อยตัว (`Lights Out and Away We Go!`) บน <span class=\"hl-th\">วงแหวนไฟ (#17)</span> แล้วใช้ <span class=\"hl-th\">ลำแสง IR (#10)</span> จับเวลาต่อรอบละเอียด `0.001 วินาที` พร้อมบันทึกสถิติ `BEST LAP`!",
+    "buddyEn": "\"Official FIA Formula-1 start lights light 5 red pairs 1 second apart, then wait a RANDOM pause before all lights go out at once—testing pure driver reaction!\"",
+    "buddyTh": "\"ไฟปล่อยตัวแข่งรถ Formula-1 ของจริงจะจุดไฟแดงเรียง 5 คู่ห่างกันวินาทีละคู่ แล้วสุ่มหน่วงเวลาสั้น ๆ ก่อนดับไฟทั้งหมดพร้อมกันพรึ่บเดียว เพื่อวัดปฏิกิริยานักแข่ง!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">FIA 5-Stage Start Sequence</span> — Lights pairs `(0,1)..(8,9)` red + random blackout GO!",
+        "th": "<span class=\"hl-th\">ลำดับไฟปล่อยตัวมาตรฐาน F1</span> จุดไฟแดง 5 จังหวะพร้อมสุ่มจังหวะดับไฟปล่อยรถออกตัว"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">Millisecond Lap Telemetry</span> — `ticks_diff()` clocks each circuit pass to `0.001 s`!",
+        "th": "<span class=\"hl-th\">ระบบจับเวลาต่อรอบระดับพันละวินาที</span> วัดความเร็วแต่ละรอบละเอียดถึงทศนิยม 3 ตำแหน่ง"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Purple Sector / Personal Best</span> — Flashes purple-green Halo whenever a new `best_ms` record is set!",
+        "th": "<span class=\"hl-th\">ไฟม่วงฉลองสถิติเวลาดีที่สุด (Fastest Lap)</span> สว่างแจ้งเตือนทันทีที่ทำลายสถิติรอบเร็วสุด!"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b10",
+      "b17",
+      "b18",
+      "b05",
+      "b11"
+    ],
+    "concept": {
+      "inLabel": "Start #18 + IR #10",
+      "inSub": "ปล่อยตัว + ตัดเส้นชัย",
+      "mcuLabel": "Lap & Best ms",
+      "mcuSub": "เทียบสถิติ Fastest Lap",
+      "outLabel": "F1 Halo + OLED",
+      "outSub": "ไฟ 5 ดวง + เวลา 0.001s!",
+      "formula": "lap_ms = ticks_diff(now, t_lap)  •  best = min(best, lap_ms)"
+    },
+    "conceptEn": "Arch a cardboard Grand Prix bridge over your Hot Wheels / slot-car track with the 12-LED Halo facing the driver and IR sensor (#10) aimed at track level!",
+    "conceptTh": "ทำซุ้มสะพานโค้งคร่อมรางรถแข่ง Hot Wheels ติดวงแหวนไฟ 12 ดวงไว้ด้านบนซุ้มเป็นไฟปล่อยตัว และติดเซนเซอร์ IR (#10) ไว้ข้างรางระดับตัวรถเพื่อตัดเส้นชัยทุกรอบ!",
+    "gogglesEn": "A `600 ms` minimum lap lockout (`if lap_ms > 600`) prevents a long toy car's front &amp; rear wheels from double-triggering the same lap!",
+    "gogglesTh": "โค้ดใส่ตัวกรองขั้นต่ำ `600 ms` ต่อรอบ ป้องกันกรณีล้อหน้าและล้อหลังของรถคันเดียวกันตัดลำแสงซ้ำในรอบเดียวอย่างชาญฉลาด!",
+    "sim": {
+      "labelEn": "Simulate Race Car Lap Time vs 2500 ms Track Record:",
+      "labelTh": "ลองจำลองเวลาวิ่งต่อรอบเทียบกับสถิติสนาม 2,500 ms (2.500 วินาที):",
+      "min": 1200,
+      "max": 5000,
+      "init": 2180,
+      "unit": "ms",
+      "cut": 2500,
+      "op": "<",
+      "btnA": "🏎️ Purple Fastest Lap! (1940 ms)",
+      "valA": 1940,
+      "btnB": "🏁 Standard Lap (3200 ms)",
+      "valB": 3200,
+      "alertTxt": "NEW FASTEST LAP (< 2.500s)! Purple F1 Halo + Fanfare!",
+      "safeTxt": "Lap Completed Cleanly • Keep Pushing for Track Record!"
+    },
+    "hookupModules": [
+      {
+        "name": "START BTN #18",
+        "pin": "SW → GP14",
+        "picoPin": "GP14",
+        "color": "#f43f5e"
+      },
+      {
+        "name": "IR FINISH #10",
+        "pin": "OUT → GP16",
+        "picoPin": "GP16",
+        "color": "#0284c7"
+      },
+      {
+        "name": "RING+OLED+BUZ",
+        "pin": "GP28, 0/1, 15",
+        "picoPin": "GP0/1/15/28",
+        "color": "#a855f7"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-red",
+        "txt": "● START BUTTON (#18) &amp; IR GATE (#10): Button → <span class=\"pin-hl\">GP14</span> &amp; GND | IR OUT → <span class=\"pin-hl\">GP16</span> (3V3/GND)"
+      },
+      {
+        "cls": "wire-purple",
+        "txt": "● F1 GANTRY RING (#17) &amp; HORN (#05): Ring DI → <span class=\"pin-hl\">GP28</span> | Buzzer S → <span class=\"pin-hl\">GP15</span>"
+      },
+      {
+        "cls": "wire-line",
+        "txt": "● RACE TIMING OLED (#11): VCC → <span class=\"pin-hl\">3V3</span> | GND → GND | SDA → <span class=\"pin-hl\">GP0</span> | SCL → <span class=\"pin-hl\">GP1</span>"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • 5 F1 Light Pairs",
+        "qEn": "Count out `5` F1 red light stages (`0, 1, 2, 3, 4`) before blackout GO using `range(...)`:",
+        "qTh": "ไฟปล่อยตัวมาตรฐาน Formula-1 มีกี่จังหวะก่อนดับไฟออกตัว (`range(...)`)?",
+        "opts": [
+          {
+            "v": "5",
+            "lbl": "5",
+            "ok": true,
+            "en": "Lights 1.. 2.. 3.. 4.. 5.. and LIGHTS OUT AND AWAY WE GO!",
+            "th": "ถูกต้องตามกติกา F1 เป๊ะค่ะ! ไฟแดงเรียงครบ 5 จังหวะก่อนดับปล่อยตัว"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "range(0) skips the entire countdown!",
+            "th": "ใส่ 0 จะไม่มีไฟนับถอยหลังปล่อยตัวเลยค่ะ"
+          },
+          {
+            "v": "50",
+            "lbl": "50",
+            "ok": false,
+            "en": "50 stages would exceed our 12-LED ring!",
+            "th": "50 จังหวะเกินจำนวนหลอดบนวงแหวนค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Debounce Car Body",
+        "qEn": "Ignore double-triggers shorter than `600` ms (`if ms > ...:`) so one car = one clean lap:",
+        "qTh": "กรองสัญญาณซ้ำที่สั้นกว่า `600` มิลลิวินาที เพื่อไม่ให้นับหัวรถและท้ายรถคันเดิมเป็น 2 รอบ:",
+        "opts": [
+          {
+            "v": "600",
+            "lbl": "600",
+            "ok": true,
+            "en": "Clean race telemetry! Gives the car 0.6s to clear the finish beam.",
+            "th": "เยี่ยมเลยค่ะ! เว้นระยะ 0.6 วินาทีให้ตัวรถวิ่งพ้นลำแสงทั้งคันอย่างแม่นยำ"
+          },
+          {
+            "v": "999999",
+            "lbl": "999999",
+            "ok": false,
+            "en": "999,999 ms is 16 minutes—no lap would ever count!",
+            "th": "นานถึง 16 นาที จะไม่นับรอบให้เลยค่ะ"
+          },
+          {
+            "v": "-10",
+            "lbl": "-10",
+            "ok": false,
+            "en": "ms > -10 lets instant 1-ms bounce count bogus laps!",
+            "th": "-10 จะกันสัญญาณซ้ำไม่ได้เลยค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Fastest Lap Record",
+        "qEn": "Check if the new lap beat the all-time track record (`if ms < ...:`):",
+        "qTh": "เช็กว่ารอบล่าสุดทำเวลาเร็วกว่าสถิติเดิม (`best`) หรือไม่ด้วยเงื่อนไข `if ms < ...`:",
+        "opts": [
+          {
+            "v": "best",
+            "lbl": "best",
+            "ok": true,
+            "en": "PURPLE SECTOR! Faster lap means fewer milliseconds (< best)!",
+            "th": "ทุบสถิติสนามค่ะ! ในการแข่งรถ เวลาน้อยกว่า `best` แปลว่าวิ่งเร็วกว่าเดิม!"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "Lap time is never < 0 ms!",
+            "th": "เวลาต่อรอบไม่มีทางติดลบค่ะ"
+          },
+          {
+            "v": "laps",
+            "lbl": "laps",
+            "ok": false,
+            "en": "laps is the lap count (1, 2, 3), not best time in ms!",
+            "th": "ต้องเทียบกับตัวแปรสถิติเวลา `best` ค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, PWM, I2C",
+        "en": "Imports Pin, PWM race horn, and I2C OLED.",
+        "th": "ดึงคำสั่งขา Pin, เสียงแตรปล่อยตัว PWM และจอ I2C"
+      },
+      {
+        "c": "import ssd1306, neopixel, random, time",
+        "en": "Imports OLED, 12-LED F1 gantry, random pause, and timer.",
+        "th": "นำเข้าจอภาพ วงแหวนซุ้มไฟ ตัวสุ่มเวลาดับไฟ และนาฬิกา"
+      },
+      {
+        "c": "btn = Pin(14, Pin.IN, Pin.PULL_UP); ir = Pin(16, Pin.IN)",
+        "en": "Race start button on GP14 and IR finish line on GP16.",
+        "th": "ปุ่มเริ่มปล่อยตัวที่ GP14 และลำแสงเส้นชัยที่ GP16"
+      },
+      {
+        "c": "buz = PWM(Pin(15)); np = neopixel.NeoPixel(Pin(28), 12)",
+        "en": "Gantry horn on GP15 and 12-LED F1 start lights on GP28.",
+        "th": "ลำโพงสัญญาณที่ GP15 และไฟปล่อยตัว 12 ดวงที่ GP28"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "0.001s race telemetry screen.",
+        "th": "จอแสดงเวลาต่อรอบและสถิติ Fastest Lap"
+      },
+      {
+        "c": "laps = 0; best = 999999; t0 = 0; racing = False; oled.text(\"PRESS F1 START!\", 4, 12); oled.show()",
+        "en": "Waits on grid for Race Director button!",
+        "th": "รอสัญญาณกดปุ่มเริ่มการแข่งขันบนกริดสตาร์ต!"
+      },
+      {
+        "c": "while True:",
+        "en": "Grand Prix race control loop!",
+        "th": "ลูปควบคุมการแข่งขัน Grand Prix!"
+      },
+      {
+        "c": "    if btn.value() == 0:",
+        "en": "Starts official 5-Red-Light F1 sequence!",
+        "th": "เริ่มลำดับสัญญาณไฟแดง 5 ดวงแบบ Formula-1!"
+      },
+      {
+        "c": "        np.fill((0,0,0)); laps = 0",
+        "en": "Clears gantry and lap counter.",
+        "th": "ล้างไฟซุ้มและเริ่มนับรอบใหม่"
+      },
+      {
+        "c": "        for i in range({{1}}):",
+        "en": "Lights 5 red pairs one second apart!",
+        "th": "จุดไฟสีแดงเพิ่มทีละคู่ครบ 5 จังหวะ!",
+        "cp": "cp1"
+      },
+      {
+        "c": "            np[i*2] = (95,0,0); np[i*2+1] = (95,0,0); np.write()",
+        "en": "Illuminates next red pair.",
+        "th": "เปิดไฟแดงคู่ถัดไป"
+      },
+      {
+        "c": "            buz.freq(660); buz.duty_u16(24000); time.sleep_ms(140); buz.duty_u16(0); time.sleep_ms(760)",
+        "en": "F1 countdown beep every 0.9s.",
+        "th": "เสียงบี๊บนับจังหวะไฟแดง"
+      },
+      {
+        "c": "        time.sleep_ms(random.randint(500, 1800))",
+        "en": "Random FIA hold before LIGHTS OUT!",
+        "th": "สุ่มหน่วงเวลาลุ้นระทึกก่อนดับไฟปล่อยตัว!"
+      },
+      {
+        "c": "        np.fill((0,90,20)); np.write(); buz.freq(1320); buz.duty_u16(28000)",
+        "en": "GO!! Green flag flash + high race horn!",
+        "th": "ออกตัวได้!! ไฟเขียวสว่างพร้อมเสียงสัญญาณ GO!"
+      },
+      {
+        "c": "        t0 = time.ticks_ms(); racing = True; oled.fill(0); oled.text(\"GO! GO! GO!!\", 16, 12); oled.show()",
+        "en": "Starts millisecond lap clock t0!",
+        "th": "เริ่มจับเวลามิลลิวินาทีทันที!"
+      },
+      {
+        "c": "        time.sleep_ms(350); buz.duty_u16(0)",
+        "en": "Ends start horn.",
+        "th": "ปิดเสียงแตรปล่อยตัว"
+      },
+      {
+        "c": "    if racing and ir.value() == 0:",
+        "en": "Race car crossed the IR finish beam!",
+        "th": "รถแข่งวิ่งตัดลำแสงเข้าเส้นชัย!"
+      },
+      {
+        "c": "        now = time.ticks_ms(); ms = time.ticks_diff(now, t0)",
+        "en": "Computes exact lap duration in milliseconds.",
+        "th": "คำนวณเวลาต่อรอบเป็นมิลลิวินาที"
+      },
+      {
+        "c": "        if ms > {{2}}:",
+        "en": "Valid complete lap (> 0.6s)!",
+        "th": "ยืนยันครบรอบจริง (กรองการนับซ้ำจากล้อหลัง)!",
+        "cp": "cp2"
+      },
+      {
+        "c": "            laps += 1; t0 = now; rec = ms < {{3}}",
+        "en": "Checks if this lap smashed the Fastest Lap record!",
+        "th": "เช็กว่าทุบสถิติรอบเร็วที่สุดของสนามหรือไม่!",
+        "cp": "cp3"
+      },
+      {
+        "c": "            if rec: best = ms",
+        "en": "Saves new personal-best lap record!",
+        "th": "บันทึกสถิติ Fastest Lap ใหม่!"
+      },
+      {
+        "c": "            np.fill((75,0,95) if rec else (0,60,80)); np.write()",
+        "en": "Purple F1 fastest-lap halo or cyan lap flash!",
+        "th": "เปิดไฟสีม่วง F1 ฉลองทำลายสถิติ หรือสีฟ้าเมื่อครบรอบปกติ!"
+      },
+      {
+        "c": "            buz.freq(1568 if rec else 1047); buz.duty_u16(24000); time.sleep_ms(90); buz.duty_u16(0)",
+        "en": "High chime on new record!",
+        "th": "เสียงปิ๊งสูงพิเศษเมื่อทำลายสถิติ!"
+      },
+      {
+        "c": "            oled.fill(0); oled.text(\"L{}:{:.3f}s\".format(laps, ms/1000), 0, 2)",
+        "en": "Shows Lap # and 0.001s time!",
+        "th": "แสดงรอบที่และเวลาละเอียดทศนิยม 3 ตำแหน่ง!"
+      },
+      {
+        "c": "            oled.text(\"BEST:{:.3f}s\".format(best/1000), 0, 18); oled.show()",
+        "en": "Shows all-time Fastest Lap below!",
+        "th": "แสดงสถิติรอบดีที่สุดด้านล่าง!"
+      }
+    ],
+    "states": {
+      "aTop": "5 RED LIGHTS... GO!",
+      "aScreen": "GO! GO! GO!!",
+      "aEn": "1320 Hz Horn • Clock Live",
+      "aTh": "ไฟปล่อยตัว 5 ดวง • เริ่มจับเวลา!",
+      "bTop": "PURPLE FASTEST LAP!",
+      "bScreen": "L3:1.942s | BEST:1.942s",
+      "bEn": "0.001s Precision + Purple Halo!",
+      "bTh": "ทุบสถิติสนาม • ไฟสีม่วง F1!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Aim <span class=\"hl-en\">Box #10 IR</span> across the lane ~`1 cm` above the track so low-profile Hot Wheels noses break/reflect it reliably!",
+        "th": "ติดหัวเซนเซอร์ IR สูงจากพื้นรางประมาณ `1 ซม.` ให้ตรงระดับหน้ารถของเล่นพอดี จะจับเส้นชัยไม่พลาดแม้รถวิ่งเร็วจัดค่ะ"
+      },
+      {
+        "color": "rose",
+        "en": "2. Press the Arcade Button anytime to restart a fresh race heat while keeping `best` track record alive!",
+        "th": "กดปุ่มอาเขตเริ่มปล่อยตัวฮีตใหม่ได้ตลอด โดยสถิติ `BEST` สูงสุดของวันจะยังคงเก็บไว้ให้ท้าทำลายต่อ!"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. 10-Lap Checkered Flag Finale — Play a victory anthem automatically when `laps == 10`!",
+        "th": "ตั้งกติกาแข่งครบ 10 รอบแล้วบรรเลงเพลงธงหมากรุกจบการแข่งขันอัตโนมัติ!"
+      },
+      {
+        "color": "green",
+        "en": "2. Jump-Start Penalty — Check `if ir.value() == 0` DURING the 5 red lights to catch false starts!",
+        "th": "ตรวจจับฟาวล์ Jump Start หากรถพุ่งตัดลำแสงก่อนไฟแดงทั้ง 5 ดวงดับลง!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Pit-Stop Gate (<span class=\"hl-en\">SG90 Servo</span>) — Swing open a pit-lane barrier every 5th lap!",
+        "th": "พ่วง <span class=\"hl-th\">เซอร์โว SG90</span> เปิดทางเข้าพิตสต็อปทุก ๆ 5 รอบสนาม!"
+      }
+    ]
+  },
+  {
+    "id": "C-16",
+    "level": "Complex",
+    "coverPill": "4-Ch Logic Analyzer",
+    "titleEn": "4-Channel Digital Logic Analyzer & Bus Spy!",
+    "titleTh": "เครื่องวิเคราะห์สัญญาณลอจิกดิจิทัล 4 ช่องพร้อมกราฟไทม์มิ่ง!",
+    "theme": "logic-analyzer",
+    "oledPreview": "CH0 _¯_¯ CH1 __¯¯",
+    "callout": "4 CHANNELS!",
+    "introEn": "Build the secret weapon of digital hardware hackers: a <span class=\"hl-en\">4-Channel Digital Logic Analyzer</span>! Simultaneously record `CH0..CH3` (`GP10..GP13`) across 96 time slices and plot <span class=\"hl-en\">4 stacked digital timing diagrams</span> on <span class=\"hl-en\">OLED (#11)</span>!",
+    "introTh": "สร้างเครื่องมือระดับวิศวกรออกแบบชิป <span class=\"hl-th\">เครื่องวิเคราะห์สัญญาณลอจิก 4 ช่อง (4-Channel Logic Analyzer)</span>! ดักจับสถานะดิจิทัล `0/1` พร้อมกัน 4 สาย (`CH0..CH3`) แล้ววาด <span class=\"hl-th\">กราฟไทม์มิ่งสี่เหลี่ยมซ้อนกัน 4 ชั้น</span> บนจอ OLED พร้อมตัวสร้างคลื่นไบนารีทดสอบในตัว!",
+    "buddyEn": "\"While an oscilloscope views 1 analog wave, a Logic Analyzer watches 4+ digital wires side-by-side so you can SEE binary counters, keypad pulses, and UART/I2C bit patterns!\"",
+    "buddyTh": "\"ออสซิลโลสโคปดูคลื่นแอนะล็อกทีละเส้น แต่ Logic Analyzer จับตาดูสายดิจิทัล 4 เส้นเทียบเวลาตรงกันเป๊ะ ทำให้เราเห็นรหัสไบนารีและจังหวะปุ่มกดเรียงซ้อนกัน 4 ชั้นเหมือนตำราวิศวกรรมคอมพิวเตอร์!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">4-Bit Parallel Bit-Packing</span> — Packs 4 channels into 1 nibble `(c3<<3)|(c2<<2)|(c1<<1)|c0`!",
+        "th": "<span class=\"hl-th\">การแพ็กข้อมูลขนาน 4 บิต</span> รวมค่าทั้ง 4 ช่องสัญญาณเก็บไว้ในตัวเลขเดียวด้วยตัวเลื่อนบิต"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">Stacked Timing Diagram UI</span> — Draws 4 crisp high/low tracks at `y = 6, 14, 22, 30`.",
+        "th": "<span class=\"hl-th\">การวาดกราฟไทม์มิ่ง 4 ชั้น</span> แสดงระดับลอจิก HIGH/LOW เรียงแยกช่อง CH0 ถึง CH3 อ่านชัดเจน"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Built-In Binary Test Clock</span> — `GP16` &amp; `GP17` output `200 Hz` &amp; `100 Hz` clocks to probe right away!",
+        "th": "<span class=\"hl-th\">สัญญาณนาฬิกาทดสอบคู่ในตัว</span> สร้างคลื่นความถี่หารสองไว้ให้โยงสายจิ้มดูความต่างเฟสได้ทันที!"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b11",
+      "b19",
+      "b03"
+    ],
+    "concept": {
+      "inLabel": "CH0..CH3 (GP10-13)",
+      "inSub": "จิ้มวัดปุ่ม/คลื่น GP16-17",
+      "mcuLabel": "96 × 4-Bit Capture",
+      "mcuSub": "แพ็กบิต + แช่ภาพ HOLD",
+      "outLabel": "4-Track OLED Plot",
+      "outSub": "กราฟดิจิทัล 4 ชั้น!",
+      "formula": "word = c0 | (c1 << 1) | (c2 << 2) | (c3 << 3)"
+    },
+    "conceptEn": "Try TWO live experiments: (1) Jumper `GP10 → GP16` (`200 Hz`) and `GP11 → GP17` (`100 Hz`) to see frequency-division timing! (2) Plug your `1×4 Keypad (#19)` into `GP10..13` and press chord combinations!",
+    "conceptTh": "ทดลองได้ 2 แบบทันที: (1) โยงสาย `GP10 → GP16` (`200 Hz`) คู่กับ `GP11 → GP17` (`100 Hz`) จะเห็นคลื่นบนเร็วเป็น 2 เท่าของคลื่นล่าง! หรือ (2) เสียบแป้น 4 ปุ่ม `#19` เข้า `GP10..13` แล้วกดปุ่มดูจังหวะลอจิกยุบตัวสด ๆ!",
+    "gogglesEn": "Press the Freeze button (#03 on `GP14`) anytime to lock a snapshot of your 4-channel capture for close inspection!",
+    "gogglesTh": "กดปุ่ม `#03` ที่ขา `GP14` เพื่อแช่แข็งภาพกราฟไทม์มิ่งทั้ง 4 ช่องไว้วิเคราะห์เปรียบเทียบจังหวะเวลาได้แบบมือโปร!",
+    "sim": {
+      "labelEn": "Inspect 4-Bit Binary Bus State (0000 = 0 .. 1111 = 15):",
+      "labelTh": "ลองเลื่อนดูค่ารวมเลขฐานสอง 4 ช่องสัญญาณ (0 = 0000 ถึง 15 = 1111):",
+      "min": 0,
+      "max": 15,
+      "init": 10,
+      "unit": "Dec",
+      "cut": 8,
+      "op": ">=",
+      "btnA": "🔢 Binary 1010 (Dec 10)",
+      "valA": 10,
+      "btnB": "🔢 Binary 0011 (Dec 3)",
+      "valB": 3,
+      "alertTxt": "CH3 MSB HIGH (>= 8)! 4-Track Timing Traces Active!",
+      "safeTxt": "Lower Channels Active (< 8) • Press GP14 to Freeze Trace"
+    },
+    "hookupModules": [
+      {
+        "name": "4 PROBES GP10-13",
+        "pin": "CH0..3 INPUTS",
+        "picoPin": "GP10..13",
+        "color": "#fde047"
+      },
+      {
+        "name": "TEST CLK GP16/17",
+        "pin": "200Hz & 100Hz",
+        "picoPin": "GP16/17",
+        "color": "#2dd4bf"
+      },
+      {
+        "name": "HOLD #3 + OLED",
+        "pin": "GP14 & GP0/1",
+        "picoPin": "GP0/1/14",
+        "color": "#0284c7"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-amber",
+        "txt": "● 4 LOGIC PROBES: <span class=\"pin-hl\">GP10 (CH0)</span>, <span class=\"pin-hl\">GP11 (CH1)</span>, <span class=\"pin-hl\">GP12 (CH2)</span>, <span class=\"pin-hl\">GP13 (CH3)</span> → connect to `GP16`, `GP17`, or Keypad (#19)!"
+      },
+      {
+        "cls": "wire-red",
+        "txt": "● FREEZE BUTTON (#03): Leg 1 → <span class=\"pin-hl\">GP14</span> | Leg 2 → Blue GND Rail"
+      },
+      {
+        "cls": "wire-line",
+        "txt": "● OLED (#11): VCC → <span class=\"pin-hl\">3V3</span> | GND → GND | SDA → <span class=\"pin-hl\">GP0</span> | SCL → <span class=\"pin-hl\">GP1</span>"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • Half-Speed Clock",
+        "qEn": "`clkA` on `GP16` runs at `200 Hz`. Set `clkB` on `GP17` to half speed (`100` Hz) to see clean 2:1 binary division!",
+        "qTh": "สัญญาณทดสอบแรกมีความถี่ `200 Hz` ตั้งสัญญาณที่สองเป็นครึ่งหนึ่ง (`100` Hz) เพื่อดูคลื่นหารสองเทียบกัน:",
+        "opts": [
+          {
+            "v": "100",
+            "lbl": "100",
+            "ok": true,
+            "en": "Textbook digital timing diagram! Two pulses on CH0 fit inside every one pulse on CH1!",
+            "th": "เห็นภาพชัดเจนเหมือนในหนังสือเรียนดิจิทัลเลยค่ะ! คลื่น CH0 จะมี 2 ลูกต่อคลื่น CH1 1 ลูกพอดี"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "PWM freq cannot be 0 Hz!",
+            "th": "ตั้งความถี่ PWM เป็น 0 ไม่ได้ค่ะ"
+          },
+          {
+            "v": "99999999",
+            "lbl": "99999999",
+            "ok": false,
+            "en": "Too fast for Python bit sampling!",
+            "th": "ความถี่สูงเกินช่วงสุ่มสัญญาณค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • 96 Time Columns",
+        "qEn": "Labels `\"C0..C3\"` use left pixels `0..29`, leaving `96` pixels (`x = 30..125`) for traces! Capture `range(...)`:",
+        "qTh": "ด้านซ้ายเว้นไว้เขียนชื่อช่อง `C0..C3` เหลือพื้นที่วาดเส้นกราฟแนวนอน `96` จุด ต้องวนลูปเก็บกี่จุด?",
+        "opts": [
+          {
+            "v": "96",
+            "lbl": "96",
+            "ok": true,
+            "en": "Exact layout! 30 px labels + 96 px waveform = 126 px neatly inside 128!",
+            "th": "จัดวางเลย์เอาต์หน้าจอเป๊ะค่ะ! ป้ายชื่อ 30 พิกเซล + กราฟ 96 จุด เต็มจอสวยงาม"
+          },
+          {
+            "v": "2",
+            "lbl": "2",
+            "ok": false,
+            "en": "2 samples is way too short to see a wave!",
+            "th": "2 จุดสั้นเกินไปจนมองไม่เห็นลูกคลื่นค่ะ"
+          },
+          {
+            "v": "500",
+            "lbl": "500",
+            "ok": false,
+            "en": "500 overflows the 128-px display!",
+            "th": "500 จุดล้นขอบหน้าจอค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Extract Bit k",
+        "qEn": "Unpack channel `k` (`0..3`) from packed 4-bit integer `w` using `(w >> k) & ...`:",
+        "qTh": "ดึงค่าบิตของช่องสัญญาณที่ `k` ออกมาจากตัวเลขแพ็กรวม `w` ด้วยตัวกรองบิต `(w >> k) & ...`:",
+        "opts": [
+          {
+            "v": "1",
+            "lbl": "& 1",
+            "ok": true,
+            "en": "Bitwise ninja! Shifting right by k and masking & 1 isolates bit k (0 or 1)!",
+            "th": "เซียนตัวดำเนินการระดับบิตเลยค่ะ! เลื่อนบิตมาขวาสุดแล้ว `& 1` จะได้ค่า 0 หรือ 1 ของช่องนั้นทันที"
+          },
+          {
+            "v": "0",
+            "lbl": "& 0",
+            "ok": false,
+            "en": "& 0 forces every trace flat 0!",
+            "th": "& 0 จะได้ค่า 0 ตลอด เส้นกราฟจะเรียบสนิททุกช่องค่ะ"
+          },
+          {
+            "v": "256",
+            "lbl": "& 256",
+            "ok": false,
+            "en": "Bit 0 is value 1, not 256!",
+            "th": "บิตขวาสุดมีค่าประจำหลักคือ 1 ค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, PWM, I2C",
+        "en": "Imports Pin, dual PWM test clocks, and I2C OLED.",
+        "th": "ดึงคำสั่งขา Pin, สัญญาณนาฬิกาทดสอบ PWM และจอ I2C"
+      },
+      {
+        "c": "import ssd1306, time",
+        "en": "Imports OLED graphics and microsecond delays.",
+        "th": "นำเข้าชุดคำสั่งวาดกราฟจอและตัวหน่วงเวลา"
+      },
+      {
+        "c": "ch = [Pin(p, Pin.IN, Pin.PULL_UP) for p in (10,11,12,13)]",
+        "en": "4 digital logic probe channels CH0..CH3 on GP10..GP13!",
+        "th": "เปิดช่องวัดสัญญาณลอจิก 4 ช่องพร้อมกันที่ขา GP10..GP13!"
+      },
+      {
+        "c": "hold = Pin(14, Pin.IN, Pin.PULL_UP)",
+        "en": "Single-shot HOLD freeze button on GP14.",
+        "th": "ปุ่มกดหยุดแช่แข็งกราฟที่ขา GP14"
+      },
+      {
+        "c": "clkA = PWM(Pin(16)); clkA.freq(200); clkA.duty_u16(32768)",
+        "en": "Built-in 200 Hz test clock on GP16!",
+        "th": "สร้างคลื่นดิจิทัลมาตรฐาน 200 Hz ที่ขา GP16"
+      },
+      {
+        "c": "clkB = PWM(Pin(17)); clkB.freq({{1}}); clkB.duty_u16(32768)",
+        "en": "Built-in 100 Hz half-speed test clock on GP17!",
+        "th": "สร้างคลื่นความถี่ครึ่งหนึ่ง 100 Hz ที่ขา GP17 ไว้เทียบจังหวะ!",
+        "cp": "cp1"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "128×32 4-track timing analyzer display.",
+        "th": "หน้าจอแสดงไทม์มิ่งไดอะแกรม 4 ช่อง"
+      },
+      {
+        "c": "buf = [0] * 96; frozen = False",
+        "en": "96-slice 4-bit sample buffer.",
+        "th": "บัฟเฟอร์เก็บข้อมูลลอจิก 96 ช่วงเวลา"
+      },
+      {
+        "c": "while True:",
+        "en": "Main logic capture & render loop!",
+        "th": "ลูปดักจับสัญญาณดิจิทัลและวาดกราฟ 4 ชั้น!"
+      },
+      {
+        "c": "    if hold.value() == 0: frozen = not frozen; time.sleep_ms(240)",
+        "en": "Toggles live capture vs frozen inspection!",
+        "th": "กดปุ่มสลับโหมดจับสัญญาณสดกับโหมดหยุดภาพวิเคราะห์"
+      },
+      {
+        "c": "    if not frozen:",
+        "en": "Captures 96 parallel 4-bit snapshots!",
+        "th": "บันทึกสถานะทั้ง 4 ช่องพร้อมกัน 96 จุดต่อเนื่อง!"
+      },
+      {
+        "c": "        for i in range({{2}}):",
+        "en": "Samples across 96 time slices.",
+        "th": "วนเก็บข้อมูลครบ 96 ช่องเวลา",
+        "cp": "cp2"
+      },
+      {
+        "c": "            buf[i] = ch[0].value() | (ch[1].value()<<1) | (ch[2].value()<<2) | (ch[3].value()<<3)",
+        "en": "Packs all 4 pins into 1 integer nibble!",
+        "th": "แพ็กค่า 0/1 จากทั้ง 4 ขาเข้าไว้ในตัวเลขเดียว!"
+      },
+      {
+        "c": "            time.sleep_us(220)",
+        "en": "220 µs per slice (~21 ms window).",
+        "th": "เว้นระยะสุ่มจุดละ 220 ไมโครวินาที"
+      },
+      {
+        "c": "    oled.fill(0)",
+        "en": "Clears OLED screen.",
+        "th": "ล้างหน้าจอเตรียมวาดกราฟ 4 ชั้น"
+      },
+      {
+        "c": "    for k in range(4):",
+        "en": "Draws stacked Track C0, C1, C2, and C3!",
+        "th": "วนวาดกราฟแยกทีละช่องตั้งแต่ C0 ถึง C3!"
+      },
+      {
+        "c": "        yb = 7 + k * 8; oled.text(str(k) + (\":H\" if frozen else \":\"), 0, yb - 6)",
+        "en": "Labels track 0..3 on left margin.",
+        "th": "เขียนหมายเลขช่องด้านซ้ายมือ"
+      },
+      {
+        "c": "        py = yb - ((buf[0] >> k) & 1) * 4",
+        "en": "Starting Y level (HIGH steps up 4 px!).",
+        "th": "คำนวณระดับเส้นเริ่มต้น (ลอจิก 1 ยกเส้นสูงขึ้น 4 พิกเซล)"
+      },
+      {
+        "c": "        for x in range(1, 96):",
+        "en": "Connects crisp digital square edges across 96 slices!",
+        "th": "ลากเส้นคลื่นสี่เหลี่ยมเชื่อมต่อกันครบ 96 จุด!"
+      },
+      {
+        "c": "            b = (buf[x] >> k) & {{3}}; y = yb - b * 4",
+        "en": "Unpacks bit k for slice x!",
+        "th": "แกะค่าบิตของช่อง k ออกมาคำนวณความสูงเส้น!",
+        "cp": "cp3"
+      },
+      {
+        "c": "            oled.line(28 + x - 1, py, 28 + x, y, 1); py = y",
+        "en": "Draws vertical rising/falling edges & flat plateaus!",
+        "th": "วาดขอบขาขึ้น ขาลง และสันคลื่นดิจิทัลคมกริบ!"
+      },
+      {
+        "c": "    oled.show()",
+        "en": "Displays all 4 digital channels in sync!",
+        "th": "แสดงกราฟไทม์มิ่งทั้ง 4 ช่องเทียบเวลากันสด ๆ!"
+      }
+    ],
+    "states": {
+      "aTop": "PROBING GP16 & GP17",
+      "aScreen": "0: _|¯|_|¯|_  1: ___|¯¯¯|",
+      "aEn": "200 Hz vs 100 Hz In Sync!",
+      "aTh": "เห็นคลื่นความถี่หารสองซ้อนกันเป๊ะ!",
+      "bTop": "HOLD FROZEN (GP14)",
+      "bScreen": "0:H _|¯|_  1:H __|¯¯",
+      "bEn": "Inspect Rising Edges!",
+      "bTh": "หยุดภาพวิเคราะห์ขอบสัญญาณดิจิทัล!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Remember: ONLY probe `3.3V`-safe digital signals (or step 5V down with `1kΩ + 2kΩ` first)!",
+        "th": "ใช้สายวัด `GP10..13` จิ้มเฉพาะสัญญาณดิจิทัล `3.3V` (ถ้าวัดจากบอร์ด 5V ต้องผ่านตัวแบ่งแรงดัน `1kΩ + 2kΩ` ก่อนเสมอค่ะ)"
+      },
+      {
+        "color": "rose",
+        "en": "2. Unconnected channels show a steady HIGH top line because `Pin.PULL_UP` holds idle probes cleanly at `1`!",
+        "th": "ช่องที่ยังไม่ได้เสียบสายวัดจะแสดงเส้นตรงระดับบน (`1`) นิ่งสะอาดตา เพราะเปิด `PULL_UP` กันสัญญาณรบกวนไว้ให้แล้วค่ะ"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Spy on Ultrasonic Trigger &amp; Echo — Connect `CH0 → Trig` and `CH1 → divided Echo` to visually see sonar pulse width grow with distance!",
+        "th": "นำช่องวัดไปพ่วงดูสัญญาณ `Trig` เทียบกับ `Echo` ของโซนาร์ จะมองเห็นความกว้างพัลส์เสียงสะท้อนยืด-หดด้วยตาเปล่า!"
+      },
+      {
+        "color": "green",
+        "en": "2. Edge-Trigger Capture — Wait for `ch[0].value() == 0` before starting the 96-sample loop to catch brief IR beam breaks!",
+        "th": "เพิ่มระบบรอดักขอบขาลงก่อนเริ่มอัด 96 จุด เพื่อจับภาพพัลส์สั้น ๆ ตอนวัตถุตัดลำแสง IR!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Zoom Sample Rate (<span class=\"hl-en\">Box #04 Knob</span>) — Adjust `sleep_us(220)` from `30 µs` to `1000 µs` with a knob!",
+        "th": "เพิ่มปุ่มหมุนปรับความละเอียดเวลาสุ่มเก็บข้อมูล!"
+      }
+    ]
+  },
+  {
+    "id": "C-17",
+    "level": "Complex",
+    "coverPill": "3-Brain MCU Ring Net",
+    "titleEn": "3-Brain Ring Network (Pico + 2× Arduino Nano)!",
+    "titleTh": "เครือข่ายคอมพิวเตอร์ 3 สมองกลเชื่อม Pico และ Arduino Nano ทั้ง 2 บอร์ด!",
+    "theme": "three-brain-net",
+    "oledPreview": "TOKEN HOP:3 MSG:#4",
+    "callout": "3 BRAINS!",
+    "introEn": "Unite <span class=\"hl-en\">ALL THREE Microcontrollers</span> in your lab—<span class=\"hl-en\">RP2040-S Pico + Nano #1 + Nano #2</span> across 3 breadboards—into a real <span class=\"hl-en\">Token-Ring Computer Network</span> where packets hop Brain 1 → Brain 2 → Brain 3 and back!",
+    "introTh": "รวมพลัง <span class=\"hl-th\">ไมโครคอนโทรลเลอร์ครบทั้ง 3 บอร์ดที่มี</span> (`RP2040-S Pico` + `Arduino Nano ตัวที่ 1` + `Arduino Nano ตัวที่ 2` บนโพรโทบอร์ด 3 แผ่น) สร้าง <span class=\"hl-th\">เครือข่ายคอมพิวเตอร์แบบวงแหวน (Token-Ring Network)</span> ส่งแพ็กเก็ตข้อมูลกระโดดข้ามสมองกลทีละทอดจนครบรอบวง!",
+    "buddyEn": "\"How does the Internet route data across routers (`TTL / Hop Count`)? Each brain reads incoming packet `KEY:HOPS`, adds `+1` to `HOPS`, flashes its LED, and forwards it to the next brain!\"",
+    "buddyTh": "\"อินเทอร์เน็ตส่งข้อมูลผ่านเราเตอร์หลายตัวได้อย่างไร? บอร์ดแต่ละตัวจะอ่านแพ็กเก็ต `รหัส:จำนวนก้าว (HOPS)` แล้วบวกจำนวนก้าวเพิ่ม `+1` ก่อนส่งต่อให้บอร์ดถัดไป พอกลับมาถึง Pico เราก็รู้ทันทีว่าข้อมูลเดินทางผ่านครบทั้ง 3 สมองกล!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">Token-Ring Topology</span> — `Pico GP4 (TX)` → `Nano1` → `Nano2` → `1kΩ/2kΩ` → `Pico GP5 (RX)`.",
+        "th": "<span class=\"hl-th\">โครงสร้างเครือข่ายแบบวงแหวน</span> ส่งข้อมูลวนทางเดียวผ่านโหนดสมองกลทุกตัวจนครบรอบกลับมาที่ต้นทาง"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">Packet Hop-Count Routing</span> — Verifies 1-hop (Loopback), 2-hop (1 Nano), or 3-hop (2 Nanos)!",
+        "th": "<span class=\"hl-th\">การนับจำนวนทอดเราเตอร์ (Hop Count)</span> ตรวจพิสูจน์ได้ว่าข้อมูลวิ่งผ่านสมองกลกี่ตัวก่อนกลับมา"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Distributed LED Wave</span> — Watch onboard LEDs blink in sequence across all 3 boards!",
+        "th": "<span class=\"hl-th\">คลื่นไฟสถานะวิ่งข้าม 3 บอร์ด</span> เห็นจังหวะข้อมูลวิ่งผ่านไฟกระพริบเรียงจากบอร์ดที่ 1 → 2 → 3!"
+      }
+    ],
+    "parts": [
+      "b01",
+      "nano",
+      "b02",
+      "b19",
+      "b11",
+      "b12"
+    ],
+    "concept": {
+      "inLabel": "1×4 Pad #19 + Pico",
+      "inSub": "ปล่อยแพ็กเก็ต M1:0",
+      "mcuLabel": "Nano #1 → Nano #2",
+      "mcuSub": "บวก Hop +1 ทุกโหนด",
+      "outLabel": "Pico RX + OLED + LED",
+      "outSub": "รับคืน M1:2 ครบวง!",
+      "formula": "Pico sends 'K1:0\\n' → Nano1 'K1:1\\n' → Nano2 'K1:2\\n' → Pico!"
+    },
+    "conceptEn": "Works in 3 progressive stages! Stage A: Jumper `GP4 → GP5` (`HOPS=0` self-test). Stage B: Insert 1 Nano (`HOPS=1`). Stage C: Chain BOTH Nanos (`Pico GP4 → Nano1 RX0`, `Nano1 TX1 → Nano2 RX0`, `Nano2 TX1 → 1kΩ/2kΩ → Pico GP5`, all `GND`s linked → `HOPS=2` = 3 Brains Active)!",
+    "conceptTh": "ต่อเพิ่มทีละขั้นได้สนุกมาก! ขั้น A: โยงสาย `GP4 → GP5` ทดสอบตัวเอง (`HOP=0`), ขั้น B: คั่น Nano 1 ตัว (`HOP=1`), ขั้น C: พ่วง Nano ครบทั้ง 2 ตัว (`Pico GP4 → Nano1 RX0`, `Nano1 TX1 → Nano2 RX0`, `Nano2 TX1 → 1kΩ/2kΩ → Pico GP5` เชื่อม `GND` ทั้ง 3 บอร์ดถึงกัน → `HOP=2` ครบ 3 สมองกล)!",
+    "gogglesEn": "6-line Arduino sketch for BOTH Nanos: `void setup(){Serial.begin(9600);pinMode(13,1);} void loop(){if(Serial.available()){String s=Serial.readStringUntil('\\n');int i=s.indexOf(':');if(i>0){digitalWrite(13,1);Serial.println(s.substring(0,i+1)+String(s.substring(i+1).toInt()+1));delay(40);digitalWrite(13,0);}}}`",
+    "gogglesTh": "อัปโหลดโค้ดสั้นชุดเดียวกันนี้ลงใน Arduino Nano ทั้ง 2 บอร์ดได้เลย (อย่าลืมดึงสายขา `RX0` ออกชั่วคราวตอนกด Upload ผ่าน USB แล้วเสียบกลับเมื่อเสร็จนะคะ)!",
+    "sim": {
+      "labelEn": "Select Number of Active MCU Nodes in Ring (1 – 3 Brains):",
+      "labelTh": "ลองเลื่อนดูจำนวนบอร์ดสมองกลที่เชื่อมต่อในวงแหวน (1 = Pico เดี่ยว .. 3 = Pico + 2 Nanos!):",
+      "min": 1,
+      "max": 3,
+      "init": 3,
+      "unit": "MCUs",
+      "cut": 3,
+      "op": ">=",
+      "btnA": "🧠🧠🧠 Full 3-Brain Ring (3 MCUs)",
+      "valA": 3,
+      "btnB": "🔁 Loopback Test (1 MCU)",
+      "valB": 1,
+      "alertTxt": "3-MCU RING ONLINE! Packet Hopped Pico → Nano1 → Nano2 → Pico!",
+      "safeTxt": "1 or 2 Nodes Active • Chain Next Nano into UART Ring"
+    },
+    "hookupModules": [
+      {
+        "name": "2x NANO RING",
+        "pin": "GP4→N1→N2→GP5",
+        "picoPin": "GP4/GP5",
+        "color": "#2563eb"
+      },
+      {
+        "name": "1x4 KEYS #19",
+        "pin": "K1..4→GP10..13",
+        "picoPin": "GP10..13",
+        "color": "#f59e0b"
+      },
+      {
+        "name": "OLED + STRIP",
+        "pin": "GP0/1 & GP28",
+        "picoPin": "GP0/1/28",
+        "color": "#10b981"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-red",
+        "txt": "● COMMON GND BUS: Link <span class=\"hl-en\">Pico GND ↔ Nano #1 GND ↔ Nano #2 GND</span> across all 3 breadboards!"
+      },
+      {
+        "cls": "wire-amber",
+        "txt": "● TOKEN RING (#02): Pico <span class=\"pin-hl\">GP4</span> → Nano1 `RX0` | Nano1 `TX1` → Nano2 `RX0` | Nano2 `TX1` → <span class=\"hl-en\">1kΩ/2kΩ</span> → Pico <span class=\"pin-hl\">GP5</span>"
+      },
+      {
+        "cls": "wire-green",
+        "txt": "● KEYPAD (#19), OLED (#11) &amp; STRIP (#12): Keys → <span class=\"pin-hl\">GP10..13</span> | OLED → <span class=\"pin-hl\">GP0/1</span> | Strip → <span class=\"pin-hl\">GP28</span>"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • Ring Packet Format",
+        "qEn": "Send initial hop count `0` separated by a colon `\":\"` (`\"K\" + str(i+1) + \":0\\n\"`) so each Nano splits on `\":\"`!",
+        "qTh": "ฟอร์แมตแพ็กเก็ตเริ่มต้นคั่นชื่อปุ่มกับตัวนับก้าว `0` ด้วยเครื่องหมายโคลอนชุดใด?",
+        "opts": [
+          {
+            "v": "\":0\\n\"",
+            "lbl": "\":0\\n\"",
+            "ok": true,
+            "en": "Clean protocol design! 'K1:0\\n' increments to 'K1:1\\n' at Nano #1 and 'K1:2\\n' at Nano #2!",
+            "th": "ออกแบบโปรโตคอลได้ชัดเจนค่ะ! เริ่มที่ :0 พอผ่าน Nano สองตัวจะบวกกลับมาเป็น :2"
+          },
+          {
+            "v": "\"\"",
+            "lbl": "\"\"",
+            "ok": false,
+            "en": "Without ':0\\n', the Nanos won't see a colon or newline!",
+            "th": "ถ้าไม่มี :0\\n บอร์ดถัดไปจะแยกตัวเลขก้าวไม่ออกค่ะ"
+          },
+          {
+            "v": "\"999\"",
+            "lbl": "\"999\"",
+            "ok": false,
+            "en": "Missing colon and newline delimiter!",
+            "th": "ขาดตัวคั่นโคลอนและตัวจบข้อความค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Parse Colon Split",
+        "qEn": "Split returned string `\"K2:2\"` into `[\"K2\", \"2\"]` using `msg.split(...)`:",
+        "qTh": "แยกข้อความที่รับกลับมา `\"K2:2\"` ออกเป็นชื่อคำสั่งและจำนวนก้าวด้วย `msg.split(...)`:",
+        "opts": [
+          {
+            "v": "\":\"",
+            "lbl": "\":\"",
+            "ok": true,
+            "en": "Exact! Splitting on ':' gives tag = parts[0] ('K2') and hops = int(parts[1]) (2)!",
+            "th": "แม่นเป๊ะค่ะ! แยกตรงเครื่องหมาย ':' ได้ทั้งชื่อปุ่มและจำนวนบอร์ดที่วิ่งผ่านมา"
+          },
+          {
+            "v": "\"?\"",
+            "lbl": "\"?\"",
+            "ok": false,
+            "en": "Our packet uses ':', not '?'!",
+            "th": "แพ็กเก็ตของเราใช้เครื่องหมาย ':' คั่นค่ะ"
+          },
+          {
+            "v": "\"K\"",
+            "lbl": "\"K\"",
+            "ok": false,
+            "en": "Splitting on 'K' leaves '2:2' unsplit!",
+            "th": "แยกด้วย 'K' จะยังไม่ได้แยกตัวเลขหลังโคลอนค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Total Brains Count",
+        "qEn": "If a packet hopped through `hops` remote Nanos (`2`) plus Pico itself (`+ 1`), total brains = `hops + ...`:",
+        "qTh": "ถ้าข้อมูลกระโดดผ่าน Nano มา `hops` ตัว รวมกับบอร์ดต้นทาง Pico อีก `1` ตัว จะเป็นสมองกลรวม `hops + ...` บอร์ด?",
+        "opts": [
+          {
+            "v": "1",
+            "lbl": "+ 1",
+            "ok": true,
+            "en": "0 hops = 1 MCU (Pico loopback); 2 hops = 3 MCUs (Pico + 2 Nanos)!",
+            "th": "ถูกต้องค่ะ! ผ่าน Nano 2 ตัว + Pico 1 ตัว = เครือข่าย 3 สมองกลครบสมบูรณ์!"
+          },
+          {
+            "v": "0",
+            "lbl": "+ 0",
+            "ok": false,
+            "en": "+ 0 forgets to count Pico itself!",
+            "th": "+ 0 จะลืมนับรวมตัวบอร์ด Pico ต้นทางค่ะ"
+          },
+          {
+            "v": "100",
+            "lbl": "+ 100",
+            "ok": false,
+            "en": "We don't have 102 microcontrollers on the desk!",
+            "th": "บนโต๊ะของเรามี 3 บอร์ดค่ะ!"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, UART, I2C",
+        "en": "Imports Pin, UART1 ring port, and I2C OLED.",
+        "th": "ดึงคำสั่งขา Pin, พอร์ตเครือข่าย UART1 และจอ I2C"
+      },
+      {
+        "c": "import ssd1306, neopixel, time",
+        "en": "Imports OLED, 8-LED packet bar, and timers.",
+        "th": "นำเข้าจอภาพ แถบไฟแสดงแพ็กเก็ต และเวลา"
+      },
+      {
+        "c": "uart = UART(1, baudrate=9600, tx=Pin(4), rx=Pin(5))",
+        "en": "Ring Out on GP4 (TX) and Ring Return on GP5 (RX)!",
+        "th": "ส่งแพ็กเก็ตออกทางขา GP4 และรับแพ็กเก็ตวนครบรอบกลับทางขา GP5!"
+      },
+      {
+        "c": "keys = [Pin(p, Pin.IN, Pin.PULL_UP) for p in (10,11,12,13)]",
+        "en": "Keys K1..K4 launch command tokens around the 3-MCU ring!",
+        "th": "ปุ่ม K1..K4 สำหรับยิงคำสั่งวิ่งวนรอบเครือข่าย 3 บอร์ด!"
+      },
+      {
+        "c": "strip = neopixel.NeoPixel(Pin(28), 8)",
+        "en": "8-LED network activity visualizer on GP28.",
+        "th": "แถบไฟวิ่งโชว์การเดินทางของแพ็กเก็ตที่ GP28"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "Network router monitor OLED.",
+        "th": "หน้าจอมอนิเตอร์เครือข่ายสมองกล"
+      },
+      {
+        "c": "tag = \"NONE\"; mcucnt = 0; COLS = [(85,0,20),(0,80,30),(0,60,95),(90,55,0)]",
+        "en": "4 distinct packet colours for K1..K4.",
+        "th": "สีประจำแพ็กเก็ตทั้ง 4 ปุ่ม"
+      },
+      {
+        "c": "oled.text(\"3-MCU RING READY\", 0, 12); oled.show()",
+        "en": "Ready banner on startup.",
+        "th": "พร้อมเริ่มส่งข้อมูลรอบวงแหวน"
+      },
+      {
+        "c": "while True:",
+        "en": "Token-ring dispatch & receive loop!",
+        "th": "ลูปปล่อยโทเคนและรับข้อมูลวนกลับ!"
+      },
+      {
+        "c": "    for i in range(4):",
+        "en": "Checks K1..K4 packet launch keys.",
+        "th": "เช็กการกดปุ่มยิงแพ็กเก็ต K1..K4"
+      },
+      {
+        "c": "        if keys[i].value() == 0:",
+        "en": "Key pressed! Launch token into GP4 TX!",
+        "th": "กดปุ่มแล้ว! ยิงแพ็กเก็ตเริ่มต้นออกจากขา GP4!"
+      },
+      {
+        "c": "            uart.write(\"K\" + str(i + 1) + {{1}}); time.sleep_ms(180)",
+        "en": "Sends 'K1:0\\n' around the ring!",
+        "th": "ส่งรหัสปุ่มพร้อมตัวนับก้าวเริ่มต้น ':0\\n' ออกสู่วงแหวน!",
+        "cp": "cp1"
+      },
+      {
+        "c": "    if uart.any():",
+        "en": "Token completed the full circle back into GP5 RX!",
+        "th": "แพ็กเก็ตเดินทางครบรอบวงแหวนกลับมาเข้าขา GP5 แล้ว!"
+      },
+      {
+        "c": "        raw = uart.readline()",
+        "en": "Reads returned newline-framed packet.",
+        "th": "อ่านแพ็กเก็ตที่วนกลับมา"
+      },
+      {
+        "c": "        try:",
+        "en": "Safely decodes ASCII token.",
+        "th": "ถอดรหัสข้อความอย่างปลอดภัย"
+      },
+      {
+        "c": "            pts = raw.decode().strip().split({{2}})",
+        "en": "Splits 'K1:2' on ':' into ['K1', '2']!",
+        "th": "แยกชื่อคำสั่งกับจำนวนก้าวตรงเครื่องหมาย ':'!",
+        "cp": "cp2"
+      },
+      {
+        "c": "            tag = pts[0]; hops = int(pts[1]); mcucnt = hops + {{3}}",
+        "en": "Computes total active microcontrollers in the ring!",
+        "th": "คำนวณจำนวนสมองกลทั้งหมดที่แพ็กเก็ตวิ่งผ่านมาสำเร็จ!",
+        "cp": "cp3"
+      },
+      {
+        "c": "            c = COLS[(int(tag[1]) - 1) % 4]",
+        "en": "Picks colour matching K1..K4.",
+        "th": "เลือกสีไฟตามหมายเลขปุ่มที่ส่งมา"
+      },
+      {
+        "c": "            for p in range(8): strip.fill((0,0,0)); strip[p]=c; strip.write(); time.sleep_ms(25)",
+        "en": "Animates high-speed packet streak across the 8-LED bar!",
+        "th": "วิ่งไฟโชว์จังหวะข้อมูลพุ่งเข้าเส้นชัยบนแถบ RGB!"
+      },
+      {
+        "c": "        except Exception: pass",
+        "en": "Ignores partial noise bytes.",
+        "th": "ข้ามข้อมูลรบกวนช่วงเสียบสาย"
+      },
+      {
+        "c": "        oled.fill(0); oled.text(\"TOKEN: \" + tag + \" BACK!\", 0, 2)",
+        "en": "Confirms token returned intact!",
+        "th": "ยืนยันชื่อโทเคนที่เดินทางครบรอบสำเร็จ"
+      },
+      {
+        "c": "        oled.text(\"BRAINS IN RING:\" + str(mcucnt), 0, 18); oled.show()",
+        "en": "Displays 1, 2, or 3 active MCUs!",
+        "th": "โชว์จำนวนสมองกลในเครือข่าย (สูงสุด 3 บอร์ด)!"
+      },
+      {
+        "c": "    time.sleep_ms(20)",
+        "en": "Fast router polling.",
+        "th": "เฝ้าพอร์ตเครือข่ายต่อเนื่อง"
+      }
+    ],
+    "states": {
+      "aTop": "PICO LOOPBACK (GP4→GP5)",
+      "aScreen": "TOKEN: K1 | BRAINS: 1",
+      "aEn": "0 Remote Hops Verified",
+      "aTh": "โหมดทดสอบตัวเอง • 1 สมองกล",
+      "bTop": "PICO + NANO #1 + NANO #2!",
+      "bScreen": "TOKEN: K3 | BRAINS: 3",
+      "bEn": "Full 3-Board Token Ring!",
+      "bTh": "ข้อมูลวิ่งครบทั้ง 3 สมองกล!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Note why `Nano1 TX1 → Nano2 RX0` needs NO divider (both Nanos are `5V`!), while the final `Nano2 TX1 → Pico GP5` MUST use `1kΩ + 2kΩ` (`5V → 3.3V`)!",
+        "th": "ระหว่าง Nano ตัวที่ 1 ไป Nano ตัวที่ 2 ต่อสายตรงได้เลยเพราะเป็น `5V` เหมือนกัน แต่ขากลับจาก Nano ตัวที่ 2 เข้า `Pico GP5` ต้องผ่านตัวต้านทานแบ่งแรงดัน `1kΩ + 2kΩ` เสมอนะคะ!"
+      },
+      {
+        "color": "rose",
+        "en": "2. Power each Nano from its USB cable (or shared `5V VBUS` rail) and unite ALL three `GND` rails!",
+        "th": "เชื่อมราง `GND` ของโพรโทบอร์ดทั้ง 3 แผ่นถึงกันเสมอ เพื่อให้ทั้ง 3 ชิปอ้างอิงระดับแรงดันตรงกันค่ะ"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Distributed Sensor Packet — Have Nano #1 append `:A0_val` so 3 boards combine sensors into 1 master frame!",
+        "th": "ให้บอร์ด Nano แต่ละตัวอ่านค่าเซนเซอร์บนบอร์ดตัวเองแล้วแนบข้อมูลพ่วงต่อท้ายแพ็กเก็ตส่งกลับมาที่หน้าจอหลักของ Pico!"
+      },
+      {
+        "color": "green",
+        "en": "2. Round-Trip Latency Ping — Measure `ticks_diff()` in milliseconds from `uart.write()` to `uart.any()`!",
+        "th": "จับเวลา Ping หน่วยมิลลิวินาทีว่าข้อมูลวิ่งวนครบ 3 บอร์ดใช้เวลากี่ ms!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Ring Break Watchdog — Sound an alarm if a sent token doesn't return within `500 ms` (broken cable detection)!",
+        "th": "ทำระบบตรวจจับสายเครือข่ายหลุด หากโทเคนไม่วนกลับมาภายใน 0.5 วินาทีให้แจ้งเตือนทันที!"
+      }
+    ]
+  },
+  {
+    "id": "C-18",
+    "level": "Complex",
+    "coverPill": "Auto Wire-Cut Feeder",
+    "titleEn": "Automated Wire-Length Feeder & Cut Counter!",
+    "titleTh": "เครื่องป้อนวัดความยาวสายไฟและนับจำนวนชิ้นอัตโนมัติ!",
+    "theme": "cable-feeder",
+    "oledPreview": "LEN:10cm QTY:3/5",
+    "callout": "FEED 10cm!",
+    "introEn": "Put your blue `24 AWG` wire spool, <span class=\"hl-en\">SG90 360° Drive Roller</span>, <span class=\"hl-en\">IR Wire-Out Sensor (#10)</span>, <span class=\"hl-en\">4×4 Keypad (#19)</span>, and <span class=\"hl-en\">PCB Ruler (#22)</span> together to build a miniature <span class=\"hl-en\">CNC Cable-Feeding Machine</span>!",
+    "introTh": "สร้างเครื่องจักรอัตโนมัติย่อส่วน <span class=\"hl-th\">เครื่องป้อนวัดความยาวสายไฟ CNC</span>! กดป้อนความยาวที่ต้องการเป็นซม.บน <span class=\"hl-th\">คีย์แพด 4×4 (#19)</span> เช็กว่ามีสายไฟป้อนอยู่ด้วย <span class=\"hl-th\">เซนเซอร์ IR (#10)</span> แล้วสั่งลูกกลิ้ง <span class=\"hl-th\">เซอร์โว 360°</span> ดันสายไฟออกมาตามระยะที่สอบเทียบกับ <span class=\"hl-th\">ไม้บรรทัด #22</span> เป๊ะ!",
+    "buddyEn": "\"How do factory wire-harness machines feed exact 10.0 cm jumpers? They calibrate Roller Circumference (`π × D`) and milliseconds-per-centimetre (`ms_per_cm`) using a precision reference ruler!\"",
+    "buddyTh": "\"เครื่องตัดสายไฟในโรงงานป้อนสายยาว 10.0 ซม. เท่ากันทุกเส้นได้อย่างไร? เขาใช้การสอบเทียบเส้นรอบวงลูกกลิ้ง (`π × D`) เป็นค่าเวลาหมุนต่อ 1 เซนติเมตร (`ms_per_cm`) คู่กับไม้บรรทัดวิศวกรมาตรฐาน!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">Mechatronic Feed Calibration</span> — Calibrates `MS_PER_CM` against your <span class=\"hl-en\">Box #22 Gold PCB Ruler</span>!",
+        "th": "<span class=\"hl-th\">การสอบเทียบกลไกกับไม้บรรทัดจริง</span> จูนเวลาหมุนมอเตอร์ต่อระยะทาง 1 ซม. เทียบสเกลมิลลิเมตร"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">Filament / Spool Runout Sensor</span> — IR (#10) halts feeding automatically if the wire spool runs empty!",
+        "th": "<span class=\"hl-th\">เซนเซอร์ตรวจจับสายไฟหมดม้วน</span> หยุดเครื่องอัตโนมัติเหมือนเซนเซอร์เส้นพลาสติกเครื่องพิมพ์ 3 มิติ"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Numeric Keypad CNC Entry</span> — Type any length (`1..50 cm`) and press `#` to dispense &amp; count pieces!",
+        "th": "<span class=\"hl-th\">แป้นพิมพ์ตัวเลขสั่งงานเครื่องจักร</span> พิมพ์ระยะซม.แล้วกด `#` เพื่อป้อนสายและนับยอดชิ้นงานสะสม!"
+      }
+    ],
+    "parts": [
+      "b01",
+      "servo",
+      "b19",
+      "b10",
+      "b22",
+      "b11",
+      "b16"
+    ],
+    "concept": {
+      "inLabel": "4×4 Pad + IR #10",
+      "inSub": "พิมพ์ซม. + เช็กสายมีอยู่",
+      "mcuLabel": "ms = cm * MS_PER_CM",
+      "mcuSub": "คำนวณเวลาหมุนลูกกลิ้ง",
+      "outLabel": "SG90 Roller + OLED",
+      "outSub": "ป้อนสายเป๊ะ + นับชิ้น!",
+      "formula": "feed_time_ms = target_cm × calibrated_ms_per_cm"
+    },
+    "conceptEn": "Wrap a thick rubber band around a bottle cap taped to your SG90 horn so it grips and pushes a wire (or paper ribbon strip!) through a folded cardboard guide tunnel!",
+    "conceptTh": "รัดหนังยางรอบฝาขวดน้ำติดบนแขนเซอร์โวทำเป็นลูกกลิ้งยางฝืด ดันเส้นสายไฟ (หรือแถบริบบิ้นกระดาษ) ลอดผ่านอุโมงค์รางกระดาษแข็งออกมาเทียบความยาวกับไม้บรรทัด #22 ได้เลย!",
+    "gogglesEn": "Run a `10 cm` test feed first, measure the actual dispensed strip on <span class=\"hl-en\">Ruler #22</span>, and adjust `MS_PER_CM = 140` proportionally for sub-millimetre accuracy!",
+    "gogglesTh": "ลองสั่งป้อนทดสอบที่ `10 ซม.` ก่อน แล้วเอา <span class=\"hl-th\">ไม้บรรทัด Box #22</span> วัดระยะที่ออกมาจริง เพื่อจูนค่า `MS_PER_CM` ให้แม่นยำระดับมิลลิเมตร!",
+    "sim": {
+      "labelEn": "Dial Desired CNC Wire Feed Length (2 – 30 cm):",
+      "labelTh": "ลองตั้งความยาวสายไฟที่ต้องการให้เครื่องป้อนออกมา (2 – 30 ซม.):",
+      "min": 2,
+      "max": 30,
+      "init": 10,
+      "unit": "cm",
+      "cut": 10,
+      "op": ">=",
+      "btnA": "📏 Feed 15 cm Jumper",
+      "valA": 15,
+      "btnB": "📏 Short 5 cm Bridge",
+      "valB": 5,
+      "alertTxt": "FEEDING LONG JUMPER (>= 10 cm)! Roller Active + Piece +1!",
+      "safeTxt": "Short Breadboard Bridge (< 10 cm) Dispensed Cleanly!"
+    },
+    "hookupModules": [
+      {
+        "name": "4x4 CNC PAD #19",
+        "pin": "R:10-13 C:18-21",
+        "picoPin": "GP10..21",
+        "color": "#0284c7"
+      },
+      {
+        "name": "IR RUNOUT #10",
+        "pin": "OUT → GP17",
+        "picoPin": "GP17",
+        "color": "#f43f5e"
+      },
+      {
+        "name": "SG90 + OLED #11",
+        "pin": "GP16 & GP0/1",
+        "picoPin": "GP0/1/16",
+        "color": "#10b981"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-red",
+        "txt": "● MACHINE POWER (#16 + 1N4002): 4×AA (+6V) → 1N4002 → Red +Rail → <span class=\"pin-hl\">VSYS</span> &amp; Roller Servo Red | (–) → GND"
+      },
+      {
+        "cls": "wire-line",
+        "txt": "● 4×4 KEYPAD (#19): Rows → <span class=\"pin-hl\">GP10..13</span> | Cols → <span class=\"pin-hl\">GP18..21</span> (`0–9` digits, `*`=Clear, `#`=Feed!)"
+      },
+      {
+        "cls": "wire-green",
+        "txt": "● IR SENSOR (#10), SERVO &amp; OLED (#11): IR OUT → <span class=\"pin-hl\">GP17</span> | Servo → <span class=\"pin-hl\">GP16</span> | OLED → <span class=\"pin-hl\">GP0/GP1</span>"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • Wire Present Check",
+        "qEn": "IR sensor (#10) outputs `0` when wire/ribbon is loaded in the guide chute. Check `ir.value() == ...`:",
+        "qTh": "เมื่อมีเส้นสายไฟหรือแถบกระดาษสอดอยู่ในรางพร้อมป้อน เซนเซอร์ IR จะอ่านค่าได้เลขใด?",
+        "opts": [
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": true,
+            "en": "Material loaded! If ir.value() == 1 (empty), the machine safely refuses to dry-feed!",
+            "th": "ถูกต้องค่ะ! เลข 0 ยืนยันว่ามีวัสดุอยู่ในราง ถ้าสายหมดม้วนเครื่องจะหยุดเตือนทันที"
+          },
+          {
+            "v": "1",
+            "lbl": "1",
+            "ok": false,
+            "en": "1 means the chute is empty (runout fault)!",
+            "th": "1 แปลว่ารางว่างเปล่า สายไฟหมดม้วนค่ะ"
+          },
+          {
+            "v": "50",
+            "lbl": "50",
+            "ok": false,
+            "en": "Digital pin returns 0 or 1!",
+            "th": "ขาดิจิทัลมีแค่ 0 กับ 1 ค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Feed Duration Math",
+        "qEn": "Multiply target length `cm` by calibrated `MS_PER_CM` (`cm * ...`) to compute exact roller spin milliseconds:",
+        "qTh": "คำนวณเวลาหมุนลูกกลิ้งโดยนำความยาวเป้าหมาย `cm` ไปคูณกับตัวแปรสอบเทียบใด?",
+        "opts": [
+          {
+            "v": "MS_PER_CM",
+            "lbl": "MS_PER_CM",
+            "ok": true,
+            "en": "Exact CNC kinematics! 10 cm × 140 ms/cm = 1,400 ms roller drive!",
+            "th": "สมการเครื่องจักร CNC เป๊ะค่ะ! ระยะซม. × เวลาต่อซม. = เวลาหมุนป้อนที่แม่นยำ"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "cm * 0 spins for 0 ms (feeds nothing)!",
+            "th": "คูณ 0 มอเตอร์จะไม่หมุนป้อนสายออกมาเลยค่ะ"
+          },
+          {
+            "v": "-1",
+            "lbl": "-1",
+            "ok": false,
+            "en": "Negative milliseconds breaks sleep_ms()!",
+            "th": "เวลาหน่วงติดลบไม่ได้ค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Precision Brake",
+        "qEn": "Stop the 360° drive roller cleanly right at the cut mark using `srv.duty_ns(...)`:",
+        "qTh": "เมื่อป้อนสายออกมาครบความยาวแล้ว ต้องสั่งเบรกลูกกลิ้งหยุดทันทีเพื่อตัดสายด้วยค่าใด?",
+        "opts": [
+          {
+            "v": "1500000",
+            "lbl": "1500000",
+            "ok": true,
+            "en": "Dead-stop at the cut line! Ready for your Plato 170 flush cutters!",
+            "th": "เบรกหยุดตรงรอยตัดเป๊ะ! ใช้คีมตัดสายไฟ Plato 170 ตัดตามระยะได้เลย"
+          },
+          {
+            "v": "1850000",
+            "lbl": "1850000",
+            "ok": false,
+            "en": "1850000 keeps unspooling the whole roll onto the floor!",
+            "th": "1850000 ลูกกลิ้งจะดึงสายไหลออกหมดม้วนเลยค่ะ!"
+          },
+          {
+            "v": "99",
+            "lbl": "99",
+            "ok": false,
+            "en": "Use 1500000 ns servo neutral!",
+            "th": "ต้องใช้ค่ากลางมาตรฐาน 1500000 ns ค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, PWM, I2C",
+        "en": "Imports Pin, PWM roller servo, and I2C OLED.",
+        "th": "ดึงคำสั่งขา Pin, เซอร์โวลูกกลิ้ง และจอ I2C"
+      },
+      {
+        "c": "import ssd1306, time",
+        "en": "Imports OLED screen and precision ms timer.",
+        "th": "นำเข้าชุดคำสั่งจอ OLED และตัวจับเวลา"
+      },
+      {
+        "c": "rows = [Pin(p, Pin.OUT, value=1) for p in (10,11,12,13)]",
+        "en": "4×4 keypad rows (GP10–GP13).",
+        "th": "ขาแถวคีย์แพด 4 แถว"
+      },
+      {
+        "c": "cols = [Pin(p, Pin.IN, Pin.PULL_UP) for p in (18,19,20,21)]",
+        "en": "4×4 keypad cols (GP18–GP21).",
+        "th": "ขาคอลัมน์คีย์แพด 4 คอลัมน์"
+      },
+      {
+        "c": "KEYS = [\"123A\",\"456B\",\"789C\",\"*0#D\"]",
+        "en": "Standard 4×4 keypad layout (*=Clear, #=Feed!).",
+        "th": "ผังปุ่มคีย์แพด (*=ล้างตัวเลข, #=สั่งป้อนสาย!)"
+      },
+      {
+        "c": "ir = Pin(17, Pin.IN); srv = PWM(Pin(16)); srv.freq(50)",
+        "en": "Spool runout sensor on GP17 and drive roller on GP16.",
+        "th": "เซนเซอร์เช็กสายในรางที่ GP17 และลูกกลิ้งป้อนสายที่ GP16"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "CNC feeder HUD display.",
+        "th": "หน้าจอควบคุมเครื่องป้อนสาย"
+      },
+      {
+        "c": "MS_PER_CM = 140; txt = \"10\"; done = 0",
+        "en": "Calibrate MS_PER_CM with your Box #22 PCB Ruler!",
+        "th": "ค่าเวลาหมุนต่อ 1 ซม. (จูนเทียบกับไม้บรรทัดวิศวกร Box #22 ได้เลย!)"
+      },
+      {
+        "c": "def get_key():",
+        "en": "Scans 4×4 matrix for digit or command.",
+        "th": "ฟังก์ชันสแกนปุ่มกด"
+      },
+      {
+        "c": "    for r in range(4):",
+        "en": "Loops rows.",
+        "th": "ไล่ตรวจแถว"
+      },
+      {
+        "c": "        rows[r].low()",
+        "en": "Pulls row r LOW.",
+        "th": "ดึงไฟแถวลง LOW"
+      },
+      {
+        "c": "        for c in range(4):",
+        "en": "Loops columns.",
+        "th": "ไล่ตรวจคอลัมน์"
+      },
+      {
+        "c": "            if cols[c].value() == 0: rows[r].high(); return KEYS[r][c]",
+        "en": "Returns pressed key symbol.",
+        "th": "คืนค่าปุ่มที่ถูกกด"
+      },
+      {
+        "c": "        rows[r].high()",
+        "en": "Restores row HIGH.",
+        "th": "คืนไฟแถวเป็น HIGH"
+      },
+      {
+        "c": "    return None",
+        "en": "Idle.",
+        "th": "ยังไม่กดปุ่ม"
+      },
+      {
+        "c": "while True:",
+        "en": "CNC feeder operator loop!",
+        "th": "ลูปควบคุมเครื่องป้อนสายอัตโนมัติ!"
+      },
+      {
+        "c": "    loaded = (ir.value() == {{1}})",
+        "en": "Checks if wire/ribbon is loaded in the guide chute!",
+        "th": "ตรวจว่ามีสายป้อนอยู่ในรางพร้อมทำงานหรือไม่!",
+        "cp": "cp1"
+      },
+      {
+        "c": "    k = get_key()",
+        "en": "Reads operator keypad.",
+        "th": "อ่านปุ่มสั่งงาน"
+      },
+      {
+        "c": "    if k:",
+        "en": "Processes keypad input.",
+        "th": "ประมวลผลคำสั่งจากคีย์แพด"
+      },
+      {
+        "c": "        if k in \"0123456789\": txt = (txt + k)[-2:]",
+        "en": "Types 1–2 digit cm target length (up to 99 cm).",
+        "th": "พิมพ์ตัวเลขความยาวซม. (สูงสุด 2 หลัก)"
+      },
+      {
+        "c": "        elif k == \"*\": txt = \"\"",
+        "en": "Clears length entry.",
+        "th": "กด * เพื่อล้างค่าตั้งความยาวใหม่"
+      },
+      {
+        "c": "        elif k == \"#\" and txt and loaded:",
+        "en": "FEED COMMAND (#) + material verified!",
+        "th": "กด # สั่งเดินเครื่องป้อนสายเมื่อตรวจแล้วว่ามีสายในราง!"
+      },
+      {
+        "c": "            cm = max(1, int(txt))",
+        "en": "Parses target centimetres.",
+        "th": "แปลงเป็นจำนวนเซนติเมตร"
+      },
+      {
+        "c": "            srv.duty_ns(1820000); time.sleep_ms(cm * {{2}}); srv.duty_ns({{3}})",
+        "en": "Drives roller for exact calibrated ms then brakes!",
+        "th": "หมุนลูกกลิ้งดันสายออกมาตามเวลาที่สอบเทียบไว้แล้วเบรกหยุดนิ่ง!",
+        "cp": "cp2"
+      },
+      {
+        "c": "            done += 1",
+        "en": "Increments cut-piece production counter!",
+        "th": "บวกจำนวนชิ้นที่ป้อนสำเร็จเพิ่ม 1 ชิ้น!"
+      },
+      {
+        "c": "        time.sleep_ms(200)",
+        "en": "Key debounce.",
+        "th": "หน่วงกันปุ่มซ้ำ"
+      },
+      {
+        "c": "    oled.fill(0); oled.text(\"LEN:\" + (txt or \"0\") + \"cm CUT:\" + str(done), 0, 2)",
+        "en": "Shows set length cm and total pieces dispensed!",
+        "th": "แสดงความยาวที่ตั้งและจำนวนชิ้นที่ตัดไปแล้ว"
+      },
+      {
+        "c": "    oled.text(\"#=FEED\" if loaded else \"NO WIRE! LOAD IR\", 0, 18); oled.show(); time.sleep_ms(30)",
+        "en": "Warns immediately if spool runs empty!",
+        "th": "แจ้งเตือนทันทีหากสายหมดราง!"
+      }
+    ],
+    "states": {
+      "aTop": "SPOOL EMPTY (IR = 1)",
+      "aScreen": "LEN:10cm | NO WIRE! LOAD",
+      "aEn": "Safety Interlock Halts!",
+      "aTh": "ไม่มีสายในราง • ล็อกมอเตอร์ปลอดภัย",
+      "bTop": "PRESSED # (FEEDING!)",
+      "bScreen": "LEN:10cm CUT:05 | #=FEED",
+      "bEn": "Exact 10.0 cm Dispensed!",
+      "bTh": "ป้อนสายยาวตรงสเกลไม้บรรทัด #22!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Calibration formula: if you typed `10 cm` and Ruler #22 measured `8 cm`, update `MS_PER_CM = int(140 * 10 / 8)` (`175`)!",
+        "th": "สูตรจูนความแม่นยำ: ถ้าสั่ง `10 ซม.` แล้ววัดจริงด้วยไม้บรรทัด #22 ได้ `8 ซม.` ให้แก้ค่าเป็น `140 * 10 / 8 = 175` รอบหน้าจะออกมา `10.0 ซม.` เป๊ะเลยค่ะ!"
+      },
+      {
+        "color": "rose",
+        "en": "2. Test first with a `1 cm`-wide paper strip before feeding solid `24 AWG` jumper wire!",
+        "th": "เริ่มทดลองป้อนด้วยแถบกระดาษกว้าง `1 ซม.` ก่อน จะเห็นการเคลื่อนผ่านลูกกลิ้งยางได้ชัดเจนและลื่นมากค่ะ"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Batch Auto-Repeat (`A` Key) — Press `A` to dispense `5` pieces in a row pausing 2 seconds between each cut for your flush cutters!",
+        "th": "กดปุ่ม `A` ให้เครื่องป้อนสายออกมาทีละชิ้นเว้นจังหวะ 2 วินาทีให้ใช้คีม Plato 170 ตัดต่อเนื่องครบ 5 เส้น!"
+      },
+      {
+        "color": "green",
+        "en": "2. Ready-to-Cut Beep (<span class=\"hl-en\">Box #05</span>) — Chirp twice right when the roller stops so the operator knows when to snip!",
+        "th": "พ่วงบัซเซอร์ส่งเสียงติ๊ด-ติ๊ดบอกจังหวะให้หนีบตัดสายทันทีที่ลูกกลิ้งเบรกหยุด!"
+      },
+      {
+        "color": "amber",
+        "en": "3. 2nd Servo Chopper Arm — Use your 2nd SG90 servo to lower a cardboard marker pen that marks every cut line automatically!",
+        "th": "ใช้เซอร์โวตัวที่ 2 กดหัวปากกาเมจิกแต้มจุดตัดลงบนสายอัตโนมัติ!"
+      }
+    ]
+  },
+  {
+    "id": "C-19",
+    "level": "Complex",
+    "coverPill": "Starship Flight Deck",
+    "titleEn": "Starship Flight Deck Simulator (Joystick + Fader + MP3)!",
+    "titleTh": "ห้องนักบินอวกาศจำลอง คันเร่งสไลเดอร์ จอยบังคับ และเสียงเครื่องยนต์ MP3!",
+    "theme": "space-cockpit",
+    "oledPreview": "WARP:88%  [ + ] PEW!",
+    "callout": "WARP 9!",
+    "introEn": "Build a multi-control <span class=\"hl-en\">Starship Bridge Console</span>! Push <span class=\"hl-en\">Slide Fader (#20)</span> for Warp Thrusters (<span class=\"hl-en\">Halo Afterburner #17</span>), steer through a live <span class=\"hl-en\">3D Starfield on OLED (#11)</span> with <span class=\"hl-en\">Joystick (#14)</span>, and slam <span class=\"hl-en\">Arcade Dome (#18)</span> to fire <span class=\"hl-en\">MP3 Photon Torpedoes (#21)</span>!",
+    "introTh": "เนรมิตโต๊ะเป็น <span class=\"hl-th\">แผงควบคุมห้องนักบินยานอวกาศ</span> เต็มรูปแบบ! ดันคันเร่ง <span class=\"hl-th\">สไลเดอร์ (#20)</span> เร่งไฟไอพ่นท้ายยานบน <span class=\"hl-th\">วงแหวน 12 ดวง (#17)</span> โยก <span class=\"hl-th\">จอยสติ๊ก (#14)</span> บินหลบทะเลดาว 3 มิติบนจอ OLED และตบ <span class=\"hl-th\">ปุ่มอาเขต (#18)</span> ยิงตอร์ปิโดแสงพร้อมเสียงเอฟเฟกต์ออก <span class=\"hl-th\">ลำโพง MP3 (#21)</span>!",
+    "buddyEn": "\"Flight simulators synchronize 3 subsystems in a single 30-FPS real-time loop: Analog Cockpit Controls + 3D Particle Starfield Rendering + Hardware Audio & Lighting!\"",
+    "buddyTh": "\"เครื่องจำลองการบินประสานงาน 3 ระบบไปพร้อมกันในลูปความเร็ว 30 เฟรมต่อวินาที: คันบังคับนักบิน + กราฟิกอวกาศ 3 มิติที่ดาวพุ่งแยกออกจากศูนย์กลางจอ + แสงไฟไอพ่นและเสียงลำโพงจริง!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">3D Radial Starfield Projection</span> — Stars stream outward from center `(64,16)` faster at high Warp!",
+        "th": "<span class=\"hl-th\">กราฟิกทะเลดาวพุ่งทะลุมิติ</span> คำนวณดวงดาวขยายรัศมีออกจากกลางจอเร็วขึ้นตามคันเร่งวอร์ป"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">HOTAS Cockpit Ergonomics</span> — Hands-On Throttle (`#20`) And Stick (`#14`) just like real fighter jets!",
+        "th": "<span class=\"hl-th\">ระบบบังคับการบิน HOTAS</span> มือซ้ายคุมคันเร่งสไลเดอร์ควบคู่มือขวาจับก้านจอยบังคับทิศทาง"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Afterburner Halo + UART SFX</span> — Blends blue plasma to fiery orange thrust + MP3 laser blasts!",
+        "th": "<span class=\"hl-th\">วงแหวนไฟไอพ่นและเสียงลำโพง</span> เปลี่ยนสีไฟไอพ่นจากฟ้าพลาสมาเป็นส้มเพลิงพร้อมเสียงยิงอาวุธ MP3!"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b14",
+      "b20",
+      "b18",
+      "b21",
+      "b17",
+      "b11"
+    ],
+    "concept": {
+      "inLabel": "Stick + Fader + Dome",
+      "inSub": "บังคับทิศ+คันเร่ง+ยิง",
+      "mcuLabel": "30-FPS Star Sim",
+      "mcuSub": "คำนวณดาว 3D + ไอพ่น",
+      "outLabel": "OLED + Halo + MP3",
+      "outSub": "จอห้องนักบิน+เสียงจริง!",
+      "formula": "star_x += (star_x - cx) * warp_spd  (3D Perspective!)"
+    },
+    "conceptEn": "Put sci-fi sound effects on your microSD (`0001.mp3` = Laser Blast, `0002.mp3` = Warp Jump Boom) or enjoy the visual starfield &amp; afterburner right away even before inserting an SD card!",
+    "conceptTh": "ใส่ไฟล์เสียงไซไฟเท่ ๆ ในการ์ด microSD (`0001.mp3` = เสียงปืนเลเซอร์, `0002.mp3` = เสียงวอร์ปทะลุจักรวาล) หรือรันเล่นภาพทะเลดาว 3 มิติกับไฟไอพ่นท้ายยานได้ทันทีแม้ยังไม่เสียบการ์ด!",
+    "gogglesEn": "Power Joystick (#14) and Slide Fader (#20) from `3V3`, and DFPlayer (#21) + Halo Ring (#17) from `VBUS (5V)`!",
+    "gogglesTh": "ต่อไฟเลี้ยงจอยสติ๊กและสไลเดอร์เข้าช่อง `3V3` ส่วนโมดูลเสียง MP3 และวงแหวนไฟไอพ่นต่อเข้าช่อง `VBUS (5V)` นะคะ!",
+    "sim": {
+      "labelEn": "Push Starship Warp Throttle Fader (0 – 100%):",
+      "labelTh": "ลองดันคันเร่งความเร็ววอร์ปยานอวกาศ (0 – 100%):",
+      "min": 0,
+      "max": 100,
+      "init": 88,
+      "unit": "%",
+      "cut": 75,
+      "op": ">=",
+      "btnA": "🚀 Engage Warp 9! (95%)",
+      "valA": 95,
+      "btnB": "🛸 Sub-Light Cruise (25%)",
+      "valB": 25,
+      "alertTxt": "HYPERSPACE WARP (>= 75%)! Fiery Afterburner + Fast Star Streaks!",
+      "safeTxt": "Impulse Cruise (< 75%) • Cool Plasma Blue Thruster"
+    },
+    "hookupModules": [
+      {
+        "name": "STICK #14+FADER",
+        "pin": "X:26 Y:27 T:28?",
+        "picoPin": "GP26/27/22",
+        "color": "#0284c7"
+      },
+      {
+        "name": "FIRE #18+MP3 #21",
+        "pin": "GP14 & GP8(TX)",
+        "picoPin": "GP8/GP14",
+        "color": "#f43f5e"
+      },
+      {
+        "name": "RING #17+OLED #11",
+        "pin": "GP15 & GP0/1",
+        "picoPin": "GP0/1/15",
+        "color": "#a855f7"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-line",
+        "txt": "● HOTAS CONTROLS (#14 &amp; #20): Joy VRx → <span class=\"pin-hl\">GP26</span>, VRy → <span class=\"pin-hl\">GP27</span> | Fader OUT → <span class=\"pin-hl\">GP28 (ADC2)</span> (all 3V3/GND)"
+      },
+      {
+        "cls": "wire-red",
+        "txt": "● FIRE DOME (#18) &amp; MP3 (#21): Arcade Btn → <span class=\"pin-hl\">GP14</span> &amp; GND | DFPlayer RX ← 1kΩ ← <span class=\"pin-hl\">GP8</span>"
+      },
+      {
+        "cls": "wire-purple",
+        "txt": "● AFTERBURNER RING (#17) &amp; HUD (#11): Ring DI → <span class=\"pin-hl\">GP15</span> | OLED → <span class=\"pin-hl\">GP0/GP1</span>"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • 3rd ADC Channel",
+        "qEn": "With Joystick X on `ADC(26)` and Y on `ADC(27)`, which Pico pin is `ADC2` for our Warp Fader (#20)?",
+        "qTh": "เมื่อขา `GP26` และ `GP27` ใช้กับจอยสติ๊กไปแล้ว ช่องแอนะล็อกช่องที่ 3 (`ADC2`) ของชิปสำหรับต่อสไลเดอร์คันเร่งคือขาใด?",
+        "opts": [
+          {
+            "v": "28",
+            "lbl": "ADC(28)",
+            "ok": true,
+            "en": "All 3 external RP2040 ADCs in action at once: GP26, GP27, and GP28!",
+            "th": "ใช้ช่องแอนะล็อกของ RP2040 ครบทั้ง 3 ช่องพร้อมกันเลยค่ะ: GP26, GP27 และ GP28!"
+          },
+          {
+            "v": "15",
+            "lbl": "ADC(15)",
+            "ok": false,
+            "en": "GP15 is digital-only (we moved our RGB Ring there)!",
+            "th": "ขา GP15 เป็นขาดิจิทัลซึ่งเราใช้ขับวงแหวนไฟในโปรเจกต์นี้ค่ะ"
+          },
+          {
+            "v": "0",
+            "lbl": "ADC(0)",
+            "ok": false,
+            "en": "GP0 is OLED SDA!",
+            "th": "ขา GP0 ใช้ส่งภาพจอ OLED ค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • 3D Star Expansion",
+        "qEn": "Stars stream outward from vanishing point `(cx, cy)`. Respawn a star near center whenever it flies off-screen (`sx < 0 or sx > ...`):",
+        "qTh": "เมื่อดวงดาวพุ่งขยายหลุดขอบขวาของจอความกว้าง `128` พิกเซล (`sx > ...`) ต้องสุ่มสร้างดาวดวงใหม่ตรงกลางจอ:",
+        "opts": [
+          {
+            "v": "127",
+            "lbl": "127",
+            "ok": true,
+            "en": "Endless hyperspace! Off-screen stars recycle cleanly back into the center nebula!",
+            "th": "ถูกต้องค่ะ! พอดาวพุ่งพ้นพิกัด 127 ขอบจอขวา ก็จะวนกลับมาเกิดใหม่ตรงกลางอวกาศไม่รู้จบ"
+          },
+          {
+            "v": "5",
+            "lbl": "5",
+            "ok": false,
+            "en": "sx > 5 kills stars before they even reach the center!",
+            "th": "ถ้าตั้งที่ 5 ดาวจะหายไปตั้งแต่ซ้ายสุดของจอเลยค่ะ"
+          },
+          {
+            "v": "-1",
+            "lbl": "-1",
+            "ok": false,
+            "en": "Every positive pixel is > -1!",
+            "th": "-1 จะทำให้ดาวถูกรีเซ็ตทุกเฟรมไม่พุ่งออกมาค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Torpedo Laser Cmd",
+        "qEn": "When the pilot slams the Fire Dome (`fire.value() == 0`), send DFPlayer Play-Track `0x03` for Track `1`!",
+        "qTh": "เมื่อนักบินตบปุ่มยิงตอร์ปิโด ให้ส่งรหัสคำสั่งเล่นเอฟเฟกต์เสียงแทร็ก 1 (`0x03`) ไปที่ลำโพง MP3:",
+        "opts": [
+          {
+            "v": "0x03",
+            "lbl": "0x03",
+            "ok": true,
+            "en": "PEW PEW!! Fires MP3 SFX #1 + bright white flash on the Afterburner Ring!",
+            "th": "ปิ้ววว!! ยิงเลเซอร์บนจอพร้อมเสียงเอฟเฟกต์กระหึ่มออกลำโพงจริง!"
+          },
+          {
+            "v": "0x00",
+            "lbl": "0x00",
+            "ok": false,
+            "en": "0x00 doesn't play audio!",
+            "th": "0x00 ไม่เล่นเสียงค่ะ"
+          },
+          {
+            "v": "0x06",
+            "lbl": "0x06",
+            "ok": false,
+            "en": "0x06 sets volume to 1 (whisper quiet)!",
+            "th": "0x06 จะกลายเป็นหรี่เสียงเหลือ 1 แทนการยิงค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, ADC, UART, I2C",
+        "en": "Imports Pin, all 3 ADCs, UART1 audio, and I2C HUD.",
+        "th": "ดึงคำสั่งขา Pin, ADC ทั้ง 3 ช่อง, เสียง UART1 และจอ HUD"
+      },
+      {
+        "c": "import ssd1306, neopixel, random, time",
+        "en": "Imports OLED HUD, Halo afterburner, random stars, and timer.",
+        "th": "นำเข้าจอห้องนักบิน วงแหวนไอพ่น สุ่มดวงดาว และเวลา"
+      },
+      {
+        "c": "jx = ADC(26); jy = ADC(27); thr = ADC({{1}})",
+        "en": "Stick X (GP26), Stick Y (GP27), and Warp Throttle Fader (GP28)!",
+        "th": "จอยแกน X (GP26), แกน Y (GP27) และคันเร่งสไลเดอร์วอร์ป (GP28)!",
+        "cp": "cp1"
+      },
+      {
+        "c": "fire = Pin(14, Pin.IN, Pin.PULL_UP); np = neopixel.NeoPixel(Pin(15), 12)",
+        "en": "Fire dome on GP14 and 12-LED Afterburner Ring on GP15!",
+        "th": "ปุ่มยิงอาวุธที่ GP14 และวงแหวนไอพ่นท้ายยานที่ขา GP15!"
+      },
+      {
+        "c": "uart = UART(1, baudrate=9600, tx=Pin(8), rx=Pin(9))",
+        "en": "MP3 SFX engine on GP8.",
+        "th": "เชื่อมต่อโมดูลเสียงเอฟเฟกต์ MP3 ที่ขา GP8"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "128×32 Starship HUD.",
+        "th": "หน้าจอเรดาร์และเป้าเล็งห้องนักบิน"
+      },
+      {
+        "c": "def sfx(c, p): uart.write(bytes([0x7E,0xFF,0x06,c,0,0,p,0xEF]))",
+        "en": "Sends DFPlayer SFX packet.",
+        "th": "ฟังก์ชันสั่งเล่นไฟล์เสียงเอฟเฟกต์"
+      },
+      {
+        "c": "stars = [[random.randint(44,84), random.randint(8,24)] for _ in range(14)]",
+        "en": "Spawns 14 3D stars around central nebula.",
+        "th": "สร้างดวงดาว 3 มิติ 14 ดวงในอวกาศ"
+      },
+      {
+        "c": "sfx(0x06, 25)",
+        "en": "Sets cockpit speaker volume to 25.",
+        "th": "ตั้งความดังเสียงเครื่องยนต์และเลเซอร์"
+      },
+      {
+        "c": "while True:",
+        "en": "30-FPS Starship Bridge simulation loop!",
+        "th": "ลูปจำลองห้องนักบินอวกาศความเร็ว 30 FPS!"
+      },
+      {
+        "c": "    cx = 64 + (jx.read_u16() - 32768) * 34 // 32768",
+        "en": "Joystick X shifts crosshair & starfield vanishing point!",
+        "th": "โยกจอยซ้าย-ขวาเลื่อนเป้าเล็งและมุมมองอวกาศ"
+      },
+      {
+        "c": "    cy = 16 + (jy.read_u16() - 32768) * 10 // 32768",
+        "en": "Joystick Y pitches nose up and down!",
+        "th": "โยกจอยเชิดหัวหรือกดหัวยานขึ้น-ลง"
+      },
+      {
+        "c": "    warp = 1 + (thr.read_u16() * 9) // 65536",
+        "en": "Maps Slide Fader onto Warp Factor 1..10!",
+        "th": "แปลงสไลเดอร์คันเร่งเป็นระดับความเร็ว Warp 1 ถึง 10!"
+      },
+      {
+        "c": "    oled.fill(0)",
+        "en": "Clears space viewport.",
+        "th": "ล้างกระจกหน้าห้องนักบิน"
+      },
+      {
+        "c": "    for s in stars:",
+        "en": "Projects all 14 3D stars outward!",
+        "th": "คำนวณดวงดาวทั้ง 14 ดวงพุ่งสวนเข้าหายาน!"
+      },
+      {
+        "c": "        s[0] += ((s[0] - cx) * warp) // 12 or 1; s[1] += ((s[1] - cy) * warp) // 12",
+        "en": "Radial perspective acceleration!",
+        "th": "สมการเพอร์สเปกทีฟ 3 มิติ ยิ่งวอร์ปสูงดาวยิ่งพุ่งไว!"
+      },
+      {
+        "c": "        if s[0] < 0 or s[0] > {{2}} or s[1] < 0 or s[1] > 31:",
+        "en": "Recycles stars that flew past cockpit window!",
+        "th": "เมื่อดาวพุ่งพ้นขอบกระจก ให้สุ่มเกิดใหม่ไกลโพ้นตรงกลาง!",
+        "cp": "cp2"
+      },
+      {
+        "c": "            s[0] = cx + random.choice((-4,-2,2,4)); s[1] = cy + random.choice((-3,3))",
+        "en": "Respawns star near vanishing point.",
+        "th": "สร้างดาวดวงใหม่ใกล้จุดศูนย์กลาง"
+      },
+      {
+        "c": "        oled.pixel(s[0], s[1], 1)",
+        "en": "Draws crisp starlight pixel.",
+        "th": "วาดแสงดาวบนจอ"
+      },
+      {
+        "c": "    oled.rect(cx - 5, cy - 5, 11, 11, 1); oled.text(\"W\" + str(warp), 0, 0)",
+        "en": "Draws targeting reticle box and Warp Factor HUD!",
+        "th": "วาดกรอบเป้าเล็งนักบินและระดับความเร็ววอร์ป!"
+      },
+      {
+        "c": "    if fire.value() == 0:",
+        "en": "PHOTON TORPEDO FIRED!",
+        "th": "ตบปุ่มยิงตอร์ปิโดโฟตอน!"
+      },
+      {
+        "c": "        oled.line(0, 31, cx, cy, 1); oled.line(127, 31, cx, cy, 1)",
+        "en": "Draws twin converging laser beams from wingtips to reticle!",
+        "th": "วาดลำแสงเลเซอร์คู่พุ่งจากปีกซ้าย-ขวาเข้าหาศูนย์กลางเป้าเล็ง!"
+      },
+      {
+        "c": "        np.fill((95, 95, 95)); sfx({{3}}, 1)",
+        "en": "White cannon flash + plays MP3 Laser Blast #1!",
+        "th": "สว่างแสงแฟลชปืนใหญ่พร้อมเสียงยิงเลเซอร์ออกลำโพง!",
+        "cp": "cp3"
+      },
+      {
+        "c": "    else: np.fill((warp * 9, 25, 95 - warp * 9))",
+        "en": "Shifts afterburner from Cool Blue (Warp 1) to Fiery Red-Orange (Warp 10)!",
+        "th": "ไล่สีไฟไอพ่นจากฟ้าพลาสมา (Warp 1) ไปเป็นส้มเพลิงร้อนแรง (Warp 10)!"
+      },
+      {
+        "c": "    np.write(); oled.show(); time.sleep_ms(30)",
+        "en": "Silky 30-FPS flight deck!",
+        "th": "แสดงผลลื่นไหลเหมือนห้องนักบินจริง!"
+      }
+    ],
+    "states": {
+      "aTop": "IMPULSE CRUISE (WARP 2)",
+      "aScreen": "W2    .  [ ]  .   .",
+      "aEn": "Plasma-Blue Afterburner",
+      "aTh": "บินสำรวจ • ไฟไอพ่นสีฟ้าคราม",
+      "bTop": "WARP 9 + LASER BLAST!!",
+      "bScreen": "W9  \\ . [X] . /  PEW!",
+      "bEn": "Twin Lasers + MP3 Cannon!",
+      "bTh": "ดาวพุ่งทะลุมิติ + ยิงเลเซอร์คู่!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Notice we moved the RGB Halo Ring data wire to <span class=\"hl-en\">GP15</span> in this project so `GP26`, `GP27`, and `GP28` can ALL serve as analog cockpit axes!",
+        "th": "โปรเจกต์นี้ย้ายสายสัญญาณวงแหวนไฟมาใช้ขา <span class=\"hl-th\">GP15</span> เพื่อให้ขาแอนะล็อกทั้ง 3 ช่อง (`GP26, GP27, GP28`) รับค่าจอยและสไลเดอร์คันเร่งได้ครบพร้อมกันค่ะ!"
+      },
+      {
+        "color": "rose",
+        "en": "2. No microSD card handy yet? You can also connect <span class=\"hl-en\">Piezo Buzzer (#05)</span> on `GP22` for instant retro laser pew-pew tones!",
+        "th": "ถ้ายังไม่ได้ใส่การ์ด microSD สามารถเสียบ <span class=\"hl-th\">บัซเซอร์ Box #05</span> เสริมทำเสียงเลเซอร์ 8 บิตเล่นคู่กันได้ทันทีเลยค่ะ"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Hyperjump Shake (<span class=\"hl-en\">Box #09 Tilt</span>) — Warn `\"TURBULENCE!\"` whenever asteroid shockwaves shake the cockpit!",
+        "th": "พ่วงเซนเซอร์ <span class=\"hl-th\">Tilt Box #09</span> แจ้งเตือนหลุมอากาศเมื่อแผงห้องนักบินสั่นสะเทือน!"
+      },
+      {
+        "color": "green",
+        "en": "2. Enemy Target Drone — Add a bouncing `[O]` alien saucer and score `+100` whenever you press Fire while `abs(cx - ex) < 8`!",
+        "th": "เพิ่มจานบินเป้าหมายวิ่งไปมา ถ้ายิงเลเซอร์ตอนกรอบเป้าเล็งทาบตรงตัวจะได้คะแนนสะสม!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Cardboard Flight Yoke Console — Mount Fader #20 on left, OLED center, Joystick right, and Arcade Dome top-right in a shoebox lid!",
+        "th": "เจาะฝากล่องรองเท้าฝังสไลเดอร์ซ้าย หน้าจอกลาง จอยขวา และปุ่มยิงสีแดงเป็นแผงคอนโซลยานอวกาศเต็มใบ!"
+      }
+    ]
+  },
+  {
+    "id": "C-20",
+    "level": "Complex",
+    "coverPill": "Smart AI Greenhouse",
+    "titleEn": "Autonomous Smart Greenhouse (Light + Temp + Vent)!",
+    "titleTh": "สถานีโรงเรือนเกษตรอัจฉริยะ คุมไฟปลูกต้นไม้ อุณหภูมิ และหน้าต่างระบายลม!",
+    "theme": "smart-greenhouse",
+    "oledPreview": "29.4C LUX:42% GROW:ON",
+    "callout": "ECO FARM!",
+    "introEn": "Our Grand-Finale #60 PBL Capstone! Build a self-regulating <span class=\"hl-en\">Autonomous Smart Greenhouse</span> that fuses <span class=\"hl-en\">LDR Sunlight (#06)</span> + <span class=\"hl-en\">DS18B20 Soil/Air Temp (#08)</span> to auto-switch <span class=\"hl-en\">Red+Blue Photosynthesis Grow-Lights (#12)</span> AND actuate a <span class=\"hl-en\">Servo Roof Vent</span>!",
+    "introTh": "โปรเจกต์ที่ #60 สุดยอดโครงงาน PBL บูรณาการ! สร้าง <span class=\"hl-th\">โรงเรือนเกษตรอัจฉริยะดูแลต้นไม้อัตโนมัติ</span> ผสานข้อมูล <span class=\"hl-th\">วัดแสงอาทิตย์ LDR (#06)</span> และ <span class=\"hl-th\">อุณหภูมิดิน/อากาศ DS18B20 (#08)</span> เพื่อสั่งเปิด <span class=\"hl-th\">ไฟสังเคราะห์แสงสีม่วงแดง-น้ำเงิน (#12)</span> เมื่อฟ้าครึ้ม และสั่ง <span class=\"hl-th\">เซอร์โวเปิดหน้าต่างหลังคา</span> ระบายอากาศเมื่อโรงเรือนร้อนเกินไป!",
+    "buddyEn": "\"Real AgriTech vertical farms use Red (`660 nm`) + Blue (`450 nm`) LEDs because plant chlorophyll absorbs those exact wavelengths best—while automated roof vents prevent leaf heat-stress!\"",
+    "buddyTh": "\"ฟาร์มแนวตั้ง AgriTech ยุคใหม่ใช้ไฟสีแดงผสมสีน้ำเงิน (แสงสีม่วงชมพู) เพราะคลอโรฟิลล์ของพืชดูดซับความยาวคลื่นคู่นี้ไปสังเคราะห์แสงได้ดีที่สุด พร้อมเปิดช่องลมหลังคาอัตโนมัติไม่ให้ใบพืชเฉาความร้อน!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">Dual-Loop Environmental Control</span> — Independent closed loops for Photoperiod (Light) &amp; Climate (Temp).",
+        "th": "<span class=\"hl-th\">ระบบควบคุมสภาพแวดล้อม 2 วงจรคู่ขนาน</span> ดูแลทั้งปริมาณแสงและอุณหภูมิไปพร้อมกันอัตโนมัติ"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">Chlorophyll Grow-Spectrum</span> — Mixes `(85, 0, 75)` Red+Blue magenta photons on RGB Strip (#12)!",
+        "th": "<span class=\"hl-th\">สเปกตรัมแสงเพื่อการสังเคราะห์ด้วยแสง</span> ผสมแม่สีแดงและน้ำเงินช่วยเสริมการเจริญเติบโตของต้นกล้า"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Hysteresis Roof Damper</span> — Opens SG90 skylight above `31.0°C` and seals warmth below `29.5°C`!",
+        "th": "<span class=\"hl-th\">บานเกล็ดหลังคากันสวิงอัจฉริยะ</span> เปิดระบายความร้อนเหนือ 31°C และหุบเก็บความชื้นเมื่อเย็นลงต่ำกว่า 29.5°C!"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b06",
+      "b08",
+      "b02",
+      "servo",
+      "b12",
+      "b11",
+      "b16",
+      "craft"
+    ],
+    "concept": {
+      "inLabel": "LDR #06 + Probe #08",
+      "inSub": "เช็กแดด + วัดองศา °C",
+      "mcuLabel": "2-Loop AgriTech AI",
+      "mcuSub": "คุมไฟปลูก + คุมหลังคา",
+      "outLabel": "Grow Strip + SG90",
+      "outSub": "ไฟม่วงสังเคราะห์แสง!",
+      "formula": "GrowLED=(lux<40%)  •  RoofVent=(T>31.0°C .. <29.5°C)"
+    },
+    "conceptEn": "Place a real small sprout cup (bean or basil seedling!) under a clear plastic/cardboard mini-house frame with RGB Strip (#12) taped along the roof beam and DS18B20 nestled beside the pot!",
+    "conceptTh": "นำต้นกล้าถั่วเขียวหรือกระถางต้นไม้เล็ก ๆ มาวางในโครงโรงเรือนจำลอง ติดแถบไฟ RGB (#12) ไว้ใต้คานหลังคา เสียบหัววัดกันน้ำ DS18B20 ลงข้างกระถาง และติดบานพับหน้าต่างเซอร์โวระบายอากาศด้านบนได้เลย!",
+    "gogglesEn": "Uses 2 resistors from Box #02: `10kΩ` voltage divider for `LDR (#06)` on `GP27`, and `4.7kΩ` pull-up for `DS18B20 (#08)` on `GP22`!",
+    "gogglesTh": "ใช้ตัวต้านทานจาก Box #02 สองจุด: `10kΩ` แบ่งแรงดันให้เซนเซอร์แสงที่ `GP27` และ `4.7kΩ` ดึงไฟขึ้นให้หัววัดอุณหภูมิกันน้ำที่ `GP22` ค่ะ!",
+    "sim": {
+      "labelEn": "Simulate Cloudy/Sunny Greenhouse Lux (0 – 100%):",
+      "labelTh": "ลองจำลองระดับแสงธรรมชาติในโรงเรือน (ต่ำกว่า 40% จะเปิดไฟปลูกต้นไม้สีม่วงอัตโนมัติ!):",
+      "min": 0,
+      "max": 100,
+      "init": 25,
+      "unit": "%",
+      "cut": 40,
+      "op": "<",
+      "btnA": "☁️ Cloudy Dusk (22% → Grow-LED ON!)",
+      "valA": 22,
+      "btnB": "☀️ Sunny Noon (84% → Save Power)",
+      "valB": 84,
+      "alertTxt": "LOW SUN (< 40%)! Red+Blue Photosynthesis Grow-Strip ACTIVE!",
+      "safeTxt": "Abundant Natural Sunlight (>= 40%) • Grow-Lights Saving Energy"
+    },
+    "hookupModules": [
+      {
+        "name": "LDR #6 + TEMP #8",
+        "pin": "GP27 & GP22",
+        "picoPin": "GP22/27",
+        "color": "#f59e0b"
+      },
+      {
+        "name": "SG90 ROOF VENT",
+        "pin": "SIG → GP16",
+        "picoPin": "GP16",
+        "color": "#ea580c"
+      },
+      {
+        "name": "GROW #12 + OLED",
+        "pin": "GP28 & GP0/1",
+        "picoPin": "GP0/1/28",
+        "color": "#a855f7"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-red",
+        "txt": "● FARM POWER (#16 + 1N4002): 4×AA (+6V) → 1N4002 → Red +Rail → <span class=\"pin-hl\">VSYS</span>, Servo Red &amp; Grow-Strip 5V"
+      },
+      {
+        "cls": "wire-amber",
+        "txt": "● SENSORS (#06, #08, #02): LDR (`3V3`↔<span class=\"pin-hl\">GP27</span>) + 10kΩ to GND | DS18B20 Data → <span class=\"pin-hl\">GP22</span> (+ 4.7kΩ to 3V3)"
+      },
+      {
+        "cls": "wire-purple",
+        "txt": "● ACTUATORS (#12, SG90, #11): Grow Strip → <span class=\"pin-hl\">GP28</span> | Roof Servo → <span class=\"pin-hl\">GP16</span> | OLED → <span class=\"pin-hl\">GP0/GP1</span>"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • Grow-Light Trigger",
+        "qEn": "Turn ON supplemental grow-lights when natural sunlight `lux` drops <span class=\"hl-en\">below 40%</span>:",
+        "qTh": "สั่งเปิดไฟสังเคราะห์แสงเสริมเมื่อแสงธรรมชาติ `lux` ลดต่ำกว่า `40%`:",
+        "opts": [
+          {
+            "v": "< 40",
+            "lbl": "< 40",
+            "ok": true,
+            "en": "Smart energy efficiency! Uses free sun by day and purple grow-LEDs on cloudy/evening hours!",
+            "th": "ประหยัดพลังงานเหมือนฟาร์มจริงค่ะ! ใช้แดดธรรมชาติตอนกลางวัน และเปิดไฟเสริมเฉพาะเมื่อแสงไม่พอ"
+          },
+          {
+            "v": "> 200",
+            "lbl": "> 200",
+            "ok": false,
+            "en": "lux is 0..100%, so > 200 would never turn on!",
+            "th": "ค่าแสงมีช่วง 0..100% ถ้าตั้ง > 200 ไฟจะไม่เปิดเลยค่ะ"
+          },
+          {
+            "v": "< 0",
+            "lbl": "< 0",
+            "ok": false,
+            "en": "Percentage is never negative!",
+            "th": "เปอร์เซ็นต์ไม่ติดลบค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Red+Blue Chlorophyll",
+        "qEn": "Chlorophyll loves <span class=\"hl-en\">Red + Blue</span> (`Green = 0`)! Pick our magenta grow-light tuple `(85, 0, 75)`:",
+        "qTh": "ใบพืชดูดซับแสง <span class=\"hl-th\">สีแดงผสมสีน้ำเงิน</span> ได้ดีที่สุดในการสังเคราะห์ด้วยแสง เลือกค่าสี `(R, G, B)` ชุดใด?",
+        "opts": [
+          {
+            "v": "(85, 0, 75)",
+            "lbl": "(85, 0, 75)",
+            "ok": true,
+            "en": "Real AgriTech spectrum! Red (85) + Blue (75) creates the signature pink-violet vertical-farm glow!",
+            "th": "แสงสีม่วงชมพูเอกลักษณ์ของฟาร์มปลูกพืชระบบปิดของจริงเลยค่ะ!"
+          },
+          {
+            "v": "(0, 0, 0)",
+            "lbl": "(0, 0, 0)",
+            "ok": false,
+            "en": "(0,0,0) leaves the plants in total darkness!",
+            "th": "(0,0,0) คือปิดไฟมืด ต้นไม้ไม่ได้รับแสงค่ะ"
+          },
+          {
+            "v": "(0, 90, 0)",
+            "lbl": "(0, 90, 0)",
+            "ok": false,
+            "en": "Green leaves REFLECT green light instead of absorbing it!",
+            "th": "ความรู้วิทย์สุดเจ๋ง: ใบไม้มีสีเขียวเพราะสะท้อนแสงสีเขียวออก จึงดูดซับแดงกับน้ำเงินได้ดีกว่าค่ะ!"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Skylight Heat Limit",
+        "qEn": "Swing the roof vent OPEN (`vent(1800)`) if greenhouse temperature `t` rises above `31.0` °C!",
+        "qTh": "สั่งกางหน้าต่างหลังคาระบายอากาศเมื่ออุณหภูมิในโรงเรือน `t` สูงเกิน `31.0` องศาเซลเซียส:",
+        "opts": [
+          {
+            "v": "31.0",
+            "lbl": "31.0",
+            "ok": true,
+            "en": "Healthy plant climate! Vents excess heat above 31.0°C and closes cleanly below 29.5°C!",
+            "th": "คุมอากาศในโรงเรือนได้เหมาะกับต้นกล้าสุด ๆ ค่ะ! เปิดระบายเมื่อเกิน 31°C และปิดเมื่อเย็นลง"
+          },
+          {
+            "v": "-20.0",
+            "lbl": "-20.0",
+            "ok": false,
+            "en": "-20°C is Arctic blizzard cold!",
+            "th": "-20°C เย็นระดับขั้วโลกเลยค่ะ"
+          },
+          {
+            "v": "999.0",
+            "lbl": "999.0",
+            "ok": false,
+            "en": "Plants would wilt long before 999°C!",
+            "th": "999°C สูงเกินไป หน้าต่างจะไม่ยอมเปิดระบายความร้อนค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, PWM, ADC, I2C",
+        "en": "Imports Pin, PWM roof vent, ADC sun sensor, and I2C OLED.",
+        "th": "ดึงคำสั่งขา Pin, เซอร์โวหลังคา, เซนเซอร์แสง ADC และจอ I2C"
+      },
+      {
+        "c": "import onewire, ds18x20, ssd1306, neopixel, time",
+        "en": "Imports waterproof soil/air probe, OLED, and RGB grow-strip.",
+        "th": "นำเข้าไดรเวอร์หัววัดอุณหภูมิกันน้ำ จอภาพ และแถบไฟปลูกต้นไม้"
+      },
+      {
+        "c": "ds = ds18x20.DS18X20(onewire.OneWire(Pin(22))); rom = ds.scan()[0]",
+        "en": "DS18B20 probe nestled in plant pot on GP22!",
+        "th": "หัววัดสเตนเลสเสียบวัดอุณหภูมิในกระถางต้นกล้าที่ขา GP22!"
+      },
+      {
+        "c": "ldr = ADC(27); srv = PWM(Pin(16)); srv.freq(50)",
+        "en": "Sunlight sensor on GP27 and skylight servo on GP16.",
+        "th": "เซนเซอร์วัดแดดที่ GP27 และเซอร์โวเปิดหน้าต่างหลังคาที่ GP16"
+      },
+      {
+        "c": "grow = neopixel.NeoPixel(Pin(28), 8)",
+        "en": "8-LED Red+Blue Photosynthesis Grow-Bar on GP28.",
+        "th": "แถบไฟสังเคราะห์แสง 8 ดวงบนคานหลังคาที่ขา GP28"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "Smart Farm telemetry dashboard.",
+        "th": "หน้าจอศูนย์ควบคุมฟาร์มอัจฉริยะ"
+      },
+      {
+        "c": "def vent(us): srv.duty_ns(us*1000); time.sleep_ms(180); srv.duty_ns(1500000)",
+        "en": "Actuates skylight damper for 0.18s then locks neutral brake.",
+        "th": "สั่งเปิดหรือปิดหน้าต่างหลังคา 0.18 วินาทีแล้วเบรกหยุดนิ่ง"
+      },
+      {
+        "c": "is_open = False",
+        "en": "Tracks skylight state.",
+        "th": "จำสถานะบานหน้าต่างหลังคา"
+      },
+      {
+        "c": "while True:",
+        "en": "24/7 Autonomous Greenhouse AI loop!",
+        "th": "ลูปสมองกลดูแลโรงเรือนเกษตรอัตโนมัติ!"
+      },
+      {
+        "c": "    ds.convert_temp(); time.sleep_ms(750); t = ds.read_temp(rom)",
+        "en": "Measures real-time pot/canopy temperature (°C).",
+        "th": "อ่านค่าอุณหภูมิจริงในโรงเรือน"
+      },
+      {
+        "c": "    lux = (ldr.read_u16() * 101) // 65536",
+        "en": "Measures natural sunlight level (0..100%).",
+        "th": "วัดความเข้มแสงธรรมชาติ 0..100%"
+      },
+      {
+        "c": "    lamp_on = lux {{1}}",
+        "en": "CONTROL LOOP 1: Needs grow-light if sun < 40%!",
+        "th": "วงจรควบคุมที่ 1: เช็กว่าแสงธรรมชาติต่ำกว่า 40% หรือไม่!",
+        "cp": "cp1"
+      },
+      {
+        "c": "    grow.fill({{2}} if lamp_on else (0, 0, 0)); grow.write()",
+        "en": "Shines Red+Blue chlorophyll spectrum or saves energy!",
+        "th": "เปิดไฟสังเคราะห์แสงสีม่วงแดง-น้ำเงิน หรือปิดพักเมื่อแดดจ้า!",
+        "cp": "cp2"
+      },
+      {
+        "c": "    if t > {{3}} and not is_open: vent(1800); is_open = True",
+        "en": "CONTROL LOOP 2: Too hot (>31.0°C) → Open skylight!",
+        "th": "วงจรควบคุมที่ 2: ร้อนเกิน 31.0°C → สั่งกางหน้าต่างหลังคาระบายลม!",
+        "cp": "cp3"
+      },
+      {
+        "c": "    elif t < 29.5 and is_open: vent(1200); is_open = False",
+        "en": "Cooled safely (<29.5°C) → Close skylight!",
+        "th": "เย็นลงต่ำกว่า 29.5°C → ปิดหน้าต่างรักษาความอบอุ่น!"
+      },
+      {
+        "c": "    oled.fill(0)",
+        "en": "Refreshes AgriTech dashboard.",
+        "th": "ล้างหน้าจอเตรียมแสดงค่าใหม่"
+      },
+      {
+        "c": "    oled.text(\"{:.1f}C SUN:{}%\".format(t, lux), 0, 2)",
+        "en": "Top row: live Celsius & Sunlight %!",
+        "th": "บรรทัดบนโชว์องศาความร้อนคู่กับเปอร์เซ็นต์แสงแดด"
+      },
+      {
+        "c": "    oled.text(\"LED:\" + (\"ON \" if lamp_on else \"OFF\") + \" V:\" + (\"OPEN\" if is_open else \"SHUT\"), 0, 18)",
+        "en": "Bottom row: Grow-Lamp & Roof-Vent actuator states!",
+        "th": "บรรทัดล่างโชว์สถานะไฟปลูกต้นไม้และบานหน้าต่างหลังคา!"
+      },
+      {
+        "c": "    oled.show()",
+        "en": "Complete autonomous farm cycle!",
+        "th": "อัปเดตข้อมูลฟาร์มอัจฉริยะครบสมบูรณ์!"
+      }
+    ],
+    "states": {
+      "aTop": "SUNNY & COOL (27°C, 80%)",
+      "aScreen": "27.0C SUN:80% | LED:OFF V:SHUT",
+      "aEn": "Zero-Energy Eco Mode",
+      "aTh": "แดดดีอากาศเย็น • ประหยัดไฟ",
+      "bTop": "CLOUDY & WARM (32°C, 20%)",
+      "bScreen": "32.1C SUN:20% | LED:ON V:OPEN",
+      "bEn": "Purple Grow-LED + Skylight!",
+      "bTh": "เปิดไฟสีม่วง + กางหลังคาระบายลม!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Place the `LDR (#06)` outside or above the purple `Grow-Strip (#12)` so the grow-light doesn't trick its own sun sensor into turning off-and-on!",
+        "th": "วางหัววัดแสง `LDR (#06)` ไว้ด้านบนหลังคาเหนือแถบไฟสีม่วง เพื่อไม่ให้แสงจากหลอดไฟในโรงเรือนไปหลอกเซนเซอร์ว่าแดดออกแล้ว (หลักการวางเซนเซอร์จริงของวิศวกรเลยค่ะ!)"
+      },
+      {
+        "color": "rose",
+        "en": "2. Waterproof `DS18B20` steel tip can be pushed gently right into damp potting soil to monitor real root-zone temperature!",
+        "th": "ปลายสเตนเลสของ `DS18B20` กันน้ำ 100% สามารถปักลงในดินชื้นข้างรากต้นกล้าเพื่อวัดอุณหภูมิดินจริงได้เลย!"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. School PBL Science Fair Showcase — Grow TWO bean cups side-by-side (1 Automated Smart Greenhouse vs 1 Control Cup) and measure stem height with <span class=\"hl-en\">Ruler #22</span> over 7 days!",
+        "th": "นำไปจัดแสดงโครงงาน PBL ที่โรงเรียนได้เลย! ปลูกต้นถั่วเขียว 2 กระถางเทียบกัน (ในโรงเรือนอัจฉริยะ vs กระถางปกติ) แล้วใช้ไม้บรรทัด #22 วัดความสูงเทียบกัน 7 วัน!"
+      },
+      {
+        "color": "green",
+        "en": "2. Watering Reminder Chime (<span class=\"hl-en\">Box #05 / #21</span>) — Announce a daily watering reminder every 12 hours!",
+        "th": "ตั้งเวลาส่งเสียงเพลงเตือนรดน้ำต้นไม้ทุก 12 ชั่วโมง!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Dual-Brain Farm Telemetry (<span class=\"hl-en\">C-06 UART Link</span>) — Stream greenhouse Temp &amp; Lux across UART to a desktop monitor board!",
+        "th": "เชื่อมสาย UART ส่งข้อมูลจากโรงเรือนริมหน้าต่างเข้ามาโชว์บนจอที่โต๊ะอ่านหนังสือ!"
+      }
+    ]
   }
 ];

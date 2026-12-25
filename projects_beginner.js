@@ -3479,5 +3479,2454 @@ window.PROJECTS_BEGINNER = [
         "th": "เพิ่มเสียงกระดิ่งรถไฟกั้นทางด้วยลำโพง <span class=\"hl-th\">Box #05</span> ตอนไม้กั้นกำลังลดระดับลง!"
       }
     ]
+  },
+  {
+    "id": "B-13",
+    "level": "Beginner",
+    "coverPill": "Breathing Focus Halo",
+    "titleEn": "Calm Breathing Focus Halo!",
+    "titleTh": "วงแหวนแสงฝึกสมาธิหายใจเข้า-ออกตามจังหวะ!",
+    "theme": "breathing-halo",
+    "oledPreview": "BREATHE 4-4-4",
+    "callout": "INHALE!",
+    "introEn": "Program your <span class=\"hl-en\">12-LED RGB Halo Ring (#17)</span> to pulse in a smooth <span class=\"hl-en\">triangle breathing wave</span> for calm pre-study focus!",
+    "introTh": "เขียนโปรแกรมให้ <span class=\"hl-th\">วงแหวนไฟ 12 ดวง (#17)</span> ค่อย ๆ สว่างขึ้นและหรี่ลงเป็น <span class=\"hl-th\">คลื่นแสงฝึกหายใจทำสมาธิ</span> ก่อนเริ่มอ่านหนังสือ!",
+    "buddyEn": "\"Astronauts and athletes use paced breathing waves! Tap the colour button (#03) anytime to switch between Ocean Mint and Warm Amber!\"",
+    "buddyTh": "\"นักบินอวกาศและนักกีฬาใช้จังหวะแสงนำการหายใจเข้า-ออกเพื่อรวมสมาธิ! กดปุ่มสลับโทนสีฟ้าน้ำทะเลกับสีส้มอบอุ่นได้ตลอดเวลา!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">Triangle Wave Math</span> — Ramps brightness `0 → 80 → 0` smoothly without jumps.",
+        "th": "<span class=\"hl-th\">คณิตศาสตร์คลื่นสามเหลี่ยม</span> เพิ่มและลดความสว่างอย่างต่อเนื่องนุ่มนวล"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">Direction Sign Flip</span> — Multiplies step `d *= -1` at top and bottom peaks.",
+        "th": "<span class=\"hl-th\">การกลับเครื่องหมายทิศทาง</span> เปลี่ยนจากสว่างขึ้นเป็นหรี่ลงอัตโนมัติเมื่อแตะขีดสุด"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Biofeedback Pacing</span> — 4-second inhale &amp; exhale calms heart rate.",
+        "th": "<span class=\"hl-th\">จังหวะชีวภาพบำบัด</span> หายใจเข้า 4 วินาทีและออก 4 วินาทีช่วยให้สมองปลอดโปร่ง"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b17",
+      "b03"
+    ],
+    "concept": {
+      "inLabel": "Button #03",
+      "inSub": "สลับโทนสีสมาธิ",
+      "mcuLabel": "lvl += step",
+      "mcuSub": "คลื่นขึ้น-ลง 0..80",
+      "outLabel": "12-LED Ring #17",
+      "outSub": "ไฟหายใจนุ่มตา",
+      "formula": "if lvl >= 80 or lvl <= 2: step = -step"
+    },
+    "conceptEn": "Each loop adds `step` (`+2` or `-2`) to `lvl`, creating a soothing breathing glow across all 12 RGB pixels.",
+    "conceptTh": "ในแต่ละรอบลูป โปรแกรมจะบวกค่า `step` (`+2` ตอนหายใจเข้า และ `-2` ตอนหายใจออก) ให้แสงสว่างขยายและยุบตัวเหมือนปอดหายใจ",
+    "gogglesEn": "Place a sheet of white tracing paper over the RGB Ring to diffuse the 12 LEDs into a soft glowing moon!",
+    "gogglesTh": "ลองวางกระดาษไขสีขาวแผ่นบางบังเหนือวงแหวนไฟ แสงจากหลอดทั้ง 12 ดวงจะฟุ้งรวมกันนุ่มนวลเหมือนดวงจันทร์เลย!",
+    "sim": {
+      "labelEn": "Follow Breathing Brightness Wave (0 – 80):",
+      "labelTh": "ลองเลื่อนดูระดับความสว่างจังหวะหายใจเข้า-ออก (0 – 80):",
+      "min": 0,
+      "max": 80,
+      "init": 64,
+      "unit": "Lux",
+      "cut": 40,
+      "op": ">=",
+      "btnA": "🌬️ Deep Inhale Peak (76)",
+      "valA": 76,
+      "btnB": "🍃 Gentle Exhale Rest (8)",
+      "valB": 8,
+      "alertTxt": "INHALE PEAK (>= 40)! Full Calm Ocean Glow!",
+      "safeTxt": "EXHALE REST (< 40) • Soft Dim Ember"
+    },
+    "hookupModules": [
+      {
+        "name": "MOOD BTN #03",
+        "pin": "BTN → GP14",
+        "picoPin": "GP14",
+        "color": "#0284c7"
+      },
+      {
+        "name": "HALO RING #17",
+        "pin": "DI → GP28",
+        "picoPin": "GP28",
+        "color": "#2dd4bf"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-line",
+        "txt": "● MOOD BUTTON (#03): Leg 1 → <span class=\"pin-hl\">GP14</span> | Leg 2 → Blue GND Rail"
+      },
+      {
+        "cls": "wire-purple",
+        "txt": "● RGB HALO RING (#17): 5V → <span class=\"pin-hl\">VBUS</span> | GND → GND | DI → <span class=\"pin-hl\">GP28</span>"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • Ring Pixels",
+        "qEn": "How many addressable RGB LEDs are on your <span class=\"hl-en\">Box #17 Halo Ring</span>?",
+        "qTh": "วงแหวนไฟใน <span class=\"hl-th\">Box #17</span> มีหลอดไฟ RGB เรียงอยู่ทั้งหมดกี่ดวง?",
+        "opts": [
+          {
+            "v": "12",
+            "lbl": "12",
+            "ok": true,
+            "en": "Yes! 12 RGB pixels form the full 360° halo circle.",
+            "th": "ถูกต้องค่ะ! วงแหวนมีหลอดไฟเรียงครบวง 12 ดวง"
+          },
+          {
+            "v": "1",
+            "lbl": "1",
+            "ok": false,
+            "en": "1 would only light a single pixel!",
+            "th": "ถ้าใส่ 1 จะติดแค่ดวงแรกดวงเดียวค่ะ"
+          },
+          {
+            "v": "255",
+            "lbl": "255",
+            "ok": false,
+            "en": "255 is max colour value, not LED count!",
+            "th": "255 คือค่าความสว่างสูงสุด ไม่ใช่จำนวนหลอดค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Reverse Wave",
+        "qEn": "When `lvl` hits `80` (top) or `2` (bottom), flip `step` direction using `step = -...`:",
+        "qTh": "เมื่อความสว่างแตะจุดสูงสุด `80` หรือจุดต่ำสุด `2` ต้องกลับทิศคลื่นด้วย `step = -...`:",
+        "opts": [
+          {
+            "v": "step",
+            "lbl": "-step",
+            "ok": true,
+            "en": "Clean math! +2 flips to -2 (exhale), and -2 flips back to +2 (inhale)!",
+            "th": "เก่งมากค่ะ! +2 จะสลับเป็น -2 ตอนหรี่แสง และสลับกลับมา +2 ตอนสว่างขึ้น"
+          },
+          {
+            "v": "0",
+            "lbl": "-0",
+            "ok": false,
+            "en": "-0 freezes the wave forever!",
+            "th": "ถ้าเป็น 0 แสงจะค้างนิ่งไม่ขยับค่ะ"
+          },
+          {
+            "v": "80",
+            "lbl": "-80",
+            "ok": false,
+            "en": "-80 drops brightness below zero in 1 tick!",
+            "th": "-80 จะทำให้แสงดับวูบทันทีไม่สมูทค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Toggle Palette",
+        "qEn": "Flip `warm` between `0` and `1` when button pressed (`btn.value() == 0`) using `warm ^= ...`:",
+        "qTh": "สลับโหมดสีระหว่าง `0` กับ `1` ทุกครั้งที่กดปุ่มด้วยตัวดำเนินการ XOR `warm ^= ...`:",
+        "opts": [
+          {
+            "v": "1",
+            "lbl": "^= 1",
+            "ok": true,
+            "en": "Spot on! XOR with 1 toggles 0 → 1 → 0 cleanly!",
+            "th": "แม่นมากค่ะ! ^= 1 จะสลับค่า 0 กับ 1 ไปมาทุกครั้งที่กดปุ่ม"
+          },
+          {
+            "v": "0",
+            "lbl": "^= 0",
+            "ok": false,
+            "en": "XOR with 0 never changes the value!",
+            "th": "^= 0 ค่าจะไม่เปลี่ยนเลยค่ะ"
+          },
+          {
+            "v": "99",
+            "lbl": "^= 99",
+            "ok": false,
+            "en": "We only have 2 colour palettes (0 and 1)!",
+            "th": "เรามีโทนสี 2 โหมดคือ 0 กับ 1 ค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin",
+        "en": "Imports digital Pin controller.",
+        "th": "ดึงคำสั่งควบคุมขาสัญญาณดิจิทัล"
+      },
+      {
+        "c": "import neopixel, time",
+        "en": "Imports Halo Ring driver and timing.",
+        "th": "นำเข้าชุดคำสั่งวงแหวนไฟและตัวหน่วงเวลา"
+      },
+      {
+        "c": "btn = Pin(14, Pin.IN, Pin.PULL_UP)",
+        "en": "Palette toggle button on GP14.",
+        "th": "ปุ่มกดสลับโทนสีสมาธิที่ขา GP14"
+      },
+      {
+        "c": "np = neopixel.NeoPixel(Pin(28), {{1}})",
+        "en": "Initializes all 12 RGB LEDs on GP28.",
+        "th": "ตั้งค่าหลอดไฟวงแหวนครบทั้ง 12 ดวงที่ขา GP28",
+        "cp": "cp1"
+      },
+      {
+        "c": "lvl = 4; step = 2; warm = 0",
+        "en": "Starts dim and ramps upward (+2 per tick).",
+        "th": "เริ่มจากแสงสลัวแล้วค่อย ๆ สว่างขึ้นทีละ 2"
+      },
+      {
+        "c": "while True:",
+        "en": "Continuous calm breathing wave loop!",
+        "th": "ลูปสร้างคลื่นแสงหายใจต่อเนื่อง!"
+      },
+      {
+        "c": "    if btn.value() == 0: warm ^= {{3}}; time.sleep_ms(220)",
+        "en": "Switches Ocean Mint ↔ Sunset Gold on button press!",
+        "th": "กดปุ่มเพื่อสลับโทนสีฟ้าน้ำทะเลกับสีทองอบอุ่น!",
+        "cp": "cp3"
+      },
+      {
+        "c": "    lvl += step",
+        "en": "Nudges brightness smoothly up or down.",
+        "th": "ขยับระดับความสว่างขึ้นหรือลงอย่างนุ่มนวล"
+      },
+      {
+        "c": "    if lvl >= 80 or lvl <= 2: step = -{{2}}",
+        "en": "Reverses direction at top inhale and bottom exhale!",
+        "th": "กลับทิศทางแสงเมื่อสว่างสุดและเมื่อหรี่ลงสุด!",
+        "cp": "cp2"
+      },
+      {
+        "c": "    col = (lvl, lvl // 2, 0) if warm else (0, lvl, lvl)",
+        "en": "Computes Warm Gold or Ocean Cyan tuple.",
+        "th": "ผสมแม่สีตามโทนอารมณ์ที่เลือกไว้"
+      },
+      {
+        "c": "    np.fill(col); np.write(); time.sleep_ms(85)",
+        "en": "85 ms × 40 steps ≈ 3.4s inhale + 3.4s exhale!",
+        "th": "หน่วงจังหวะให้พอดีกับลมหายใจเข้า-ออกอย่างผ่อนคลาย!"
+      }
+    ],
+    "states": {
+      "aTop": "EXHALE VALLEY (lvl=4)",
+      "aScreen": "SOFT DIM EMBER",
+      "aEn": "Breathe Out Slowly...",
+      "aTh": "แสงหรี่นุ่ม • ผ่อนลมหายใจออก",
+      "bTop": "INHALE PEAK (lvl=80)",
+      "bScreen": "FULL OCEAN / GOLD GLOW",
+      "bEn": "Deep Calm Breath In!",
+      "bTh": "สว่างเต็มวง • สูดลมหายใจลึก!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Want slower yoga breathing? Increase `time.sleep_ms(85)` to `120`!",
+        "th": "อยากได้จังหวะหายใจช้าลงอีก? เพิ่มตัวเลขหน่วงเวลาจาก `85` เป็น `120` ได้เลยค่ะ"
+      },
+      {
+        "color": "rose",
+        "en": "2. Wire Ring `DI` (Data In) to GP28 and `5V` to `VBUS`.",
+        "th": "ตรวจว่าต่อสายสัญญาณเข้าช่อง `DI` (ขาเข้า) ของวงแหวนไฟนะคะ"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Box-Breathing Hold — Add `time.sleep_ms(2000)` right when `lvl == 80` for a 2-second breath hold!",
+        "th": "เพิ่มคำสั่งพักค้าง 2 วินาทีตอนสว่างสุด เพื่อฝึกกลั้นลมหายใจแบบ Box Breathing!"
+      },
+      {
+        "color": "green",
+        "en": "2. Breath Pace Dial (<span class=\"hl-en\">Box #04</span>) — Adjust inhale/exhale speed live with the 10K knob!",
+        "th": "พ่วงปุ่มหมุน <span class=\"hl-th\">Box #04</span> เพื่อหมุนปรับความช้า-เร็วของคลื่นลมหายใจ!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Breath Cycle Counter (<span class=\"hl-en\">Box #11 OLED</span>) — Count up to 10 mindful breaths on OLED!",
+        "th": "ต่อจอ <span class=\"hl-th\">OLED Box #11</span> นับจำนวนรอบลมหายใจจนครบ 10 ลมหายใจ!"
+      }
+    ]
+  },
+  {
+    "id": "B-14",
+    "level": "Beginner",
+    "coverPill": "IR Piggy Bank",
+    "titleEn": "IR Coin-Drop Piggy Bank Counter!",
+    "titleTh": "กระปุกออมสินลำแสงอินฟราเรดนับเหรียญขึ้นจอ OLED!",
+    "theme": "piggy-counter",
+    "oledPreview": "COINS: 18  CHING!",
+    "callout": "+1 COIN!",
+    "introEn": "Tape your <span class=\"hl-en\">IR Optical Sensor (#10)</span> beside a cardboard coin slot—every dropped coin triggers a <span class=\"hl-en\">2-note video-game chime</span> and adds `+1` on OLED!",
+    "introTh": "ติด <span class=\"hl-th\">เซนเซอร์อินฟราเรด (#10)</span> ไว้ข้างช่องหยอดเหรียญกล่องกระดาษ ทุกครั้งที่หยอดเหรียญลงไปจะมี <span class=\"hl-th\">เสียงเก็บเหรียญเกมมาริโอ้</span> พร้อมบวกยอดสะสมบนจอ OLED!",
+    "buddyEn": "\"Vending machines and arcade cabinets count coins with optical break-beam sensors just like Box #10!\"",
+    "buddyTh": "\"ตู้กดน้ำอัตโนมัติและตู้เกมหยอดเหรียญก็ใช้เซนเซอร์ลำแสงอินฟราเรดตรวจจับเหรียญที่ตกลงมาแบบเดียวกับ Box #10 เลย!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">Active-LOW Optical Gate</span> — Shiny coin reflects IR light so `OUT` drops `1 → 0`.",
+        "th": "<span class=\"hl-th\">ประตูลำแสงตรวจเหรียญ</span> เมื่อเหรียญไหลผ่านหน้าหัววัด ขา OUT จะส่งสัญญาณ 0 ทันที"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">Accumulator Variable</span> — `coins += 1` keeps your running savings tally.",
+        "th": "<span class=\"hl-th\">ตัวแปรสะสมยอดออม</span> บวกจำนวนเหรียญเพิ่มทีละ 1 ทุกครั้งที่หยอด"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Two-Tone Coin Interval</span> — `B5 (988 Hz)` → `E6 (1319 Hz)` creates the iconic coin-up sound!",
+        "th": "<span class=\"hl-th\">คู่เสียงดนตรีเก็บเหรียญ</span> เล่นโน้ต B5 ต่อด้วย E6 ได้เสียงปิ๊ง-ป่องสุดคลาสสิก!"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b10",
+      "b11",
+      "b05",
+      "craft"
+    ],
+    "concept": {
+      "inLabel": "IR Sensor #10",
+      "inSub": "เหรียญผ่าน = 0",
+      "mcuLabel": "coins += 1",
+      "mcuSub": "บวกยอดสะสม",
+      "outLabel": "OLED + Chime",
+      "outSub": "โชว์ยอด + เสียงปิ๊ง!",
+      "formula": "988 Hz (70 ms) → 1319 Hz (160 ms) = Coin Chime!"
+    },
+    "conceptEn": "Cut a `3.5 cm` coin slot in the lid of any snack box or jar and tape the IR LED pair aiming right across the chute underneath!",
+    "conceptTh": "เจาะช่องหยอดเหรียญกว้าง `3.5 ซม.` บนฝากล่องขนมหรือกระปุก แล้วติดหัววัด IR เล็งส่องดูเหรียญที่ร่วงลงมาใต้ช่องพอดี!",
+    "gogglesEn": "Tune the tiny brass screw on Box #10 so its onboard green LED lights ONLY when a coin passes within `1–2 cm`!",
+    "gogglesTh": "หมุนปรับสกรูทองเหลืองบนบอร์ด Box #10 ให้ไฟสถานะติดเฉพาะเมื่อมีเหรียญผ่านใกล้ ๆ ในระยะ `1–2 ซม.` เท่านั้น!",
+    "sim": {
+      "labelEn": "Drop Virtual Coins Into Your Smart Piggy Bank:",
+      "labelTh": "ลองจำลองยอดสะสมเหรียญในกระปุกออมสิน (0 – 50 เหรียญ):",
+      "min": 0,
+      "max": 50,
+      "init": 18,
+      "unit": "Coins",
+      "cut": 10,
+      "op": ">=",
+      "btnA": "🪙 Drop Coin! (25 Coins)",
+      "valA": 25,
+      "btnB": "🐷 New Jar (0 Coins)",
+      "valB": 0,
+      "alertTxt": "SAVINGS GOAL STREAK (>= 10 Coins)! 988→1319 Hz Chime!",
+      "safeTxt": "Piggy Bank Ready • Drop Coins Past IR Slot!"
+    },
+    "hookupModules": [
+      {
+        "name": "IR COIN #10",
+        "pin": "OUT → GP16",
+        "picoPin": "GP16",
+        "color": "#f43f5e"
+      },
+      {
+        "name": "OLED #11",
+        "pin": "I2C → GP0/1",
+        "picoPin": "GP0/GP1",
+        "color": "#0284c7"
+      },
+      {
+        "name": "BUZZER #05",
+        "pin": "S → GP15",
+        "picoPin": "GP15",
+        "color": "#16a34a"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-red",
+        "txt": "● IR COIN SENSOR (#10): VCC → <span class=\"pin-hl\">3V3</span> | GND → GND | OUT → <span class=\"pin-hl\">GP16</span>"
+      },
+      {
+        "cls": "wire-line",
+        "txt": "● OLED (#11): VCC → <span class=\"pin-hl\">3V3</span> | GND → GND | SDA → <span class=\"pin-hl\">GP0</span> | SCL → <span class=\"pin-hl\">GP1</span>"
+      },
+      {
+        "cls": "wire-green",
+        "txt": "● BUZZER (#05): S → <span class=\"pin-hl\">GP15</span> | – → Blue GND Rail"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • Coin Detected",
+        "qEn": "Box #10 pulls `ir.value()` LOW when a coin passes. Test `if ir.value() == ...`:",
+        "qTh": "เมื่อเหรียญร่วงผ่านหน้าเซนเซอร์ IR ขาสัญญาณจะส่งค่าดิจิทัลเลขใดออกมา?",
+        "opts": [
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": true,
+            "en": "Yes! 0 means the falling coin reflected the infrared beam!",
+            "th": "ถูกต้องค่ะ! เลข 0 แปลว่าตรวจพบเหรียญตัดผ่านลำแสง"
+          },
+          {
+            "v": "1",
+            "lbl": "1",
+            "ok": false,
+            "en": "1 is the empty slot resting state!",
+            "th": "เลข 1 คือสถานะปกติตอนยังไม่ได้หยอดเหรียญค่ะ"
+          },
+          {
+            "v": "10",
+            "lbl": "10",
+            "ok": false,
+            "en": "Digital pins only return 0 or 1!",
+            "th": "ขาดิจิทัลอ่านค่าได้แค่ 0 กับ 1 เท่านั้นค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Increment Count",
+        "qEn": "Add `1` coin to `coins` each time a coin drops (`coins += ...`):",
+        "qTh": "บวกยอดเหรียญสะสมเพิ่มทีละ `1` เหรียญด้วยค่าใด?",
+        "opts": [
+          {
+            "v": "1",
+            "lbl": "1",
+            "ok": true,
+            "en": "Ka-ching! +1 coin added to your piggy bank!",
+            "th": "ปิ๊งป่อง! บวกเพิ่มทีละ 1 เหรียญเข้ายอดออม"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "+= 0 would never increase your count!",
+            "th": "บวก 0 ยอดเงินออมจะไม่ขยับเลยค่ะ"
+          },
+          {
+            "v": "-1",
+            "lbl": "-1",
+            "ok": false,
+            "en": "-1 subtracts coins!",
+            "th": "-1 จะกลายเป็นหักเหรียญออกแทนค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • High Chime Note",
+        "qEn": "After `988 Hz` (B5), jump up to crisp `1319` Hz (E6) for the classic coin chime!",
+        "qTh": "หลังจากเสียงโน้ตแรก `988 Hz` แล้ว ให้กระโดดขึ้นไปโน้ตสูงความถี่กี่เฮิรตซ์?",
+        "opts": [
+          {
+            "v": "1319",
+            "lbl": "1319",
+            "ok": true,
+            "en": "Iconic 8-bit game sound! B5 → E6 rings super cheerful!",
+            "th": "เสียงเก็บเหรียญในตำนานเลยค่ะ! 988 Hz ต่อด้วย 1319 Hz"
+          },
+          {
+            "v": "30",
+            "lbl": "30",
+            "ok": false,
+            "en": "30 Hz is an inaudible rumble!",
+            "th": "30 Hz ต่ำจนลำโพงเปียโซไม่ออกเสียงค่ะ"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "PWM frequency cannot be 0 Hz!",
+            "th": "ตั้งความถี่ PWM เป็น 0 Hz ไม่ได้ค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, PWM, I2C",
+        "en": "Imports Pin, PWM audio, and I2C display.",
+        "th": "ดึงคำสั่งขา Pin, เสียง PWM และจอ I2C"
+      },
+      {
+        "c": "import ssd1306, time",
+        "en": "Imports OLED driver and timing.",
+        "th": "นำเข้าชุดคำสั่งจอ OLED และเวลา"
+      },
+      {
+        "c": "ir = Pin(16, Pin.IN); buz = PWM(Pin(15))",
+        "en": "IR coin detector on GP16 and chime buzzer on GP15.",
+        "th": "เซนเซอร์นับเหรียญที่ GP16 และลำโพงเสียงปิ๊งที่ GP15"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "128×32 piggy bank scoreboard.",
+        "th": "หน้าจอ OLED แสดงยอดเหรียญสะสม"
+      },
+      {
+        "c": "coins = 0",
+        "en": "Starts savings tally at 0 coins.",
+        "th": "เริ่มต้นนับยอดเหรียญที่ 0"
+      },
+      {
+        "c": "def show():",
+        "en": "Helper to refresh OLED tally screen.",
+        "th": "ฟังก์ชันอัปเดตตัวเลขบนหน้าจอ"
+      },
+      {
+        "c": "    oled.fill(0); oled.text(\"SMART PIGGY BANK\", 0, 2)",
+        "en": "Draws piggy bank header.",
+        "th": "เขียนหัวข้อกระปุกออมสินอัจฉริยะ"
+      },
+      {
+        "c": "    oled.text(\"COINS: \" + str(coins), 20, 18); oled.show()",
+        "en": "Displays big coin count!",
+        "th": "แสดงยอดเหรียญสะสมล่าสุด!"
+      },
+      {
+        "c": "show()",
+        "en": "Draws initial 0 screen on boot.",
+        "th": "แสดงหน้าจอเริ่มต้นทันทีที่เปิดเครื่อง"
+      },
+      {
+        "c": "while True:",
+        "en": "Watches coin slot non-stop!",
+        "th": "วนเฝ้าช่องหยอดเหรียญตลอดเวลา!"
+      },
+      {
+        "c": "    if ir.value() == {{1}}:",
+        "en": "Coin broke/reflected the IR beam!",
+        "th": "ตรวจพบเหรียญหยอดลงมาผ่านลำแสง!",
+        "cp": "cp1"
+      },
+      {
+        "c": "        coins += {{2}}; show()",
+        "en": "Adds 1 coin and updates OLED immediately!",
+        "th": "บวกเพิ่ม 1 เหรียญและอัปเดตหน้าจอทันที!",
+        "cp": "cp2"
+      },
+      {
+        "c": "        buz.freq(988); buz.duty_u16(26000); time.sleep_ms(70)",
+        "en": "First coin chime note (B5).",
+        "th": "ส่งเสียงโน้ตตัวแรก 988 Hz"
+      },
+      {
+        "c": "        buz.freq({{3}}); time.sleep_ms(160); buz.duty_u16(0)",
+        "en": "Second bright coin chime note (E6)!",
+        "th": "ต่อด้วยเสียงใสกังวาน 1319 Hz!",
+        "cp": "cp3"
+      },
+      {
+        "c": "        while ir.value() == 0: time.sleep_ms(10)",
+        "en": "Waits until the coin finishes falling past the sensor.",
+        "th": "รอจนเหรียญตกลงก้นกระปุกพ้นหน้าเซนเซอร์ก่อนนับเหรียญถัดไป"
+      }
+    ],
+    "states": {
+      "aTop": "WAITING FOR COIN",
+      "aScreen": "COINS: 17",
+      "aEn": "IR Slot Ready (GP16=1)",
+      "aTh": "รางว่าง • รอหยอดเหรียญออม",
+      "bTop": "COIN DROPPED!",
+      "bScreen": "COINS: 18  ♪ CHING!",
+      "bEn": "988→1319 Hz +1 Tally!",
+      "bTh": "เสียงปิ๊งป่อง • บวกยอดทันที!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Fast-falling coin missed? Guide the coin down a slightly angled cardboard ramp so it glides past the IR LED cleanly!",
+        "th": "ทำรางกระดาษเอียงรับใต้ช่องหยอดเล็กน้อย เพื่อให้เหรียญสไลด์ผ่านหน้าเซนเซอร์ในระยะชิดพอดีทุกเหรียญ"
+      },
+      {
+        "color": "rose",
+        "en": "2. Counts continuously without coins? Turn the brass potentiometer on Box #10 counter-clockwise slightly.",
+        "th": "ถ้าตัวเลขวิ่งเองโดยไม่ได้หยอดเหรียญ ให้หมุนสกรูทองเหลืองบน Box #10 ทวนเข็มนาฬิกาลดความไวลงนิดนึงค่ะ"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. 10-Baht Value Calculator — Display `\"TOTAL: \" + str(coins * 10) + \" THB\"` on OLED!",
+        "th": "คูณมูลค่าเหรียญ 10 บาท เพื่อโชว์ยอดเงินออมรวมเป็นหน่วยบาทบนจอ!"
+      },
+      {
+        "color": "green",
+        "en": "2. Rainbow Jackpot (<span class=\"hl-en\">Box #17 Ring</span>) — Spin a rainbow celebration every 10th coin!",
+        "th": "พ่วงวงแหวนไฟ <span class=\"hl-th\">Box #17</span> ให้หมุนไฟรุ้งฉลองทุกครั้งที่ออมครบทุก ๆ 10 เหรียญ!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Coin Size Sorter (<span class=\"hl-en\">PCB Ruler #22</span>) — Measure 1฿, 5฿, and 10฿ coin diameters to cut a multi-slot sorting ramp!",
+        "th": "ใช้ไม้บรรทัด <span class=\"hl-th\">Box #22</span> วัดขนาดเส้นผ่านศูนย์กลางเหรียญ 1, 5, 10 บาท ทำรางคัดแยกขนาดเหรียญ!"
+      }
+    ]
+  },
+  {
+    "id": "B-15",
+    "level": "Beginner",
+    "coverPill": "Visual Metronome",
+    "titleEn": "Musician's Visual & Click Metronome!",
+    "titleTh": "เครื่องเคาะจังหวะดนตรีเมโทรนอมปรับความเร็ว BPM!",
+    "theme": "metronome-fader",
+    "oledPreview": "TEMPO: 120 BPM",
+    "callout": "TICK-TOCK!",
+    "introEn": "Slide your <span class=\"hl-en\">10K Mixer Fader (#20)</span> to set any musical tempo (`60–200 BPM`) while a glowing pendulum bounces across your <span class=\"hl-en\">RGB Strip (#12)</span>!",
+    "introTh": "เลื่อน <span class=\"hl-th\">สไลเดอร์เฟดเดอร์ (#20)</span> ตั้งความเร็วจังหวะดนตรี (`60–200 BPM`) พร้อมดูลูกตุ้มแสงไฟวิ่งไป-กลับบน <span class=\"hl-th\">แถบไฟ RGB (#12)</span> และเสียงเคาะจังหวะคมชัด!",
+    "buddyEn": "\"In 4/4 music time, Beat 1 gets a high accent TICK (`1400 Hz` Gold) while Beats 2, 3, 4 get soft TOCKS (`850 Hz` Cyan)!\"",
+    "buddyTh": "\"ในจังหวะดนตรี 4/4 จังหวะห้องแรก (Beat 1) จะส่งเสียงเคาะสูงเน้นจังหวะ (`1400 Hz` สีทอง) ส่วนจังหวะ 2, 3, 4 จะเคาะเสียงนุ่ม (`850 Hz` สีฟ้า)!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">Beats-Per-Minute Math</span> — `delay_ms = 60000 // bpm` converts tempo to exact milliseconds.",
+        "th": "<span class=\"hl-th\">สูตรแปลง BPM เป็นมิลลิวินาที</span> หาร 60,000 ms ใน 1 นาทีด้วยความเร็วจังหวะ"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">4/4 Downbeat Accent</span> — Highlights `beat == 0` with gold light &amp; higher pitch.",
+        "th": "<span class=\"hl-th\">การเน้นจังหวะตกห้องที่ 1</span> แยกเสียงและสีของจังหวะแรกให้ซ้อมดนตรีตามได้แม่นยำ"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Pendulum Bounce Array</span> — Steps pixel across the strip in sync with the click.",
+        "th": "<span class=\"hl-th\">ลูกตุ้มแสงไป-กลับ</span> ขยับดวงไฟบนแถบ RGB จำลองเข็มเมโทรนอมจริง"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b20",
+      "b12",
+      "b05"
+    ],
+    "concept": {
+      "inLabel": "Slide Fader #20",
+      "inSub": "60 – 200 BPM",
+      "mcuLabel": "60000 // bpm",
+      "mcuSub": "คำนวณคาบจังหวะ",
+      "outLabel": "Strip + Click",
+      "outSub": "ลูกตุ้มไฟ + เสียงเคาะ",
+      "formula": "120 BPM = 60000 // 120 = 500 ms per beat"
+    },
+    "conceptEn": "Slide left for slow ballad practice (`60 BPM` = 1 beat/sec) or right for fast rock/allegro (`180+ BPM`)!",
+    "conceptTh": "เลื่อนซ้ายสำหรับซ้อมเพลงช้า (`60 BPM` = 1 ครั้งต่อวินาที) หรือดันไปทางขวาสำหรับจังหวะเพลงเร็วคึกคัก (`180+ BPM`)!",
+    "gogglesEn": "Use this real metronome on your desk whenever practicing guitar, piano, drums, or clapping rhythms!",
+    "gogglesTh": "วางใช้งานจริงบนโต๊ะตอนซ้อมกีตาร์ เปียโน หรือฝึกปรบมือเข้าจังหวะดนตรีได้เลย!",
+    "sim": {
+      "labelEn": "Slide Metronome Tempo Fader (60 – 200 BPM):",
+      "labelTh": "ลองเลื่อนสไลเดอร์ปรับความเร็วเมโทรนอม (60 – 200 BPM):",
+      "min": 60,
+      "max": 200,
+      "init": 120,
+      "unit": "BPM",
+      "cut": 130,
+      "op": ">=",
+      "btnA": "🎸 Fast Allegro (168 BPM)",
+      "valA": 168,
+      "btnB": "🎻 Calm Largo (72 BPM)",
+      "valB": 72,
+      "alertTxt": "ALLEGRO FAST TEMPO (>= 130 BPM)! Rapid Pendulum!",
+      "safeTxt": "Moderate / Slow Practice Tempo (< 130 BPM)"
+    },
+    "hookupModules": [
+      {
+        "name": "FADER #20",
+        "pin": "OUT → GP26",
+        "picoPin": "GP26",
+        "color": "#be123c"
+      },
+      {
+        "name": "RGB STRIP #12",
+        "pin": "DIN → GP28",
+        "picoPin": "GP28",
+        "color": "#9333ea"
+      },
+      {
+        "name": "BUZZER #05",
+        "pin": "S → GP15",
+        "picoPin": "GP15",
+        "color": "#16a34a"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-red",
+        "txt": "● SLIDE FADER (#20): VCC → <span class=\"pin-hl\">3V3</span> | GND → GND | OUT → <span class=\"pin-hl\">GP26 (ADC0)</span>"
+      },
+      {
+        "cls": "wire-purple",
+        "txt": "● RGB STRIP (#12): 5V → <span class=\"pin-hl\">VBUS</span> | GND → GND | DIN → <span class=\"pin-hl\">GP28</span>"
+      },
+      {
+        "cls": "wire-green",
+        "txt": "● BUZZER (#05): S → <span class=\"pin-hl\">GP15</span> | – → Blue GND Rail"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • Ms Per Minute",
+        "qEn": "How many milliseconds are in 1 minute (`... // bpm`)?",
+        "qTh": "เวลา 1 นาที (60 วินาที) คิดเป็นกี่มิลลิวินาที สำหรับเป็นตัวตั้งหารด้วย `bpm`?",
+        "opts": [
+          {
+            "v": "60000",
+            "lbl": "60000",
+            "ok": true,
+            "en": "Exact! 60 seconds × 1000 ms = 60,000 ms per minute!",
+            "th": "ถูกต้องค่ะ! 60 วินาที × 1,000 = 60,000 มิลลิวินาที"
+          },
+          {
+            "v": "60",
+            "lbl": "60",
+            "ok": false,
+            "en": "60 is seconds, not milliseconds!",
+            "th": "60 เป็นหน่วยวินาที ต้องคูณพันเป็นมิลลิวินาทีค่ะ"
+          },
+          {
+            "v": "100",
+            "lbl": "100",
+            "ok": false,
+            "en": "100 ms is only 0.1 second!",
+            "th": "100 ms คือแค่ 0.1 วินาทีค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • 4/4 Time Bar",
+        "qEn": "Count `beat` through a 4-beat measure (`0, 1, 2, 3, 0...`) using `(beat + 1) % ...`:",
+        "qTh": "นับจังหวะห้องเพลง 4 จังหวะ (`0, 1, 2, 3` แล้ววนกลับ `0`) ต้องหารเอาเศษด้วยเลขใด?",
+        "opts": [
+          {
+            "v": "4",
+            "lbl": "% 4",
+            "ok": true,
+            "en": "Spot on! 1-2-3-4, 1-2-3-4 in classic 4/4 time!",
+            "th": "แม่นเป๊ะค่ะ! วนจังหวะ 1-2-3-4 ตามห้องเพลงมาตรฐาน"
+          },
+          {
+            "v": "1",
+            "lbl": "% 1",
+            "ok": false,
+            "en": "% 1 stays on Beat 0 forever!",
+            "th": "% 1 จะติดอยู่จังหวะแรกตลอดค่ะ"
+          },
+          {
+            "v": "60",
+            "lbl": "% 60",
+            "ok": false,
+            "en": "A 60-beat measure would rarely accent Beat 1!",
+            "th": "60 จังหวะต่อห้องยาวเกินไปค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Crisp Click Off",
+        "qEn": "After a short 20 ms tick sound, set `buz.duty_u16(...)` to silence for the rest of the beat:",
+        "qTh": "หลังส่งเสียงเคาะสั้น 20 ms แล้ว ต้องสั่งปิดเสียงลำโพงด้วยค่าใด?",
+        "opts": [
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": true,
+            "en": "Yes! Turning PWM off after 20 ms makes a crisp wooden-block tick!",
+            "th": "ถูกต้องค่ะ! ปิดเป็น 0 ทันทีจะได้เสียงเคาะคมกระชับเหมือนเมโทรนอมไม้"
+          },
+          {
+            "v": "30000",
+            "lbl": "30000",
+            "ok": false,
+            "en": "30000 would drone continuously instead of ticking!",
+            "th": "30000 เสียงจะดังยาวค้างไม่เป็นเสียงเคาะค่ะ"
+          },
+          {
+            "v": "65535",
+            "lbl": "65535",
+            "ok": false,
+            "en": "Use 0 to stop vibration!",
+            "th": "ต้องใส่ 0 เพื่อหยุดสั่นลำโพงค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, ADC, PWM",
+        "en": "Imports Pin, ADC fader, and PWM clicker.",
+        "th": "ดึงคำสั่งขา Pin, ตัวอ่านเฟดเดอร์ ADC และเสียง PWM"
+      },
+      {
+        "c": "import neopixel, time",
+        "en": "Imports RGB strip driver and timing.",
+        "th": "นำเข้าชุดคำสั่งแถบไฟ RGB และเวลา"
+      },
+      {
+        "c": "fader = ADC(26); buz = PWM(Pin(15))",
+        "en": "Tempo fader on GP26 and click buzzer on GP15.",
+        "th": "สไลเดอร์ความเร็วที่ GP26 และลำโพงเคาะจังหวะที่ GP15"
+      },
+      {
+        "c": "strip = neopixel.NeoPixel(Pin(28), 8)",
+        "en": "8-pixel pendulum light bar on GP28.",
+        "th": "แถบไฟลูกตุ้ม 8 ดวงที่ขา GP28"
+      },
+      {
+        "c": "beat = 0; pos = 0; d = 1",
+        "en": "Tracks 4/4 beat count and bouncing pixel index.",
+        "th": "ตัวแปรนับจังหวะห้องเพลงและตำแหน่งไฟลูกตุ้ม"
+      },
+      {
+        "c": "while True:",
+        "en": "Main metronome loop!",
+        "th": "ลูปเคาะจังหวะดนตรีต่อเนื่อง!"
+      },
+      {
+        "c": "    bpm = 60 + (fader.read_u16() * 140) // 65536",
+        "en": "Maps fader smoothly onto 60..200 BPM.",
+        "th": "แปลงตำแหน่งสไลเดอร์เป็นความเร็ว 60 ถึง 200 BPM"
+      },
+      {
+        "c": "    wait = ({{1}} // bpm) - 20",
+        "en": "Computes exact millisecond rest after 20 ms click!",
+        "th": "คำนวณเวลาพักระหว่างจังหวะจากค่า 60,000 ms ต่อนาที!",
+        "cp": "cp1"
+      },
+      {
+        "c": "    strip.fill((0, 0, 0))",
+        "en": "Clears previous pendulum pixel.",
+        "th": "ล้างดวงไฟจังหวะก่อนหน้า"
+      },
+      {
+        "c": "    strip[pos] = (90, 55, 0) if beat == 0 else (0, 65, 85); strip.write()",
+        "en": "Gold flash on Downbeat 1, Cyan on Beats 2–4!",
+        "th": "สว่างสีทองในจังหวะตกห้องแรก และสีฟ้าในจังหวะ 2–4!"
+      },
+      {
+        "c": "    buz.freq(1450 if beat == 0 else 850); buz.duty_u16(24000)",
+        "en": "High accent TICK on Beat 1, woodblock TOCK on 2–4.",
+        "th": "เสียงเคาะสูงเน้นจังหวะที่ 1 และเสียงเคาะทุ้มจังหวะ 2–4"
+      },
+      {
+        "c": "    time.sleep_ms(20); buz.duty_u16({{3}}); time.sleep_ms(wait)",
+        "en": "Crisp 20 ms tick followed by exact tempo pause!",
+        "th": "เคาะสั้น 20 ms แล้วพักตามความเร็ว BPM เป๊ะ!",
+        "cp": "cp3"
+      },
+      {
+        "c": "    beat = (beat + 1) % {{2}}",
+        "en": "Cycles 0, 1, 2, 3 in 4/4 time!",
+        "th": "วนนับจังหวะห้องเพลง 4/4!",
+        "cp": "cp2"
+      },
+      {
+        "c": "    pos += d; d = -d if (pos >= 7 or pos <= 0) else d",
+        "en": "Bounces the glowing pixel smoothly end-to-end!",
+        "th": "สะท้อนดวงไฟวิ่งไป-กลับซ้ายขวาเหมือนลูกตุ้มจริง!"
+      }
+    ],
+    "states": {
+      "aTop": "BEAT 1 (DOWNBEAT!)",
+      "aScreen": "1450 Hz • GOLD PIXEL",
+      "aEn": "Accented Bar Start",
+      "aTh": "จังหวะที่ 1 • เสียงสูง+ไฟทอง",
+      "bTop": "BEATS 2, 3, 4",
+      "bScreen": "850 Hz • CYAN BOUNCE",
+      "bEn": "Steady Rhythm Pulse",
+      "bTh": "จังหวะ 2–4 • ลูกตุ้มไฟสีฟ้า"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Want 3/4 Waltz time (`1-2-3, 1-2-3`)? Change `% 4` to `% 3`!",
+        "th": "ถ้าซ้อมเพลงจังหวะวอลทซ์ 3/4 ให้เปลี่ยนเลข `% 4` เป็น `% 3` ได้เลยค่ะ"
+      },
+      {
+        "color": "rose",
+        "en": "2. Fader reads backwards? Swap the outer `3V3` and `GND` pins on Box #20.",
+        "th": "ถ้าดันขวาแล้วช้าลง ให้สลับสายไฟขาริม `3V3` กับ `GND` ของสไลเดอร์ค่ะ"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Live BPM Screen (<span class=\"hl-en\">Box #11 OLED</span>) — Show exact BPM &amp; Italian tempo name (`Andante`, `Allegro`)!",
+        "th": "ต่อจอ <span class=\"hl-th\">OLED Box #11</span> แสดงตัวเลข BPM และชื่อจังหวะดนตรีสากล!"
+      },
+      {
+        "color": "green",
+        "en": "2. Tap-Tempo Button (<span class=\"hl-en\">Box #18</span>) — Tap a song's beat twice on the Arcade Button to measure its BPM!",
+        "th": "ต่อปุ่มอาเขต <span class=\"hl-th\">Box #18</span> กดเคาะตามเพลงที่ฟัง 2 ครั้งเพื่อคำนวณค่า BPM อัตโนมัติ!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Mute Practice Mode (<span class=\"hl-en\">Box #03</span>) — Toggle visual-only flash mode for late-night practice!",
+        "th": "เพิ่มปุ่มปิดเสียงเหลือแต่ไฟลูกตุ้มสำหรับซ้อมดนตรีช่วงดึก!"
+      }
+    ]
+  },
+  {
+    "id": "B-16",
+    "level": "Beginner",
+    "coverPill": "Tilt Bubble Level",
+    "titleEn": "Digital Tilt Bubble Level & Angle Alarm!",
+    "titleTh": "เครื่องวัดระดับน้ำดิจิทัลตรวจพื้นโต๊ะเอียงพร้อมลูกน้ำบนจอ!",
+    "theme": "spirit-level",
+    "oledPreview": "[   ( O )   ] LEVEL",
+    "callout": "LEVEL!",
+    "introEn": "Combine your <span class=\"hl-en\">KY-020 Tilt Switch (#09)</span> with <span class=\"hl-en\">OLED (#11)</span> and <span class=\"hl-en\">RGB Ring (#17)</span> to build a digital carpenter's bubble level!",
+    "introTh": "จับคู่ <span class=\"hl-th\">เซนเซอร์ตรวจจับการเอียง (#09)</span> เข้ากับหน้าจอ <span class=\"hl-th\">OLED (#11)</span> และ <span class=\"hl-th\">วงแหวนไฟ (#17)</span> สร้างเครื่องวัดระดับน้ำดิจิทัลพร้อมกราฟิกลูกน้ำเลื่อนไปมา!",
+    "buddyEn": "\"Inside KY-020 is a rolling conductive ball! Filtering 8 quick samples gives us a smooth tilt percentage so the bubble glides across the OLED!\"",
+    "buddyTh": "\"ข้างในโมดูล KY-020 มีลูกกลิ้งโลหะนำไฟฟ้า! เมื่อเราสุ่มอ่านค่า 8 ครั้งติดกันเพื่อหาค่าเฉลี่ย ลูกน้ำจำลองบนจอ OLED จะเลื่อนไหลอย่างนุ่มนวล!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">Contact Duty Averaging</span> — Sums 8 rapid reads (`0..8`) to smooth vibration.",
+        "th": "<span class=\"hl-th\">การหาค่าเฉลี่ยลดสัญญาณสั่น</span> อ่านค่า 8 ครั้งรวดเพื่อกรองจังหวะลูกกลิ้งสั่น"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">Graphical UI Rendering</span> — Draws outer tube `rect` and sliding `(O)` bubble!",
+        "th": "<span class=\"hl-th\">การวาดกราฟิกเครื่องมือช่าง</span> วาดกรอบหลอดแก้วและลูกน้ำเคลื่อนที่บนหน้าจอ"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Visual Alignment Halo</span> — Emerald Green when flat, Warning Amber when tilted!",
+        "th": "<span class=\"hl-th\">วงแหวนไฟบอกความได้ระดับ</span> สีเขียวเมื่อวางราบได้ระนาบ และสีส้มเมื่อเอียง!"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b09",
+      "b11",
+      "b17"
+    ],
+    "concept": {
+      "inLabel": "Tilt #09 (GP22)",
+      "inSub": "อ่านค่าเฉลี่ย 8 จุด",
+      "mcuLabel": "bubble_x",
+      "mcuSub": "คำนวณพิกัดลูกน้ำ",
+      "outLabel": "OLED + Halo",
+      "outSub": "ลูกน้ำกลาง = สีเขียว!",
+      "formula": "score = sum(tilt.value() for _ in range(8))"
+    },
+    "conceptEn": "Lay your breadboard flat on a desk or bookshelf—when level, the `(O)` bubble sits dead-center inside the brackets and all 12 LEDs glow green!",
+    "conceptTh": "วางบอร์ดราบบนโต๊ะหรือชั้นวางหนังสือ เมื่อได้ระดับระนาบ ลูกน้ำ `(O)` จะลอยอยู่กึ่งกลางกรอบพอดีพร้อมไฟวงแหวนสีเขียวสด!",
+    "gogglesEn": "Bend KY-020's pins slightly on the breadboard so the blue sensor cylinder rests right at its balance point when your desk is flat!",
+    "gogglesTh": "ปรับมุมวางตัวกระบอกสีฟ้าของโมดูล #09 ให้พอดีกับจุดสมดุลตอนวางบอร์ดราบบนโต๊ะ จะตรวจจับการเอียงเพียงเล็กน้อยได้ไวมาก!",
+    "sim": {
+      "labelEn": "Tilt Breadboard Left vs Flat Level (0 – 8):",
+      "labelTh": "ลองจำลองการเอียงบอร์ดดูตำแหน่งลูกน้ำและสีไฟ (0=ได้ระดับ, 8=เอียง):",
+      "min": 0,
+      "max": 8,
+      "init": 0,
+      "unit": "Tilt",
+      "cut": 3,
+      "op": ">=",
+      "btnA": "📐 Tilted Shelf! (7)",
+      "valA": 7,
+      "btnB": "✅ Perfectly Flat (0)",
+      "valB": 0,
+      "alertTxt": "TILT DETECTED! Bubble Off-Center + Amber Halo!",
+      "safeTxt": "DEAD LEVEL! [   (O)   ] Centered + Emerald Halo!"
+    },
+    "hookupModules": [
+      {
+        "name": "TILT #09",
+        "pin": "S → GP22",
+        "picoPin": "GP22",
+        "color": "#f59e0b"
+      },
+      {
+        "name": "OLED #11",
+        "pin": "I2C → GP0/1",
+        "picoPin": "GP0/GP1",
+        "color": "#0284c7"
+      },
+      {
+        "name": "RGB RING #17",
+        "pin": "DI → GP28",
+        "picoPin": "GP28",
+        "color": "#10b981"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-amber",
+        "txt": "● TILT MODULE (#09): S → <span class=\"pin-hl\">GP22</span> | Middle (+) → <span class=\"pin-hl\">3V3</span> | – → GND"
+      },
+      {
+        "cls": "wire-line",
+        "txt": "● OLED (#11): VCC → <span class=\"pin-hl\">3V3</span> | GND → GND | SDA → <span class=\"pin-hl\">GP0</span> | SCL → <span class=\"pin-hl\">GP1</span>"
+      },
+      {
+        "cls": "wire-green",
+        "txt": "● RGB RING (#17): 5V → <span class=\"pin-hl\">VBUS</span> | GND → GND | DI → <span class=\"pin-hl\">GP28</span>"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • 8-Sample Filter",
+        "qEn": "Average 8 rapid tilt samples using `range(...)` to filter out rolling-ball bounce:",
+        "qTh": "เก็บค่าตัวอย่าง 8 ครั้งติดกันเพื่อกรองสัญญาณสั่นของลูกกลิ้ง ต้องใส่ตัวเลขใดใน `range(...)`?",
+        "opts": [
+          {
+            "v": "8",
+            "lbl": "8",
+            "ok": true,
+            "en": "Yes! Summing 8 samples produces a smooth 0..8 tilt score!",
+            "th": "ถูกต้องค่ะ! รวมผลลัพธ์ 8 ครั้งทำให้กราฟิกลูกน้ำนิ่งไม่กระพริบรัว"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "range(0) never reads the sensor at all!",
+            "th": "range(0) จะไม่อ่านค่าเซนเซอร์เลยค่ะ"
+          },
+          {
+            "v": "-4",
+            "lbl": "-4",
+            "ok": false,
+            "en": "range(-4) runs 0 times!",
+            "th": "ใส่ค่าติดลบไม่ได้ค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Center X Pixel",
+        "qEn": "On our `128`-px wide OLED, `x = 52` centers the 3-character `\"(O)\"` bubble when `s == 0`. Pick `52`:",
+        "qTh": "เมื่อวางราบ (`s == 0`) ให้วาดลูกน้ำ `\"(O)\"` ตรงกึ่งกลางหน้าจอที่พิกัดแนวนอน `x = 52`:",
+        "opts": [
+          {
+            "v": "52",
+            "lbl": "52",
+            "ok": true,
+            "en": "Dead-center! 52 + (3 chars × 8 px)/2 = pixel 64 (exact middle of 128)!",
+            "th": "คำนวณกึ่งกลางจอเป๊ะค่ะ! 52 + ครึ่งหนึ่งของความกว้างตัวอักษร = พิกัด 64 กลางจอพอดี"
+          },
+          {
+            "v": "127",
+            "lbl": "127",
+            "ok": false,
+            "en": "127 draws off the far-right edge!",
+            "th": "127 จะชิดตกขอบขวาสุดเลยค่ะ"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "0 pins the bubble to the left wall even when flat!",
+            "th": "0 จะติดขอบซ้ายสุดไม่ยอมอยู่ตรงกลางค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Level Green",
+        "qEn": "When flat (`s < 3`), fill the Halo Ring bright <span class=\"hl-en\">Emerald Green</span> `(0, 75, 20)`:",
+        "qTh": "เมื่อบอร์ดวางราบได้ระดับ (`s < 3`) ให้เปิดไฟวงแหวนเป็นสีเขียวมรกตด้วยค่าใด?",
+        "opts": [
+          {
+            "v": "(0, 75, 20)",
+            "lbl": "(0, 75, 20)",
+            "ok": true,
+            "en": "Awesome! Crisp green confirms your surface is level!",
+            "th": "เยี่ยมเลยค่ะ! ไฟสีเขียวบอกว่าพื้นโต๊ะได้ระดับเรียบร้อย"
+          },
+          {
+            "v": "(90, 0, 0)",
+            "lbl": "(90, 0, 0)",
+            "ok": false,
+            "en": "(90,0,0) is alarm red!",
+            "th": "(90,0,0) เป็นสีแดงเตือนภัยค่ะ"
+          },
+          {
+            "v": "(0, 0, 0)",
+            "lbl": "(0, 0, 0)",
+            "ok": false,
+            "en": "(0,0,0) turns all LEDs off!",
+            "th": "(0,0,0) คือปิดไฟมืดหมดค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, I2C",
+        "en": "Imports Pin and I2C display bus.",
+        "th": "ดึงคำสั่งขา Pin และจอ I2C"
+      },
+      {
+        "c": "import ssd1306, neopixel, time",
+        "en": "Imports OLED, 12-LED Halo, and delays.",
+        "th": "นำเข้าชุดคำสั่งจอ วงแหวนไฟ และเวลา"
+      },
+      {
+        "c": "tilt = Pin(22, Pin.IN, Pin.PULL_UP)",
+        "en": "KY-020 tilt switch on GP22.",
+        "th": "เซนเซอร์วัดความเอียงที่ขา GP22"
+      },
+      {
+        "c": "np = neopixel.NeoPixel(Pin(28), 12)",
+        "en": "12-LED Halo indicator on GP28.",
+        "th": "วงแหวนไฟบอกระดับ 12 ดวงที่ GP28"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "128×32 OLED spirit-level tube.",
+        "th": "หน้าจอ OLED แสดงหลอดลูกน้ำดิจิทัล"
+      },
+      {
+        "c": "base = tilt.value()",
+        "en": "Calibrates flat desk resting state on power-up!",
+        "th": "จำสถานะระนาบเริ่มต้นตอนวางบนโต๊ะครั้งแรก!"
+      },
+      {
+        "c": "while True:",
+        "en": "Continuous level-checking loop!",
+        "th": "ลูปตรวจเช็กระนาบต่อเนื่อง!"
+      },
+      {
+        "c": "    s = 0",
+        "en": "Resets 8-sample tilt counter.",
+        "th": "รีเซ็ตตัวแปรนับค่าเอียง"
+      },
+      {
+        "c": "    for _ in range({{1}}):",
+        "en": "Takes 8 quick readings 5 ms apart.",
+        "th": "สุ่มอ่านค่า 8 ครั้งห่างกันครั้งละ 5 ms",
+        "cp": "cp1"
+      },
+      {
+        "c": "        if tilt.value() != base: s += 1",
+        "en": "Counts how many samples shifted from flat baseline.",
+        "th": "นับจำนวนครั้งที่ลูกกลิ้งขยับออกจากจุดสมดุล"
+      },
+      {
+        "c": "        time.sleep_ms(5)",
+        "en": "5 ms sample spacing.",
+        "th": "เว้นจังหวะอ่าน 5 มิลลิวินาที"
+      },
+      {
+        "c": "    bx = {{2}} + s * 5",
+        "en": "Slides bubble right from center (52) when tilted!",
+        "th": "คำนวณเลื่อนตำแหน่งลูกน้ำออกจากจุดกึ่งกลาง (52) เมื่อเอียง!",
+        "cp": "cp2"
+      },
+      {
+        "c": "    np.fill({{3}} if s < 3 else (90, 45, 0)); np.write()",
+        "en": "Emerald Green when flat, Amber when tilted!",
+        "th": "สว่างสีเขียวเมื่อได้ระนาบ และสีส้มเมื่อบอร์ดเอียง!",
+        "cp": "cp3"
+      },
+      {
+        "c": "    oled.fill(0); oled.text(\"SPIRIT LEVEL\", 16, 0)",
+        "en": "Draws tool header.",
+        "th": "เขียนชื่อเครื่องวัดระดับน้ำ"
+      },
+      {
+        "c": "    oled.rect(8, 14, 112, 16, 1); oled.text(\"(O)\", bx, 18); oled.show()",
+        "en": "Draws outer glass tube and live '(O)' bubble!",
+        "th": "วาดกรอบหลอดแก้วและลูกน้ำ '(O)' เคลื่อนที่สด!"
+      }
+    ],
+    "states": {
+      "aTop": "FLAT DESK (s = 0)",
+      "aScreen": "[     (O)     ] LEVEL",
+      "aEn": "Centered • Green Ring",
+      "aTh": "ลูกน้ำอยู่กลาง • ไฟสีเขียว",
+      "bTop": "TILTED BOARD (s = 8)",
+      "bScreen": "[         (O) ] TILT!",
+      "a2": "",
+      "bEn": "Bubble Shifts • Amber!",
+      "bTh": "ลูกน้ำไหลชิดขอบ • ไฟสีส้ม!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Make sure the board sits flat on your desk when you press Run so `base = tilt.value()` calibrates flat!",
+        "th": "วางบอร์ดให้ราบบนโต๊ะก่อนกดรันโค้ด เพื่อให้บรรทัด `base` จำค่าระนาบเริ่มต้นได้ถูกต้องนะคะ"
+      },
+      {
+        "color": "rose",
+        "en": "2. Tilt along the cylinder's lengthwise axis—ball switches roll along the tube!",
+        "th": "เอียงตามแนวยาวของกระบอกสีฟ้านะคะ เพราะลูกกลิ้งโลหะข้างในจะกลิ้งตามแนวท่อค่ะ"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Audible Level Beep (<span class=\"hl-en\">Box #05</span>) — Play a steady tone when level so you can hang picture frames without looking!",
+        "th": "เพิ่มเสียงเตือนจาก <span class=\"hl-th\">Box #05</span> เมื่อได้ระดับ ช่วยตอนติดกรอบรูปบนผนังได้โดยไม่ต้องก้มมองจอ!"
+      },
+      {
+        "color": "green",
+        "en": "2. Re-Zero Calibration Button (<span class=\"hl-en\">Box #03</span>) — Tap a button to reset `base = tilt.value()` on any slope!",
+        "th": "เพิ่มปุ่มกดตั้งศูนย์ (`Tare / Zero`) ใหม่ได้ทันทีเหมือนเครื่องวัดมุมดิจิทัล!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Earthquake / Bump Counter — Count how many times your desk gets bumped during study time!",
+        "th": "เพิ่มตัวนับจำนวนครั้งที่โต๊ะสั่นสะเทือนโชว์บนหน้าจอ!"
+      }
+    ]
+  },
+  {
+    "id": "B-17",
+    "level": "Beginner",
+    "coverPill": "Smart Crosswalk",
+    "titleEn": "Smart Pedestrian Crosswalk & Countdown!",
+    "titleTh": "สัญญาณไฟจราจรทางม้าลายอัจฉริยะพร้อมเวลานับถอยหลัง!",
+    "theme": "traffic-crosswalk",
+    "oledPreview": "WALK NOW! [ 07 ]",
+    "callout": "WALK 07s!",
+    "introEn": "Press the glowing <span class=\"hl-en\">Arcade Crosswalk Button (#18)</span> to transition traffic lights on your <span class=\"hl-en\">RGB Strip (#12)</span> from Green → Amber → Red and run an accessible <span class=\"hl-en\">WALK countdown</span> on OLED!",
+    "introTh": "กด <span class=\"hl-th\">ปุ่มคนข้ามถนนอาเขต (#18)</span> เพื่อสั่งไฟจราจรบน <span class=\"hl-th\">แถบไฟ RGB (#12)</span> เปลี่ยนจาก เขียว → เหลือง → แดงหยุดรถ พร้อมตัวเลขนับถอยหลังคนเดินข้ามและเสียงติ๊ดนำทางบนจอ OLED!",
+    "buddyEn": "\"Modern city crosswalks use a State Sequence AND audible beeps so visually impaired pedestrians know when it is safe to cross!\"",
+    "buddyTh": "\"ไฟทางม้าลายในเมืองยุคใหม่มีทั้งลำดับสถานะไฟและเสียงสัญญาณจังหวะ เพื่อช่วยให้ผู้พิการทางสายตาเดินข้ามถนนได้อย่างปลอดภัยด้วย!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">Traffic State Machine</span> — Steps cleanly `CAR_GREEN` → `CAR_AMBER` → `CAR_RED_WALK`.",
+        "th": "<span class=\"hl-th\">ลำดับสถานะไฟจราจร</span> เปลี่ยนไฟเขียว เหลือง แดง ตามหลักวิศวกรรมจราจรจริง"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">Countdown Loop</span> — `range(9, 0, -1)` counts `9..1` seconds on OLED.",
+        "th": "<span class=\"hl-th\">ลูปนับถอยหลัง</span> ใช้ก้าวติดลบ `-1` นับเวลาข้ามถนนจาก 9 ลงมาถึง 1 วินาที"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Accessible Audio Cues</span> — Beeps faster during the final 3 flashing seconds!",
+        "th": "<span class=\"hl-th\">การออกแบบเพื่อทุกคน (Universal Design)</span> เร่งจังหวะเสียงเตือนในช่วง 3 วินาทีสุดท้าย!"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b18",
+      "b12",
+      "b11",
+      "b05"
+    ],
+    "concept": {
+      "inLabel": "Walk Button #18",
+      "inSub": "กดขอข้ามถนน",
+      "mcuLabel": "G → Y → R + 9..1",
+      "mcuSub": "ลำดับไฟ + นับเวลา",
+      "outLabel": "Strip + OLED + Beep",
+      "outSub": "ไฟแดงหยุดรถ + WALK!",
+      "formula": "for sec in range(9, 0, -1): show(sec)"
+    },
+    "conceptEn": "Pixels `0..1` = Red lamp, Pixels `3..4` = Amber lamp, Pixels `6..7` = Green lamp on your WS2812B RGB Strip (#12)—zero loose 5mm LEDs needed!",
+    "conceptTh": "แบ่งโซนหลอดบนแถบไฟ RGB (#12) เป็นโคมไฟจราจร 3 ดวงคมชัด: ดวง `0..1` สีแดง, ดวง `3..4` สีเหลืองอำพัน และดวง `6..7` สีเขียว สว่างสวยในเส้นเดียว!",
+    "gogglesEn": "Stand your RGB Strip vertically against a folded cardboard traffic pole for an authentic street-corner look!",
+    "gogglesTh": "ติดแถบไฟ RGB ตั้งขึ้นในแนวตั้งบนเสากระดาษแข็ง โดยให้ดวงสีแดงอยู่บน สีเหลืองอยู่กลาง และสีเขียวอยู่ล่างเหมือนเสาไฟจราจรจริง!",
+    "sim": {
+      "labelEn": "Simulate Crosswalk Countdown Timer (0 – 9 sec):",
+      "labelTh": "ลองเลื่อนดูช่วงเวลานับถอยหลังคนเดินข้ามทางม้าลาย (0 – 9 วินาที):",
+      "min": 0,
+      "max": 9,
+      "init": 7,
+      "unit": "sec",
+      "cut": 1,
+      "op": ">=",
+      "btnA": "🚶 Press Walk (9s Countdown)",
+      "valA": 9,
+      "btnB": "🚗 Cars Green (0s Idle)",
+      "valB": 0,
+      "alertTxt": "CARS STOPPED (RED)! Pedestrian WALK Active + Audio Ticks!",
+      "safeTxt": "CARS GREEN • Press Arcade Button to Request Crossing"
+    },
+    "hookupModules": [
+      {
+        "name": "WALK BTN #18",
+        "pin": "SW → GP14",
+        "picoPin": "GP14",
+        "color": "#f43f5e"
+      },
+      {
+        "name": "TRAFFIC #12",
+        "pin": "DIN → GP28",
+        "picoPin": "GP28",
+        "color": "#22c55e"
+      },
+      {
+        "name": "OLED + BUZ",
+        "pin": "GP0/1 & GP15",
+        "picoPin": "GP0/1/15",
+        "color": "#0284c7"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-red",
+        "txt": "● CROSSWALK BUTTON (#18): Switch Pin 1 → <span class=\"pin-hl\">GP14</span> | Switch Pin 2 → Blue GND Rail"
+      },
+      {
+        "cls": "wire-green",
+        "txt": "● TRAFFIC STRIP (#12) &amp; BUZZER (#05): Strip DIN → <span class=\"pin-hl\">GP28</span> (5V/GND) | Buzzer S → <span class=\"pin-hl\">GP15</span>"
+      },
+      {
+        "cls": "wire-line",
+        "txt": "● OLED SIGN (#11): VCC → <span class=\"pin-hl\">3V3</span> | GND → GND | SDA → <span class=\"pin-hl\">GP0</span> | SCL → <span class=\"pin-hl\">GP1</span>"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • Amber Caution",
+        "qEn": "Before turning Red, show <span class=\"hl-en\">Amber Yellow</span> `(90, 55, 0)` for `2000` ms (2 seconds) so cars slow down safely!",
+        "qTh": "ก่อนเปลี่ยนเป็นไฟแดง ต้องเปิดไฟเหลืองเตือนนานกี่มิลลิวินาที (2 วินาที) เพื่อให้รถชะลอหยุดอย่างปลอดภัย?",
+        "opts": [
+          {
+            "v": "2000",
+            "lbl": "2000",
+            "ok": true,
+            "en": "Road safety first! 2000 ms (2.0s) gives drivers a clear yellow warning.",
+            "th": "ปลอดภัยตามหลักจราจรค่ะ! 2,000 ms = 2 วินาทีสำหรับไฟเหลืองชะลอรถ"
+          },
+          {
+            "v": "1",
+            "lbl": "1",
+            "ok": false,
+            "en": "1 ms is invisible to human eyes!",
+            "th": "1 ms เร็วจนตามองไม่ทันเห็นไฟเหลืองเลยค่ะ"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "Skipping yellow causes sudden stops!",
+            "th": "ข้ามไฟเหลืองไม่ได้นะคะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Countdown Step",
+        "qEn": "Count backwards `9, 8, 7 ... 1` in Python using `range(9, 0, ...)`:",
+        "qTh": "การนับถอยหลังจาก `9` ลงมาถึง `1` ในคำสั่ง `range(9, 0, ...)` ต้องกำหนดค่าก้าวเป็นเท่าใด?",
+        "opts": [
+          {
+            "v": "-1",
+            "lbl": "-1",
+            "ok": true,
+            "en": "Exact! A step of -1 counts downward 9, 8, 7, 6, 5, 4, 3, 2, 1!",
+            "th": "แม่นมากค่ะ! ก้าวทีละ -1 จะนับถอยหลังจาก 9 ลงมาจบที่ 1 พอดี"
+          },
+          {
+            "v": "1",
+            "lbl": "1",
+            "ok": false,
+            "en": "range(9, 0, 1) produces an empty sequence!",
+            "th": "ก้าว +1 จาก 9 ไป 0 ลูปจะไม่ทำงานเลยค่ะ"
+          },
+          {
+            "v": "9",
+            "lbl": "9",
+            "ok": false,
+            "en": "Step +9 goes upward, not backward!",
+            "th": "+9 นับถอยหลังไม่ได้ค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Hurry Warning",
+        "qEn": "Play a higher-pitched urgent beep when remaining seconds `s <= 3`!",
+        "qTh": "เปลี่ยนเสียงสัญญาณเตือนให้ถี่และสูงขึ้นเมื่อเวลานับถอยหลังเหลือ `<= 3` วินาทีสุดท้าย:",
+        "opts": [
+          {
+            "v": "<= 3",
+            "lbl": "<= 3",
+            "ok": true,
+            "en": "Smart UX! Alerts pedestrians that the green car light is about to return!",
+            "th": "ออกแบบได้เหมือนทางม้าลายจริงเลยค่ะ! เตือนคนเดินเท้าในช่วง 3 วินาทีท้าย"
+          },
+          {
+            "v": "< 0",
+            "lbl": "< 0",
+            "ok": false,
+            "en": "range(9, 0, -1) stops at 1, never < 0!",
+            "th": "เวลาไม่ติดลบ เสียงเตือนช่วงท้ายจะไม่ทำงานค่ะ"
+          },
+          {
+            "v": "== 99",
+            "lbl": "== 99",
+            "ok": false,
+            "en": "Countdown starts at 9, never 99!",
+            "th": "เราเริ่มนับที่ 9 วินาทีค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, PWM, I2C",
+        "en": "Imports Pin, PWM buzzer, and I2C OLED.",
+        "th": "ดึงคำสั่งขา Pin, เสียง PWM และจอ I2C"
+      },
+      {
+        "c": "import ssd1306, neopixel, time",
+        "en": "Imports OLED, RGB traffic pole, and timers.",
+        "th": "นำเข้าจอภาพ แถบไฟจราจร และเวลา"
+      },
+      {
+        "c": "btn = Pin(14, Pin.IN, Pin.PULL_UP); buz = PWM(Pin(15))",
+        "en": "Crosswalk request button on GP14 and audio beacon on GP15.",
+        "th": "ปุ่มกดขอข้ามถนนที่ GP14 และลำโพงสัญญาณคนข้ามที่ GP15"
+      },
+      {
+        "c": "strip = neopixel.NeoPixel(Pin(28), 8)",
+        "en": "8-LED traffic signal pole on GP28.",
+        "th": "เสาไฟจราจร RGB 8 ดวงที่ขา GP28"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "Pedestrian WALK / DONT WALK display.",
+        "th": "ป้ายไฟอัจฉริยะบอกเวลาคนเดินข้าม"
+      },
+      {
+        "c": "def lamp(idx, col, msg):",
+        "en": "Lights Red (0..1), Amber (3..4), or Green (6..7) pair + OLED sign!",
+        "th": "ฟังก์ชันเปิดโคมไฟแดง เหลือง หรือเขียว พร้อมข้อความบนป้ายจอ"
+      },
+      {
+        "c": "    strip.fill((0,0,0)); strip[idx]=col; strip[idx+1]=col; strip.write()",
+        "en": "Lights 2 bright adjacent pixels for the active signal.",
+        "th": "เปิดไฟคู่ 2 ดวงให้มองเห็นสัญญาณไฟจราจรชัดเจน"
+      },
+      {
+        "c": "    oled.fill(0); oled.text(msg, 6, 12); oled.show()",
+        "en": "Updates pedestrian sign text.",
+        "th": "แสดงข้อความสถานะบนจอ OLED"
+      },
+      {
+        "c": "lamp(6, (0, 85, 15), \"CARS GO (WAIT)\")",
+        "en": "Starts with Cars Green and Pedestrians Waiting.",
+        "th": "เริ่มต้นให้ไฟเขียวรถยนต์วิ่งผ่าน คนเดินเท้ารอกดปุ่ม"
+      },
+      {
+        "c": "while True:",
+        "en": "Watches crosswalk button!",
+        "th": "วนรอคนมากดปุ่มขอข้ามทางม้าลาย!"
+      },
+      {
+        "c": "    if btn.value() == 0:",
+        "en": "Pedestrian pressed the Arcade Button!",
+        "th": "มีคนกดปุ่มขอข้ามถนน!"
+      },
+      {
+        "c": "        lamp(3, (90, 55, 0), \"SLOWING CARS...\"); time.sleep_ms({{1}})",
+        "en": "2-second Amber phase slows traffic safely!",
+        "th": "เปลี่ยนเป็นไฟเหลืองนาน 2 วินาทีให้รถชะลอตัว!",
+        "cp": "cp1"
+      },
+      {
+        "c": "        for s in range(9, 0, {{2}}):",
+        "en": "9-second Red traffic stop + WALK countdown!",
+        "th": "เปิดไฟแดงหยุดรถ พร้อมนับถอยหลังเวลาเดินข้าม 9..1 วินาที!",
+        "cp": "cp2"
+      },
+      {
+        "c": "            lamp(0, (95, 0, 0), \"WALK NOW! [ \" + str(s) + \"s ]\")",
+        "en": "Shows live remaining WALK seconds!",
+        "th": "แสดงตัวเลขวินาทีที่เหลือบนป้ายทางม้าลาย"
+      },
+      {
+        "c": "            buz.freq(1500 if s {{3}} else 900); buz.duty_u16(22000)",
+        "en": "Higher urgent pitch during the final 3 seconds!",
+        "th": "ส่งเสียงเตือนความถี่สูงขึ้นในช่วง 3 วินาทีสุดท้าย!",
+        "cp": "cp3"
+      },
+      {
+        "c": "            time.sleep_ms(140); buz.duty_u16(0); time.sleep_ms(860)",
+        "en": "140 ms + 860 ms = exact 1000 ms (1.0 second) per tick!",
+        "th": "รวมเวลา 140 + 860 = 1,000 ms (1 วินาทีเต็มพอดีเป๊ะ!)"
+      },
+      {
+        "c": "        lamp(6, (0, 85, 15), \"CARS GO (WAIT)\")",
+        "en": "Returns smoothly to Cars Green!",
+        "th": "กลับสู่สถานะไฟเขียวให้รถวิ่งตามปกติ"
+      }
+    ],
+    "states": {
+      "aTop": "DEFAULT TRAFFIC FLOW",
+      "aScreen": "GREEN • CARS GO (WAIT)",
+      "aEn": "Pixels 6–7 Emerald",
+      "aTh": "ไฟเขียวรถวิ่ง • รอกดปุ่มข้าม",
+      "bTop": "ARCADE BUTTON PRESSED!",
+      "bScreen": "RED • WALK NOW! [ 7s ]",
+      "bEn": "Cars Red • Walk Timer!",
+      "bTh": "ไฟแดงหยุดรถ • นับเวลาเดินข้าม!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Notice how `140 ms` beep + `860 ms` pause adds up to `1000 ms` so each countdown second is accurate!",
+        "th": "สังเกตว่าเวลาเสียงดัง `140 ms` บวกเวลาเงียบ `860 ms` รวมเป็น `1,000 ms` ทำให้นับเวลาตรง 1 วินาทีเป๊ะค่ะ"
+      },
+      {
+        "color": "rose",
+        "en": "2. Draw a mini zebra crosswalk on paper in front of your breadboard for toy cars!",
+        "th": "วาดลายทางม้าลายบนกระดาษวางคู่กับเสาไฟจราจร จำลองเมืองอัจฉริยะกับรถของเล่นได้เลย!"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Night Flashing Amber (<span class=\"hl-en\">Box #06 LDR</span>) — Switch to blinking yellow caution mode automatically when the room is dark!",
+        "th": "พ่วงเซนเซอร์แสง <span class=\"hl-th\">Box #06</span> ให้ตัดเข้าโหมดไฟเหลืองกะพริบอัตโนมัติในเวลากลางคืน!"
+      },
+      {
+        "color": "green",
+        "en": "2. Barrier Gate (<span class=\"hl-en\">SG90 Servo</span>) — Lower a railway/school crossing gate whenever `WALK NOW` is active!",
+        "th": "พ่วง <span class=\"hl-th\">เซอร์โว SG90</span> ลดไม้กั้นถนนลงมาคุ้มกันทางม้าลายหน้าโรงเรียนตอนคนข้าม!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Auto Car Detector (<span class=\"hl-en\">Box #10 IR</span>) — Shorten wait time if zero cars are approaching on the road!",
+        "th": "ติดเซนเซอร์ <span class=\"hl-th\">IR Box #10</span> เช็กว่าถ้าไม่มีรถวิ่งมา ให้เปลี่ยนเป็นไฟคนข้ามได้ทันที!"
+      }
+    ]
+  },
+  {
+    "id": "B-18",
+    "level": "Beginner",
+    "coverPill": "360° Halo Compass",
+    "titleEn": "Joystick 360° Compass & Halo Pointer!",
+    "titleTh": "เข็มทิศดิจิทัล 8 ทิศบังคับชี้ดวงไฟรอบวงแหวน 360°!",
+    "theme": "compass-pointer",
+    "oledPreview": "HEADING: NE (45°)",
+    "callout": "NORTH!",
+    "introEn": "Tilt your <span class=\"hl-en\">2-Axis Thumb Joystick (#14)</span> in any direction to steer a glowing <span class=\"hl-en\">360° compass needle</span> around your <span class=\"hl-en\">12-LED Halo Ring (#17)</span> and read cardinal headings on OLED!",
+    "introTh": "โยก <span class=\"hl-th\">จอยสติ๊ก 2 แกน (#14)</span> ไปรอบทิศทาง เพื่อบังคับ <span class=\"hl-th\">เข็มทิศแสงไฟ 360°</span> ให้ชี้ตามมุมมือบน <span class=\"hl-th\">วงแหวน 12 ดวง (#17)</span> พร้อมอ่านชื่อทิศทั้ง 8 ทิศ (`N, NE, E...`) บนจอ OLED!",
+    "buddyEn": "\"Using trigonometry's `math.atan2(dy, dx)`, Pico turns `(X, Y)` coordinates into a real `0°–359°` compass bearing—just like GPS navigation!\"",
+    "buddyTh": "\"ด้วยฟังก์ชันตรีโกณมิติ `math.atan2(dy, dx)` ชิปสมองกลจะแปลงพิกัด `(X, Y)` ของก้านจอยให้กลายเป็นมุมองศาเข็มทิศ `0°–359°` แบบเดียวกับระบบนำทางเครื่องบิน!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">2D Vector Trigonometry</span> — `math.atan2` converts `(dx, dy)` into full-circle angles.",
+        "th": "<span class=\"hl-th\">ตรีโกณมิติเวกเตอร์ 2 มิติ</span> แปลงระยะโยกแกน X และ Y เป็นมุมทิศทางรอบวงกลม"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">30° Clock-Face Mapping</span> — `deg // 30` maps `0°–359°` onto 12 clock-face LEDs!",
+        "th": "<span class=\"hl-th\">การแบ่งมุมวงกลม 360°</span> หารด้วย 30 องศาเพื่อชี้ตรงหลอดไฟทั้ง 12 ทิศเหมือนหน้าปัดนาฬิกา"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">8-Point Cardinal Rose</span> — Resolves `N, NE, E, SE, S, SW, W, NW` headings.",
+        "th": "<span class=\"hl-th\">เข็มทิศหลัก 8 ทิศสากล</span> แปลงมุมองศาเป็นอักษรย่อทิศเหนือ ใต้ ออก ตก และทิศเฉียง"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b14",
+      "b17",
+      "b11"
+    ],
+    "concept": {
+      "inLabel": "Joystick X & Y",
+      "inSub": "พิกัดเวกเตอร์ (dx,dy)",
+      "mcuLabel": "atan2 → 0..359°",
+      "mcuSub": "แปลงพิกัดเป็นองศา",
+      "outLabel": "Halo + Compass",
+      "outSub": "ชี้ดวงไฟ + ทิศ N/E/S/W",
+      "formula": "led_idx = int(deg // 30) % 12  (12 × 30° = 360°!)"
+    },
+    "conceptEn": "When the stick rests in the center, all 12 LEDs glow soft blue; push toward any direction and a bright red-gold compass needle points there!",
+    "conceptTh": "เมื่อปล่อยก้านจอยไว้ตรงกลาง วงแหวนจะสว่างสีฟ้าอ่อนรอบวง พอดันก้านชี้ไปมุมไหน เข็มไฟสีแดง-ทองจะพุ่งไปชี้หลอดทิศนั้นทันที!",
+    "gogglesEn": "Align LED #0 of your Halo Ring toward the top of your desk so `0° North` points straight ahead!",
+    "gogglesTh": "หันหลอดหมายเลข `0` ของวงแหวนไฟชี้ขึ้นด้านบนโต๊ะ เพื่อให้ทิศเหนือ (`0° N`) ตรงกับทิศดันจอยไปข้างหน้าพอดี!",
+    "sim": {
+      "labelEn": "Rotate Virtual Compass Bearing (0° – 359°):",
+      "labelTh": "ลองหมุนมุมเข็มทิศ 0° – 359° ดูตำแหน่งหลอดไฟทั้ง 12 ทิศ:",
+      "min": 0,
+      "max": 359,
+      "init": 45,
+      "unit": "°",
+      "cut": 180,
+      "op": "<",
+      "btnA": "🧭 North-East (45° → LED #1)",
+      "valA": 45,
+      "btnB": "🧭 West (270° → LED #9)",
+      "valB": 270,
+      "alertTxt": "EASTERN HEMISPHERE (0°–179°)! Compass Needle Locked!",
+      "safeTxt": "WESTERN HEMISPHERE (180°–359°)! Compass Needle Locked!"
+    },
+    "hookupModules": [
+      {
+        "name": "JOYSTICK #14",
+        "pin": "X:GP26 Y:GP27",
+        "picoPin": "GP26/27",
+        "color": "#0284c7"
+      },
+      {
+        "name": "HALO RING #17",
+        "pin": "DI → GP28",
+        "picoPin": "GP28",
+        "color": "#f43f5e"
+      },
+      {
+        "name": "OLED #11",
+        "pin": "I2C → GP0/1",
+        "picoPin": "GP0/GP1",
+        "color": "#10b981"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-line",
+        "txt": "● JOYSTICK (#14): +5V → <span class=\"pin-hl\">3V3</span> | GND → GND | VRx → <span class=\"pin-hl\">GP26</span> | VRy → <span class=\"pin-hl\">GP27</span>"
+      },
+      {
+        "cls": "wire-purple",
+        "txt": "● RGB HALO (#17): 5V → <span class=\"pin-hl\">VBUS</span> | GND → GND | DI → <span class=\"pin-hl\">GP28</span>"
+      },
+      {
+        "cls": "wire-green",
+        "txt": "● OLED (#11): VCC → <span class=\"pin-hl\">3V3</span> | GND → GND | SDA → <span class=\"pin-hl\">GP0</span> | SCL → <span class=\"pin-hl\">GP1</span>"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • Full Circle Degrees",
+        "qEn": "How many degrees are in one complete compass circle (`(deg + ...) % 360`)?",
+        "qTh": "มุมรอบวงกลมของเข็มทิศ 1 รอบมีทั้งหมดกี่องศา?",
+        "opts": [
+          {
+            "v": "360",
+            "lbl": "360",
+            "ok": true,
+            "en": "Yes! Wrapping modulo 360 turns negative angles into clean 0°..359° bearings!",
+            "th": "ถูกต้องค่ะ! มุมวงกลม 360 องศา ช่วยแปลงมุมติดลบให้เป็น 0°..359° สวยงาม"
+          },
+          {
+            "v": "100",
+            "lbl": "100",
+            "ok": false,
+            "en": "Circles have 360 degrees, not 100!",
+            "th": "มุมรอบวงกลมคือ 360 องศาค่ะ"
+          },
+          {
+            "v": "12",
+            "lbl": "12",
+            "ok": false,
+            "en": "12 is the LED count—degrees are 360!",
+            "th": "12 คือจำนวนหลอดไฟ ส่วนองศาวงกลมคือ 360 ค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Degrees Per LED",
+        "qEn": "`360° ÷ 12 LEDs = 30°` per pixel! Divide `(deg + 15) // ...` to find the nearest LED:",
+        "qTh": "วงกลม 360° แบ่งให้หลอดไฟ 12 ดวง จะตกหลอดละกี่องศา (`360 ÷ 12`)?",
+        "opts": [
+          {
+            "v": "30",
+            "lbl": "// 30",
+            "ok": true,
+            "en": "Exact geometry! 12 pixels × 30° = 360°!",
+            "th": "คำนวณเรขาคณิตเป๊ะค่ะ! หลอดแต่ละดวงห่างกันดวงละ 30 องศา"
+          },
+          {
+            "v": "360",
+            "lbl": "// 360",
+            "ok": false,
+            "en": "// 360 would always give 0!",
+            "th": "ถ้าหาร 360 จะชี้แต่หลอดที่ 0 ตลอดค่ะ"
+          },
+          {
+            "v": "1",
+            "lbl": "// 1",
+            "ok": false,
+            "en": "// 1 gives up to 359 (IndexError on 12 LEDs)!",
+            "th": "หาร 1 ค่าจะเกินจำนวนหลอดไฟ 12 ดวงค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • 8 Cardinal Directions",
+        "qEn": "`360° ÷ 8 directions = 45°` per compass point (`N, NE, E...`). Divide `(deg + 22) // ... % 8`:",
+        "qTh": "เข็มทิศ 8 ทิศหลัก (`N, NE, E...`) ในวงกลม 360° จะห่างกันทิศละกี่องศา (`360 ÷ 8`)?",
+        "opts": [
+          {
+            "v": "45",
+            "lbl": "45",
+            "ok": true,
+            "en": "Spot on! Every 45° steps cleanly from N → NE → E → SE → S → SW → W → NW!",
+            "th": "แม่นยำสุด ๆ ค่ะ! 360 ÷ 8 = ทิศละ 45 องศาพอดี"
+          },
+          {
+            "v": "8",
+            "lbl": "8",
+            "ok": false,
+            "en": "360 ÷ 8 is 45 degrees per slice!",
+            "th": "ต้องใช้ขนาดมุมต่อช่องคือ 45 องศาค่ะ"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "ZeroDivisionError!",
+            "th": "ห้ามหารด้วย 0 ค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, ADC, I2C",
+        "en": "Imports Pin, dual ADC channels, and I2C OLED.",
+        "th": "ดึงคำสั่งขา Pin, ช่องอ่านจอย ADC และจอ I2C"
+      },
+      {
+        "c": "import ssd1306, neopixel, math, time",
+        "en": "Imports OLED, Halo Ring, trigonometry math, and timer.",
+        "th": "นำเข้าจอภาพ วงแหวนไฟ คณิตศาสตร์ตรีโกณมิติ และเวลา"
+      },
+      {
+        "c": "jx = ADC(26); jy = ADC(27)",
+        "en": "Joystick X on GP26 and Y on GP27.",
+        "th": "จอยสติ๊กแกน X ที่ GP26 และแกน Y ที่ GP27"
+      },
+      {
+        "c": "np = neopixel.NeoPixel(Pin(28), 12)",
+        "en": "12-LED 360° compass ring on GP28.",
+        "th": "วงแหวนเข็มทิศ 12 ดวงที่ขา GP28"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "Compass bearing OLED readout.",
+        "th": "หน้าจอแสดงมุมองศาและอักษรย่อทิศ"
+      },
+      {
+        "c": "dirs = [\"N\",\"NE\",\"E\",\"SE\",\"S\",\"SW\",\"W\",\"NW\"]",
+        "en": "8 cardinal & intercardinal compass directions!",
+        "th": "รายชื่อทิศมาตรฐานทั้ง 8 ทิศ"
+      },
+      {
+        "c": "while True:",
+        "en": "Real-time vector compass loop!",
+        "th": "ลูปคำนวณมุมเข็มทิศแบบเรียลไทม์!"
+      },
+      {
+        "c": "    dx = jx.read_u16() - 32768; dy = 32768 - jy.read_u16()",
+        "en": "Centers stick coordinates around (0, 0).",
+        "th": "แปลงตำแหน่งกึ่งกลางจอยให้เป็นจุดกำเนิด (0, 0)"
+      },
+      {
+        "c": "    oled.fill(0)",
+        "en": "Clears OLED screen.",
+        "th": "ล้างหน้าจอก่อนวาดค่าใหม่"
+      },
+      {
+        "c": "    if abs(dx) < 5000 and abs(dy) < 5000:",
+        "en": "Stick centered: idle horizon ring!",
+        "th": "ถ้าปล่อยก้านจอยไว้ตรงกลาง ให้ขึ้นโหมดพักพร้อมใช้งาน"
+      },
+      {
+        "c": "        np.fill((0, 18, 35)); oled.text(\"TILT STICK 360!\", 4, 12)",
+        "en": "Soft blue standby ring.",
+        "th": "สว่างไฟสีฟ้าอ่อนรอบวงรอดันจอย"
+      },
+      {
+        "c": "    else:",
+        "en": "Stick tilted! Compute 0..359° compass angle!",
+        "th": "เมื่อโยกจอย! เริ่มคำนวณมุมตรีโกณมิติ 0..359°!"
+      },
+      {
+        "c": "        deg = int(math.degrees(math.atan2(dx, dy)) + {{1}}) % 360",
+        "en": "atan2(dx, dy) puts 0° at North and sweeps clockwise!",
+        "th": "คำนวณมุมองศาโดยให้ทิศเหนือเป็น 0° แล้วไล่ตามเข็มนาฬิกา!",
+        "cp": "cp1"
+      },
+      {
+        "c": "        idx = ((deg + 15) // {{2}}) % 12",
+        "en": "Picks closest 30° clock-face LED (0..11)!",
+        "th": "หาหมายเลขหลอดไฟที่ตรงกับมุมองศานั้นที่สุด (ดวงละ 30°)!",
+        "cp": "cp2"
+      },
+      {
+        "c": "        hdg = dirs[((deg + 22) // {{3}}) % 8]",
+        "en": "Maps angle to 8-point compass rose name!",
+        "th": "แปลงมุมองศาเป็นชื่อทิศทั้ง 8 ทิศ!",
+        "cp": "cp3"
+      },
+      {
+        "c": "        np.fill((0, 10, 20)); np[idx] = (95, 25, 0)",
+        "en": "Lights bright Red-Gold compass needle pixel!",
+        "th": "จุดเข็มทิศไฟสีแดงส้มสว่างเด่นชี้ไปทางทิศนั้น!"
+      },
+      {
+        "c": "        oled.text(\"BEARING: \" + str(deg) + \" deg\", 4, 2)",
+        "en": "Displays exact numerical degree angle.",
+        "th": "แสดงตัวเลขมุมองศา 0..359°"
+      },
+      {
+        "c": "        oled.text(\"DIR: \" + hdg, 30, 18)",
+        "en": "Displays cardinal direction name!",
+        "th": "แสดงชื่อทิศหลักชัดเจน!"
+      },
+      {
+        "c": "    np.write(); oled.show(); time.sleep_ms(40)",
+        "en": "Smooth 25 FPS needle tracking!",
+        "th": "เข็มไฟหมุนตามนิ้วลื่นไหล 25 เฟรมต่อวินาที!"
+      }
+    ],
+    "states": {
+      "aTop": "STICK CENTERED",
+      "aScreen": "TILT STICK 360!",
+      "aEn": "Calm Blue Horizon Ring",
+      "aTh": "ปล่อยจอย • วงแหวนสีฟ้ารอบวง",
+      "bTop": "PUSHED TOP-RIGHT (45°)",
+      "bScreen": "BEARING: 45 deg | DIR: NE",
+      "bEn": "Needle Points LED #1!",
+      "bTh": "เข็มไฟชี้ทิศตะวันออกเฉียงเหนือ!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Needle points opposite? Rotate your joystick module 90° or 180° until pushing away points to LED #0!",
+        "th": "หมุนวางทิศของตัวจอยสติ๊กบนโต๊ะให้จังหวะดันไปข้างหน้าตรงกับหลอดไฟดวงบนสุดของวงแหวนได้เลยค่ะ"
+      },
+      {
+        "color": "rose",
+        "en": "2. Power KY-023 `+5V` pin from `3V3` so center sits right at `32768`!",
+        "th": "จ่ายไฟจอยสติ๊กจากช่อง `3V3` เพื่อให้ค่ากึ่งกลางอยู่ที่ `32768` พอดีเป๊ะ"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Opposite South Tail — Light `(idx + 6) % 12` in icy White `(40,40,55)` like the white south end of a real magnetic needle!",
+        "th": "สั่งเปิดหลอดฝั่งตรงข้าม `(idx + 6) % 12` เป็นสีขาว จำลองปลายเข็มทิศเหนือ-ใต้ของจริง!"
+      },
+      {
+        "color": "green",
+        "en": "2. Treasure Bearing Lock (<span class=\"hl-en\">Joystick SW</span>) — Click the stick to lock a secret heading for a room treasure hunt!",
+        "th": "กดปุ่มกลางจอยเพื่อล็อกมุมองศาซ่อนสมบัติให้คนในบ้านเดินหาตามมุมเข็มทิศ!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Tilt Magnitude Brightness — Use `math.sqrt(dx*dx + dy*dy)` so pushing harder makes the needle glow brighter!",
+        "th": "คำนวณความยาวเวกเตอร์ ยิ่งดันก้านจอยสุด เข็มไฟยิ่งสว่างแรงขึ้น!"
+      }
+    ]
+  },
+  {
+    "id": "B-19",
+    "level": "Beginner",
+    "coverPill": "Continuity & PCB Ruler",
+    "titleEn": "Continuity Cable Tester & PCB Ruler Bench!",
+    "titleTh": "สถานีเช็กสายไฟขาดและวัดขนาดสาย AWG คู่ไม้บรรทัดวิศวกร!",
+    "theme": "continuity-wand",
+    "oledPreview": "WIRE OK! 24 AWG",
+    "callout": "BEEP ♪!",
+    "introEn": "Master two real engineer bench tools—<span class=\"hl-en\">XL830L Pro Continuity Buzzer (#24)</span> and <span class=\"hl-en\">Gold PCB Reference Ruler (#22)</span>—plus build a live <span class=\"hl-en\">Jumper Wire Health Tester</span> on Pico!",
+    "introTh": "ฝึกใช้เครื่องมือประจำโต๊ะวิศวกรตัวจริง ทั้งโหมดเช็กสายขาดเสียงปี๊บของ <span class=\"hl-th\">มัลติมิเตอร์ XL830L (#24)</span> คู่กับ <span class=\"hl-th\">ไม้บรรทัดแผ่นวงจรทองคำ (#22)</span> พร้อมสร้างสถานีทดสอบสายจัมเปอร์บนบอร์ด Pico!",
+    "buddyEn": "\"Before blaming your code when a circuit acts weird, real engineers test jumper wires for hidden internal breaks—and check wire thickness (`24 AWG`) through the holes on Ruler #22!\"",
+    "buddyTh": "\"เวลาวงจรไม่ทำงาน วิศวกรมืออาชีพจะเช็กสายไฟก่อนโทษโค้ดเสมอ! เราใช้โหมดเสียงปี๊บของมิเตอร์ #24 เช็กสายขาดใน และสอดสายวัดขนาดมาตรฐาน `24 AWG` บนรูไม้บรรทัด #22 ได้เลย!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">Continuity Buzzer (`♪` Mode)</span> — XL830L (#24) beeps whenever resistance `< ~50Ω`!",
+        "th": "<span class=\"hl-th\">โหมดเช็กความต่อเนื่องทางไฟฟ้า</span> มิเตอร์ #24 จะส่งเสียงปี๊บดังทันทีเมื่อสายไฟนำไฟฟ้าสมบูรณ์"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">AWG &amp; IC Pitch Standards</span> — Ruler #22 measures `2.54 mm` (`0.1\"`) breadboard pin pitch &amp; wire gauges.",
+        "th": "<span class=\"hl-th\">มาตรฐานระยะขาอุปกรณ์และขนาดสาย</span> วัดระยะห่างขาชิป `2.54 มม.` และขนาดลวดทองแดง AWG"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Loopback Cable Tester</span> — Plug any jumper between `GND` and `GP14` for instant Pass/Fail!",
+        "th": "<span class=\"hl-th\">พอร์ตเช็กสายจัมเปอร์ด่วน</span> เสียบปลายสายทั้ง 2 ข้างลงบอร์ดเพื่อตรวจว่าสายดีหรือขาดในทันที!"
+      }
+    ],
+    "parts": [
+      "b24",
+      "b22",
+      "b01",
+      "b02"
+    ],
+    "concept": {
+      "inLabel": "Test Wire + #22",
+      "inSub": "เสียบเช็ก GND↔GP14",
+      "mcuLabel": "PULL_UP + #24 ♪",
+      "mcuSub": "นำไฟ = 0 (BEEP!)",
+      "outLabel": "Pico LED + Meter",
+      "outSub": "ไฟติด + เสียงปี๊บ!",
+      "formula": "Good Wire (< 2Ω) → GP14 == 0 & XL830L Beeps ♪!"
+    },
+    "conceptEn": "Inspect your <span class=\"hl-en\">Box #22 PCB Ruler</span>: lay your Pico pins against the `2.54 mm / 0.1 inch` pitch marks (exact match!) and test your blue `24 AWG` solid wire roll against the AWG holes!",
+    "conceptTh": "หยิบ <span class=\"hl-th\">ไม้บรรทัดวิศวกร Box #22</span> มาเทียบดูระยะขาของบอร์ด Pico จะตรงกับสเกล `2.54 mm (0.1\")` เป๊ะ! และลองเอาสายไฟสีน้ำเงิน `24 AWG` เทียบขนาดรูวัดสายไฟบนไม้บรรทัดดูสิ!",
+    "gogglesEn": "Notice why we ordered BOTH multimeters: <span class=\"hl-en\">#24 XL830L</span> has the Continuity Buzzer (`♪`) + Backlight (`☀`), while <span class=\"hl-en\">#23 DT-830B</span> has no continuity beep!",
+    "gogglesTh": "นี่คือจุดเด่นของมิเตอร์ <span class=\"hl-th\">XL830L (#24)</span> กรอบเหลืองเลย: เมื่อบิดไปที่สัญลักษณ์รูปคลื่นเสียง `♪` แล้วเอาเข็มแดง-ดำแตะปลายสายไฟทั้งสองด้าน จะมีเสียงปี๊บดังบอกทันทีโดยไม่ต้องละสายตามองจอ!",
+    "sim": {
+      "labelEn": "Test Jumper Wire Resistance (0 Ω Good .. 500 Ω Broken):",
+      "labelTh": "ลองจำลองค่าความต้านทานของสายไฟที่นำมาตรวจเช็ก (0 Ω = สายดี, สูง = สายหลวม/ขาด):",
+      "min": 0,
+      "max": 500,
+      "init": 1,
+      "unit": "Ω",
+      "cut": 30,
+      "op": "<=",
+      "btnA": "✅ Healthy 24AWG Wire (1 Ω)",
+      "valA": 1,
+      "btnB": "❌ Broken Inside Wire (480 Ω)",
+      "valB": 480,
+      "alertTxt": "BEEP ♪! CONTINUITY PASS (<= 30 Ω)! Onboard LED Glowing!",
+      "safeTxt": "OPEN CIRCUIT (> 30 Ω) • Silent • Replace Jumper Wire!"
+    },
+    "hookupModules": [
+      {
+        "name": "TEST WIRE LOOP",
+        "pin": "GND ↔ GP14",
+        "picoPin": "GP14",
+        "color": "#22c55e"
+      },
+      {
+        "name": "XL830L #24 (♪)",
+        "pin": "PROBES ON ENDS",
+        "picoPin": "GND",
+        "color": "#f59e0b"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-green",
+        "txt": "● PICO CABLE TESTER (#01): Plug end A of any jumper into <span class=\"pin-hl\">GND</span> and end B into <span class=\"pin-hl\">GP14</span> → Onboard LED lights instantly if good!"
+      },
+      {
+        "cls": "wire-amber",
+        "txt": "● XL830L CONTINUITY (#24): Turn dial to <span class=\"hl-en\">♪ / Diode icon</span> → touch Red &amp; Black probes to resistor legs (#02) vs bare wire!"
+      },
+      {
+        "cls": "wire-line",
+        "txt": "● PCB RULER (#22): Measure jumper length (`10 cm` vs `20 cm`) and check `2.54 mm` breadboard hole spacing!"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • Onboard LED Pin",
+        "qEn": "On MicroPython Pico boards, `Pin(\"LED\", Pin.OUT)` (or `Pin(25, Pin.OUT)`) controls the built-in green LED! Pick `25`:",
+        "qTh": "หลอดไฟ LED บนตัวบอร์ด RP2040-S เชื่อมอยู่กับขา GPIO หมายเลขใดของชิป?",
+        "opts": [
+          {
+            "v": "25",
+            "lbl": "25",
+            "ok": true,
+            "en": "Classic RP2040 fact! GPIO 25 drives the onboard status LED directly.",
+            "th": "ความรู้พื้นฐานชิป RP2040 เลยค่ะ! ขา GPIO 25 ควบคุมไฟ LED บนตัวบอร์ด"
+          },
+          {
+            "v": "99",
+            "lbl": "99",
+            "ok": false,
+            "en": "RP2040 GPIOs only go from 0 to 29!",
+            "th": "ชิป RP2040 มีขาหมายเลข 0 ถึง 29 เท่านั้นค่ะ"
+          },
+          {
+            "v": "-1",
+            "lbl": "-1",
+            "ok": false,
+            "en": "GPIO numbers are non-negative!",
+            "th": "หมายเลขขาไม่ติดลบค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Unbroken Wire",
+        "qEn": "When an unbroken jumper wire bridges `GND` to `GP14` (`PULL_UP`), `probe.value()` reads:",
+        "qTh": "เมื่อสายจัมเปอร์ไม่ขาดในเชื่อมต่อระหว่าง `GND` กับขา `GP14` (`PULL_UP`) ค่าที่อ่านได้จะเป็นเลขใด?",
+        "opts": [
+          {
+            "v": "0",
+            "lbl": "== 0",
+            "ok": true,
+            "en": "Continuity confirmed! Current flows cleanly to GND = 0!",
+            "th": "สายไฟสมบูรณ์ค่ะ! ไฟไหลลงกราวด์ครบวงจรจึงอ่านค่าได้ 0"
+          },
+          {
+            "v": "1",
+            "lbl": "== 1",
+            "ok": false,
+            "en": "1 means open circuit (broken wire or unplugged)!",
+            "th": "เลข 1 แปลว่าวงจรเปิดหรือสายขาดในค่ะ"
+          },
+          {
+            "v": "24",
+            "lbl": "== 24",
+            "ok": false,
+            "en": "24 is AWG wire gauge, not pin logic!",
+            "th": "24 คือขนาดสาย AWG ส่วนค่าดิจิทัลมีแค่ 0 กับ 1 ค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Light Built-In LED",
+        "qEn": "Turn the onboard LED ON (`led.value(...)`) whenever continuity passes!",
+        "qTh": "สั่งเปิดไฟ LED บนตัวบอร์ดให้สว่างยืนยันว่าสายไฟดีด้วยค่าใด?",
+        "opts": [
+          {
+            "v": "1",
+            "lbl": "1",
+            "ok": true,
+            "en": "Yes! led.value(1) lights the green onboard LED as an instant PASS indicator!",
+            "th": "ถูกต้องค่ะ! led.value(1) สั่งเปิดไฟเขียวบนบอร์ดทันทีที่สายไฟผ่านเกณฑ์"
+          },
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": false,
+            "en": "0 keeps the LED dark!",
+            "th": "ใส่ 0 ไฟจะดับตอนสายดีค่ะ"
+          },
+          {
+            "v": "500",
+            "lbl": "500",
+            "ok": false,
+            "en": "Digital Pin.value() takes 0 or 1!",
+            "th": "คำสั่ง value() ใช้เลข 1 เพื่อเปิดไฟค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin",
+        "en": "Zero extra modules required—pure Pico self-tester!",
+        "th": "ใช้เพียงบอร์ดตัวเดียวก็เป็นเครื่องเช็กสายไฟได้ทันที!"
+      },
+      {
+        "c": "import time",
+        "en": "Imports loop delay.",
+        "th": "นำเข้าชุดคำสั่งเวลา"
+      },
+      {
+        "c": "probe = Pin(14, Pin.IN, Pin.PULL_UP)",
+        "en": "Test socket on GP14 held HIGH at 3.3V until grounded.",
+        "th": "ตั้งช่องเสียบสายทดสอบที่ขา GP14 พร้อมเปิดไฟ PULL_UP"
+      },
+      {
+        "c": "led = Pin({{1}}, Pin.OUT)",
+        "en": "Onboard green status LED on GPIO 25!",
+        "th": "เชื่อมต่อไฟสถานะสีเขียวบนตัวบอร์ดที่ขา GPIO 25!",
+        "cp": "cp1"
+      },
+      {
+        "c": "ok_cnt = 0; last = 1",
+        "en": "Counts how many cables passed inspection today!",
+        "th": "ตัวแปรนับจำนวนสายไฟที่ตรวจผ่านเกณฑ์"
+      },
+      {
+        "c": "while True:",
+        "en": "Instant continuity inspection loop!",
+        "th": "ลูปตรวจสอบความต่อเนื่องของสายไฟ!"
+      },
+      {
+        "c": "    v = probe.value()",
+        "en": "Reads 0 if wire conducts, 1 if open/broken.",
+        "th": "อ่านค่า 0 เมื่อสายไฟนำไฟฟ้าดี และ 1 เมื่อสายขาดหรือยังไม่เสียบ"
+      },
+      {
+        "c": "    if v == {{2}}:",
+        "en": "Unbroken wire detected between GND and GP14!",
+        "th": "ตรวจพบสายไฟนำไฟฟ้าสมบูรณ์จาก GND เข้า GP14!",
+        "cp": "cp2"
+      },
+      {
+        "c": "        led.value({{3}})",
+        "en": "Lights onboard LED bright green = PASS!",
+        "th": "เปิดไฟเขียวบนบอร์ดสว่างทันที = สายดีเยี่ยม!",
+        "cp": "cp3"
+      },
+      {
+        "c": "        if last == 1: ok_cnt += 1; print(\"PASS CABLE #\" + str(ok_cnt))",
+        "en": "Prints verified cable number in Thonny Shell!",
+        "th": "พิมพ์บันทึกหมายเลขสายที่ผ่านการตรวจลงในหน้าต่าง Thonny Shell!"
+      },
+      {
+        "c": "    else: led.value(0)",
+        "en": "Turns LED off when unplugged or wire is broken.",
+        "th": "ดับไฟลงเมื่อดึงสายออกหรือสายขาดใน"
+      },
+      {
+        "c": "    last = v; time.sleep_ms(30)",
+        "en": "Fast 30 ms bench response!",
+        "th": "ตอบสนองไวใน 30 มิลลิวินาที!"
+      }
+    ],
+    "states": {
+      "aTop": "OPEN / BROKEN WIRE",
+      "aScreen": "GP14 = 1 • LED OFF",
+      "aEn": "No Current Path",
+      "aTh": "วงจรเปิด • มิเตอร์เงียบ",
+      "bTop": "GOOD 24AWG WIRE!",
+      "bScreen": "GP14 = 0 • LED ON + BEEP♪",
+      "bEn": "PASS Logged in Shell!",
+      "bTh": "ไฟบอร์ดติด • มิเตอร์ #24 ดังปี๊บ!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. NEVER use XL830L Continuity (`♪`) mode on a <span class=\"hl-en\">powered circuit</span>! Always test loose wires or unpowered resistors.",
+        "th": "กฎความปลอดภัย: ใช้โหมดเช็กสายขาด (`♪`) ของมิเตอร์ #24 วัดเฉพาะสายไฟหรืออุปกรณ์ที่ <span class=\"hl-th\">ไม่ได้จ่ายไฟเลี้ยงอยู่</span> เท่านั้นนะคะ"
+      },
+      {
+        "color": "rose",
+        "en": "2. Try testing the gold trace lines on <span class=\"hl-en\">Ruler #22</span> with XL830L `♪` mode—exposed gold pads beep!",
+        "th": "ลองเอาเข็มวัดโหมดเสียงปี๊บของ #24 แตะจุดทองคำปลายเดียวกันบนไม้บรรทัด #22 ดูสิ เสียงดังปี๊บทันทีเพราะทองคำนำไฟฟ้าเยี่ยมมาก!"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Steady-Hand Wire Buzz Game — Bend a bare `24 AWG` wire maze from GP14 and loop a hook attached to GND without touching!",
+        "th": "ดัดลวดทำเกมขดลวดไฟฟ้าฝึกมือนิ่ง! ถ้าห่วงไปแตะโดนลวด ไฟและเสียงจะดังทันที!"
+      },
+      {
+        "color": "green",
+        "en": "2. Pencil Graphite Conductor Test — Draw a thick dark `2B` pencil line on paper and probe it with XL830L `200kΩ`!",
+        "th": "ระบายดินสอดำเข้ม ๆ บนกระดาษแล้วใช้มิเตอร์วัดดูว่าแกรไฟต์ในไส้ดินสอนำไฟฟ้าได้จริง!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Audible Pass Tone (<span class=\"hl-en\">Box #05</span>) — Add KY-006 buzzer to Pico GP15 so Pico beeps just like XL830L!",
+        "th": "พ่วงบัซเซอร์ <span class=\"hl-th\">Box #05</span> ให้บอร์ดส่งเสียงปี๊บเหมือนมัลติมิเตอร์เวลาสายไฟดี!"
+      }
+    ]
+  },
+  {
+    "id": "B-20",
+    "level": "Beginner",
+    "coverPill": "Sports Lap Stopwatch",
+    "titleEn": "4-Button Precision Sports Stopwatch!",
+    "titleTh": "นาฬิกาจับเวลากีฬาความละเอียดสูงพร้อมบันทึกเวลาต่อรอบ!",
+    "theme": "stopwatch-lap",
+    "oledPreview": "00:14.82  LAP:09.4s",
+    "callout": "0.01 SEC!",
+    "introEn": "Turn your <span class=\"hl-en\">1×4 Keypad (#19)</span> and <span class=\"hl-en\">OLED (#11)</span> into a `0.01-second` sports stopwatch with <span class=\"hl-en\">Start, Pause, Split-Lap, and Reset</span> keys!",
+    "introTh": "สร้างนาฬิกาจับเวลากีฬาความละเอียด `0.01 วินาที` ด้วย <span class=\"hl-th\">แป้นกด 4 ปุ่ม (#19)</span> และหน้าจอ <span class=\"hl-th\">OLED (#11)</span> แยกปุ่ม <span class=\"hl-th\">เริ่มเดินเวลา หยุดพัก บันทึกรอบ (Lap) และรีเซ็ต</span> ครบเหมือนนาฬิกาโค้ชมืออาชีพ!",
+    "buddyEn": "\"Why don't pros count seconds using `sleep(1)`? Because drawing the OLED screen takes a few milliseconds too! Using hardware `ticks_ms()` keeps exact crystal-clock accuracy!\"",
+    "buddyTh": "\"ทำไมนาฬิกาดิจิทัลจริงไม่ใช้คำสั่ง `sleep(1)` มานับบวกเวลา? เพราะจังหวะวาดหน้าจอก็เสียเวลาไปหลายมิลลิวินาทีแล้ว! การอ่านนาฬิกาคริสตัล `ticks_ms()` ในชิปทำให้เวลาแม่นยำระดับร้อยละของวินาที!\"",
+    "powers": [
+      {
+        "color": "blue",
+        "en": "1. <span class=\"hl-en\">Crystal Hardware Clock</span> — `ticks_diff()` measures true elapsed milliseconds.",
+        "th": "<span class=\"hl-th\">สัญญาณนาฬิกาคริสตัลในชิป</span> คำนวณเวลาจริงไม่คลาดเคลื่อนสะสม"
+      },
+      {
+        "color": "amber",
+        "en": "2. <span class=\"hl-en\">Pause &amp; Resume Accumulator</span> — `saved_ms` remembers elapsed time across pauses.",
+        "th": "<span class=\"hl-th\">ตัวแปรสะสมเวลาเมื่อกดหยุดพัก</span> กดหยุดแล้วกดเดินเวลาต่อได้ทันทีโดยค่าไม่หาย"
+      },
+      {
+        "color": "rose",
+        "en": "3. <span class=\"hl-en\">Split-Lap Snapshot</span> — Freezes your latest lap time on Row 2 while Row 1 keeps running!",
+        "th": "<span class=\"hl-th\">การจับเวลาแยกต่อรอบ (Split Lap)</span> บันทึกเวลารอบล่าสุดไว้บรรทัดล่างโดยนาฬิกาหลักยังเดินต่อ!"
+      }
+    ],
+    "parts": [
+      "b01",
+      "b19",
+      "b11",
+      "b05"
+    ],
+    "concept": {
+      "inLabel": "K1..K4 Keypad #19",
+      "inSub": "Start/Stop/Lap/Clr",
+      "mcuLabel": "ticks_diff()",
+      "mcuSub": "จับเวลา 0.01 วินาที",
+      "outLabel": "OLED + Beep",
+      "outSub": "โชว์เวลาสด + รอบ!",
+      "formula": "sec = total_ms // 1000  •  centisec = (total_ms % 1000) // 10"
+    },
+    "conceptEn": "`K1` = Start, `K2` = Pause, `K3` = Record Split Lap, `K4` = Reset to `0.00s`—time paper-airplane flights, Rubik's cube solves, or sprint laps!",
+    "conceptTh": "ปุ่ม `K1` = เริ่มจับเวลา, `K2` = หยุดพัก, `K3` = บันทึกเวลารอบ (Lap), `K4` = รีเซ็ตเป็นศูนย์ เอาไว้จับเวลาพับเครื่องบินกระดาษหรือบิดรูบิกแข่งกันสนุกมาก!",
+    "gogglesEn": "Format centiseconds with `\"{:02d}\".format(cs)` so `5` prints cleanly as `.05` instead of `.5`!",
+    "gogglesTh": "ใช้คำสั่งจัดรูปแบบตัวเลข `\"{:02d}\"` เพื่อให้หลักหน่วยมีเลขศูนย์นำหน้า เช่น `.05` วินาที ตัวเลขบนจอจะนิ่งเรียงตรงหลักสวยงาม!",
+    "sim": {
+      "labelEn": "Simulate Rubik's Cube Solve Time (1 – 60 sec):",
+      "labelTh": "ลองจำลองเวลาสถิติการเล่นเกมหรือบิดรูบิก (1 – 60 วินาที):",
+      "min": 1,
+      "max": 60,
+      "init": 14,
+      "unit": "sec",
+      "cut": 20,
+      "op": "<=",
+      "btnA": "⚡ New Record! (12s)",
+      "valA": 12,
+      "btnB": "⏱️ Steady Solve (38s)",
+      "valB": 38,
+      "alertTxt": "SPEED RECORD (<= 20 sec)! Press K3 to Lock Split Lap!",
+      "safeTxt": "Stopwatch Running Smoothly • 0.01s Crystal Precision"
+    },
+    "hookupModules": [
+      {
+        "name": "1x4 KEYS #19",
+        "pin": "K1..4→GP10..13",
+        "picoPin": "GP10..13",
+        "color": "#0284c7"
+      },
+      {
+        "name": "OLED #11",
+        "pin": "I2C → GP0/1",
+        "picoPin": "GP0/GP1",
+        "color": "#10b981"
+      },
+      {
+        "name": "BUZZER #05",
+        "pin": "S → GP15",
+        "picoPin": "GP15",
+        "color": "#f59e0b"
+      }
+    ],
+    "wires": [
+      {
+        "cls": "wire-line",
+        "txt": "● 1×4 KEYPAD (#19): GND → GND | K1(Start)→<span class=\"pin-hl\">GP10</span> | K2(Stop)→<span class=\"pin-hl\">GP11</span> | K3(Lap)→<span class=\"pin-hl\">GP12</span> | K4(Reset)→<span class=\"pin-hl\">GP13</span>"
+      },
+      {
+        "cls": "wire-green",
+        "txt": "● OLED (#11): VCC → <span class=\"pin-hl\">3V3</span> | GND → GND | SDA → <span class=\"pin-hl\">GP0</span> | SCL → <span class=\"pin-hl\">GP1</span>"
+      },
+      {
+        "cls": "wire-amber",
+        "txt": "● BUZZER (#05): S → <span class=\"pin-hl\">GP15</span> | – → Blue GND Rail"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp1",
+        "tag": "Slot [1] • Milliseconds to Sec",
+        "qEn": "1 second equals `1000` milliseconds. Divide `now // ...` to get whole seconds:",
+        "qTh": "เวลา 1 วินาทีมี `1,000` มิลลิวินาที ต้องหารตัดเศษ `now // ...` ด้วยเลขใดเพื่อให้ได้จำนวนวินาทีเต็ม?",
+        "opts": [
+          {
+            "v": "1000",
+            "lbl": "1000",
+            "ok": true,
+            "en": "Exact! 14820 // 1000 = 14 whole seconds!",
+            "th": "ถูกต้องค่ะ! 14,820 ms หารตัดเศษ 1,000 ได้ 14 วินาทีเต็ม"
+          },
+          {
+            "v": "60",
+            "lbl": "60",
+            "ok": false,
+            "en": "60 converts seconds to minutes, not ms to seconds!",
+            "th": "60 ใช้แปลงวินาทีเป็นนาทีค่ะ"
+          },
+          {
+            "v": "10",
+            "lbl": "10",
+            "ok": false,
+            "en": "// 10 gives centiseconds, not whole seconds!",
+            "th": "หาร 10 จะได้หน่วยร้อยละของวินาทีค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp2",
+        "tag": "Slot [2] • Centiseconds (0.01s)",
+        "qEn": "Convert remainder milliseconds `(now % 1000)` into `00..99` centiseconds by dividing `// ...`:",
+        "qTh": "แปลงเศษมิลลิวินาที `(0..999 ms)` ให้เป็นหน่วย `00..99` (ทศนิยม 2 ตำแหน่ง) ด้วยการหารตัดเศษด้วยเลขใด?",
+        "opts": [
+          {
+            "v": "10",
+            "lbl": "// 10",
+            "ok": true,
+            "en": "Spot on! 820 ms // 10 = 82 (.82 seconds)!",
+            "th": "แม่นเป๊ะค่ะ! 820 ms // 10 = .82 วินาที"
+          },
+          {
+            "v": "1000",
+            "lbl": "// 1000",
+            "ok": false,
+            "en": "(now % 1000) // 1000 is always 0!",
+            "th": "เศษที่น้อยกว่า 1000 นำมาหาร 1000 จะได้ 0 ตลอดค่ะ"
+          },
+          {
+            "v": "0",
+            "lbl": "// 0",
+            "ok": false,
+            "en": "ZeroDivisionError!",
+            "th": "หารด้วย 0 ไม่ได้ค่ะ"
+          }
+        ]
+      },
+      {
+        "id": "cp3",
+        "tag": "Slot [3] • Clear Stopwatch",
+        "qEn": "When `K4` (Reset) is pressed, reset `saved` and `lap` back to what number?",
+        "qTh": "เมื่อกดปุ่มรีเซ็ต `K4` ต้องล้างค่าเวลาสะสม `saved` และ `lap` กลับเป็นเลขใด?",
+        "opts": [
+          {
+            "v": "0",
+            "lbl": "0",
+            "ok": true,
+            "en": "Clean slate! Ready at 00.00s for the next race!",
+            "th": "ถูกต้องค่ะ! รีเซ็ตกลับไปเริ่มต้นที่ 00.00 วินาทีพร้อมจับเวลารอบใหม่"
+          },
+          {
+            "v": "9999",
+            "lbl": "9999",
+            "ok": false,
+            "en": "9999 starts at 9.99 seconds instead of zero!",
+            "th": "9999 จะเริ่มที่ 9.99 วินาทีแทนที่จะเป็นศูนย์ค่ะ"
+          },
+          {
+            "v": "-100",
+            "lbl": "-100",
+            "ok": false,
+            "en": "Elapsed time starts at 0!",
+            "th": "นาฬิกาจับเวลาต้องเริ่มจาก 0 ค่ะ"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "c": "from machine import Pin, PWM, I2C",
+        "en": "Imports Pin, PWM whistle beep, and I2C OLED.",
+        "th": "ดึงคำสั่งขา Pin, เสียงนกหวีดติ๊ด PWM และจอ I2C"
+      },
+      {
+        "c": "import ssd1306, time",
+        "en": "Imports OLED driver and crystal ticks_ms timer.",
+        "th": "นำเข้าไดรเวอร์จอและนาฬิกาคริสตัล ticks_ms"
+      },
+      {
+        "c": "keys = [Pin(p, Pin.IN, Pin.PULL_UP) for p in (10,11,12,13)]",
+        "en": "K1=Start, K2=Stop, K3=Lap, K4=Reset on GP10..GP13.",
+        "th": "ตั้งปุ่ม K1=เริ่ม, K2=หยุด, K3=บันทึกรอบ, K4=รีเซ็ต"
+      },
+      {
+        "c": "buz = PWM(Pin(15))",
+        "en": "Sports beep feedback on GP15.",
+        "th": "ลำโพงเสียงสัญญาณกดปุ่มที่ GP15"
+      },
+      {
+        "c": "oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(0), scl=Pin(1)))",
+        "en": "128×32 OLED stopwatch screen.",
+        "th": "หน้าจอแสดงเวลาละเอียด 0.01 วินาที"
+      },
+      {
+        "c": "def beep(f): buz.freq(f); buz.duty_u16(22000); time.sleep_ms(45); buz.duty_u16(0)",
+        "en": "Crisp 45 ms sports watch button chirp!",
+        "th": "ฟังก์ชันส่งเสียงติ๊ดสั้นกระชับทุกครั้งที่กดปุ่ม"
+      },
+      {
+        "c": "run = False; t0 = 0; saved = 0; lap = 0",
+        "en": "Initializes stopwatch state variables.",
+        "th": "ตั้งค่าตัวแปรสถานะเริ่มต้นทั้งหมดที่ศูนย์"
+      },
+      {
+        "c": "while True:",
+        "en": "High-speed 0.01s display & button loop!",
+        "th": "ลูปอัปเดตตัวเลขความเร็วสูงระดับ 0.01 วินาที!"
+      },
+      {
+        "c": "    now = saved + (time.ticks_diff(time.ticks_ms(), t0) if run else 0)",
+        "en": "Computes live total milliseconds!",
+        "th": "คำนวณเวลารวมปัจจุบันเป็นมิลลิวินาที!"
+      },
+      {
+        "c": "    if keys[0].value() == 0 and not run: t0 = time.ticks_ms(); run = True; beep(1200)",
+        "en": "K1 starts or resumes the stopwatch!",
+        "th": "กด K1 เพื่อเริ่มเดินนาฬิกาหรือเดินเวลาต่อ!"
+      },
+      {
+        "c": "    if keys[1].value() == 0 and run: saved = now; run = False; beep(700)",
+        "en": "K2 pauses cleanly without losing elapsed milliseconds!",
+        "th": "กด K2 เพื่อหยุดเวลาชั่วคราวโดยเก็บค่าสะสมไว้ครบถ้วน!"
+      },
+      {
+        "c": "    if keys[2].value() == 0: lap = now; beep(1500); time.sleep_ms(140)",
+        "en": "K3 snapshots current Split-Lap onto Row 2!",
+        "th": "กด K3 บันทึกเวลาต่อรอบไว้บรรทัดล่างโดยนาฬิกาไม่หยุด!"
+      },
+      {
+        "c": "    if keys[3].value() == 0: run = False; saved = {{3}}; lap = 0; now = 0; beep(500)",
+        "en": "K4 resets everything cleanly back to 00.00s!",
+        "th": "กด K4 รีเซ็ตเวลาทั้งหมดกลับเป็น 00.00 วินาที!",
+        "cp": "cp3"
+      },
+      {
+        "c": "    s = now // {{1}}; cs = (now % 1000) // {{2}}",
+        "en": "Splits milliseconds into whole seconds and .00 centiseconds!",
+        "th": "แยกค่ามิลลิวินาทีเป็นวินาทีเต็มและทศนิยม 2 ตำแหน่ง!",
+        "cp": "cp1"
+      },
+      {
+        "c": "    oled.fill(0); oled.text(\"TIME: {:02d}.{:02d} s\".format(s, cs), 6, 2)",
+        "en": "Draws live running clock on top line.",
+        "th": "แสดงเวลาหลักที่กำลังวิ่งอยู่ด้านบน"
+      },
+      {
+        "c": "    oled.text(\"LAP : {:02d}.{:02d} s\".format(lap//1000, (lap%1000)//10), 6, 18)",
+        "en": "Draws recorded split-lap on bottom line!",
+        "th": "แสดงเวลา Split Lap ล่าสุดที่บรรทัดล่าง!"
+      },
+      {
+        "c": "    oled.show(); time.sleep_ms(20)",
+        "en": "Refreshes 50 times/sec!",
+        "th": "รีเฟรชหน้าจอลื่นไหล 50 ครั้งต่อวินาที!"
+      }
+    ],
+    "states": {
+      "aTop": "READY / RESET (K4)",
+      "aScreen": "TIME: 00.00 s | LAP: 00.00",
+      "aEn": "Press K1 to Start!",
+      "aTh": "พร้อมปล่อยตัว • กด K1 เริ่ม",
+      "bTop": "RUNNING + SPLIT (K3)",
+      "bScreen": "TIME: 14.82 s | LAP: 09.45",
+      "bEn": "0.01s Crystal Accuracy!",
+      "bTh": "จับเวลาสด + บันทึกรอบแม่นยำ!"
+    },
+    "fixes": [
+      {
+        "color": "amber",
+        "en": "1. Notice line 14 uses TWO checkpoints (`{{1}}` and `{{2}}`)—solve all 3 cards above to fill both!",
+        "th": "บรรทัดที่ 14 ใช้ค่าคำนวณคู่กันทั้งช่อง `[1]` และ `[2]` กดตอบการ์ดด้านบนให้ครบทั้ง 3 ข้อได้เลยค่ะ"
+      },
+      {
+        "color": "rose",
+        "en": "2. Wire the keypad's common pin to `GND` so pressing `K1..K4` reads `0`.",
+        "th": "ต่อขาร่วม (GND) ของแป้นกด 1×4 ลงรางกราวด์ให้แน่นนะคะ"
+      }
+    ],
+    "remixes": [
+      {
+        "color": "blue",
+        "en": "1. Minutes Column (`MM:SS.CC`) — Compute `m = s // 60` and `s = s % 60` for long marathon races!",
+        "th": "เพิ่มหลักนาที (`m = s // 60`) สำหรับจับเวลาวิ่งระยะไกล!"
+      },
+      {
+        "color": "green",
+        "en": "2. Big Slap Finish Pad (<span class=\"hl-en\">Box #18 Arcade Dome</span>) — Slam the big glowing Arcade Button like real speedcubing timers!",
+        "th": "พ่วงปุ่มอาเขต <span class=\"hl-th\">Box #18</span> ไว้ตบหยุดเวลาเหมือนแป้นจับเวลาแข่งรูบิกมืออาชีพ!"
+      },
+      {
+        "color": "amber",
+        "en": "3. Spinning Seconds Hand (<span class=\"hl-en\">Box #17 Ring</span>) — Advance 1 Halo pixel every 5 seconds like an analog stopwatch ring!",
+        "th": "พ่วงวงแหวนไฟ <span class=\"hl-th\">Box #17</span> ให้ไฟวิ่งวนเป็นเข็มวินาทีรอบหน้าปัด!"
+      }
+    ]
   }
 ];

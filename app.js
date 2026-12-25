@@ -1,12 +1,12 @@
 /* ==========================================================================
    Maker Coding Lab — 3-Level Playful Giant-Illustrated Storybook App
-   36 Complete Globally-Inspired STEM Projects:
-     - Beginner     : 12 Projects (B-01 .. B-12)
-     - Intermediate : 12 Projects (I-01 .. I-12, including Pop-Up Monster!)
-     - Complex      : 12 Projects (C-01 .. C-12)
+   60 Complete Globally-Inspired STEM Projects:
+     - Beginner     : 20 Projects (B-01 .. B-20)
+     - Intermediate : 20 Projects (I-01 .. I-20, including Pop-Up Monster!)
+     - Complex      : 20 Projects (C-01 .. C-20)
    Flow:
      Screen 1 (#home)          -> 3 Big Playful Level Buttons
-     Screen 2 (#level/<Level>) -> 12-Project Cover Art Gallery (Hero Cover + Title)
+     Screen 2 (#level/<Level>) -> 20-Project Cover Art Gallery (Hero Cover + Title)
      Screen 3 (#project/<ID>)  -> Full Airy White Giant-Illustrated Storybook Page
    ========================================================================== */
 
@@ -37,7 +37,7 @@
       titleTh: "เริ่มต้นสร้างพื้นฐานวงจรและโค้ด",
       descEn: "Master buttons, dials, light sensors, OLED faces, musical notes, and multimeter basics!",
       descTh: "สนุกกับการต่อเซนเซอร์ ปุ่มกด เสียงดนตรี ไฟสีรุ้ง และหน้าจอ OLED ทีละก้าวอย่างมั่นใจ!",
-      ctaEn: "Explore 12 Beginner Projects →"
+      ctaEn: "Explore 20 Beginner Projects →"
     },
     Intermediate: {
       key: "Intermediate",
@@ -49,7 +49,7 @@
       titleTh: "ผสมผสานหลายโมดูล เกม และกลไกป๊อปอัป",
       descEn: "Build Pop-Up Monster, 2-player reflex duels, joystick space games, PIN vaults & sonar tools!",
       descTh: "ประดิษฐ์เจ้ามอนสเตอร์ป๊อปอัป เกมดวลความไว ตลับเมตรโซนาร์ ตู้เซฟรหัสลับ และแล็บพลังงานคู่!",
-      ctaEn: "Explore 12 Intermediate Projects →"
+      ctaEn: "Explore 20 Intermediate Projects →"
     },
     Complex: {
       key: "Complex",
@@ -61,7 +61,7 @@
       titleTh: "ระบบหุ่นยนต์ เรดาร์ สโคป และสองสมองกล",
       descEn: "Engineer 2-wheel rovers, 2.4 GHz RF spectrum scanners, OLED oscilloscopes, MP3 jukeboxes & DJ sequencers!",
       descTh: "สร้างหุ่นยนต์รถสำรวจ สแกนคลื่น Wi-Fi 2.4 GHz ออสซิลโลสโคป ตู้เพลง MP3 และเครื่องสร้างบีตดีเจ!",
-      ctaEn: "Explore 12 Complex Projects →"
+      ctaEn: "Explore 20 Complex Projects →"
     }
   };
 
@@ -306,8 +306,9 @@
     } else {
       centerNav.innerHTML = ["Beginner", "Intermediate", "Complex"]
         .map((lvl) => {
+          const cnt = ALL_PROJECTS.filter((p) => p.level === lvl).length;
           const active = uiState.view === "level" && uiState.currentLevel === lvl;
-          return `<button class="jump-pill ${active ? "active-lvl-pill" : ""}" data-navlvl="${lvl}" type="button">${lvl} (12)</button>`;
+          return `<button class="jump-pill ${active ? "active-lvl-pill" : ""}" data-navlvl="${lvl}" type="button">${lvl} (${cnt})</button>`;
         })
         .join("");
       centerNav.querySelectorAll("[data-navlvl]").forEach((b) => {
@@ -331,7 +332,9 @@
 
   // ==================== SCREEN 1: 3-BUTTON LEVEL HOME ====================
   function renderHomeScreen() {
-    document.title = "Maker Coding Lab — Choose Your Level (36 STEM Projects)";
+    const totalAll = ALL_PROJECTS.length;
+    const perLvl = Math.round(totalAll / 3);
+    document.title = `Maker Coding Lab — Choose Your Level (${totalAll} STEM Projects)`;
     const totalUnlocked = ALL_PROJECTS.filter((p) => isProjUnlocked(p.id)).length;
 
     viewport.innerHTML = `
@@ -339,15 +342,15 @@
         <section class="home-hero-card">
           <div class="home-hero-top">
             <div>
-              <div class="kicker kicker-blue">MAKER INVENTION BOOK • 36 PROJECTS</div>
+              <div class="kicker kicker-blue">MAKER INVENTION BOOK • ${totalAll} PROJECTS</div>
               <h1 class="book-h1">Choose Your Maker Level!</h1>
               <div class="cover-th th" style="margin-bottom:10px;">เลือกระดับโปรเจกต์สิ่งประดิษฐ์ที่อยากเริ่มลุยได้เลย!</div>
               <p class="en" style="margin-bottom:4px;">
-                Explore <span class="hl-en">36 hands-on projects</span> across 3 levels—each with giant illustrations, wiring guides, and interactive <span class="hl-en">Bit-Bot Code X-Ray</span>!
+                Explore <span class="hl-en">${totalAll} hands-on projects</span> across 3 levels—each with giant illustrations, wiring guides, and interactive <span class="hl-en">Bit-Bot Code X-Ray</span>!
               </p>
               <p class="th" style="margin-bottom:0;">
-                รวมโปรเจกต์คัดสรรจากไอเดีย STEM ทั่วโลก <span class="hl-th">ครบ 36 โปรเจกต์</span> (ระดับละ 12 โปรเจกต์) ที่สร้างได้จริงจากชุดอุปกรณ์บนโต๊ะ!
-                ${totalUnlocked > 0 ? `<span class="hl-th">ปลดล็อกโค้ดแล้ว ${totalUnlocked}/36 โปรเจกต์</span>` : ""}
+                รวมโปรเจกต์คัดสรรจากไอเดีย STEM ทั่วโลก <span class="hl-th">ครบ ${totalAll} โปรเจกต์</span> (ระดับละ ${perLvl} โปรเจกต์) ที่สร้างได้จริงจากชุดอุปกรณ์บนโต๊ะ!
+                ${totalUnlocked > 0 ? `<span class="hl-th">ปลดล็อกโค้ดแล้ว ${totalUnlocked}/${totalAll} โปรเจกต์</span>` : ""}
               </p>
             </div>
             <div class="buddy-icon">${ART.bitbot_wave || ""}</div>
@@ -408,10 +411,13 @@
             <div class="pill-row" style="margin-bottom:0;">
               ${["Beginner", "Intermediate", "Complex"]
                 .map(
-                  (lk) => `
+                  (lk) => {
+                    const cnt = ALL_PROJECTS.filter((p) => p.level === lk).length;
+                    return `
                 <button class="lvl-filter-btn ${lk === m.key ? "active" : ""}" data-switchlvl="${lk}" type="button">
-                  ${lk} (12)
-                </button>`
+                  ${lk} (${cnt})
+                </button>`;
+                  }
                 )
                 .join("")}
             </div>
@@ -628,7 +634,7 @@
     viewport.innerHTML = `
       <div class="storybook-top-strip">
         <button class="back-pill-btn" id="backToLevelBtn" type="button">
-          ← Back to ${m.titleEn} (12 Projects)
+          ← Back to ${m.titleEn} (${lvlList.length} Projects)
         </button>
         <span class="proj-num-badge" style="font-size:0.98rem;padding:6px 16px;">
           ${proj.id} • Project ${idxInLvl + 1} of ${lvlList.length} in ${m.titleEn}
@@ -829,7 +835,7 @@
                 : `<span></span>`
             }
             <button class="back-pill-btn" id="bottomGalleryBtn" type="button">
-              📚 All 12 ${m.titleEn} Projects
+              📚 All ${lvlList.length} ${m.titleEn} Projects
             </button>
             ${
               nextProj
