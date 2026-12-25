@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Pop-Up Monster • Playful Giant-Illustrated Storybook Web Edition
-   Matches the approved cute 14-page SparkFun-inspired PDF aesthetic 100%:
-     - Airy, bright white storybook pages (zero cramped grey dashboard boxes!)
-     - Giant full-width 3D/vector isometric illustrations & cute Bit-Bot buddy
-     - Large >= 18pt-feel readable typography everywhere on phone, tablet & PC
+   Maker Coding Lab • 3-Level Playful Giant-Illustrated Storybook Web Edition
+   Matches the approved cute SparkFun-inspired PDF & Pop-Up Monster aesthetic:
+     - Screen 1: 3 Big Playful Illustrated Level Buttons (Beginner / Intermediate / Complex)
+     - Screen 2: 12-Project Visual Cover Gallery per Level (Top Hero Cover Art + Title)
+     - Screen 3: Full Airy White Giant-Illustrated Storybook Page for all 36 Projects
      - Dual-color language focus:
          English = Deep Ink Navy (#0f172a) + Warm Yellow Highlights (#fef08a)
          Thai    = Rich Ocean Teal (#0f766e) + Soft Mint Highlights (#ccfbf1)
@@ -47,19 +47,19 @@ body.lang-th-focus .en {
   opacity: 0.72;
 }
 
-/* ===== Soft Airy Floating Top Bar (Playful Pill Nav, NOT Dark ERP Bar) ===== */
+/* ===== Soft Airy Floating Top Bar ===== */
 .floating-nav {
   position: sticky;
   top: 0;
   z-index: 80;
-  background: rgba(255, 255, 255, 0.93);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 2px solid #e2e8f0;
   padding: 10px 16px;
 }
 
 .nav-inner {
-  max-width: 900px;
+  max-width: 980px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -68,11 +68,38 @@ body.lang-th-focus .en {
   flex-wrap: wrap;
 }
 
+.nav-left-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.home-pill-btn {
+  border: 2.5px solid #f59e0b;
+  background: #fffbeb;
+  color: #b45309;
+  font-size: 0.98rem;
+  font-weight: 900;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+
+.home-pill-btn:hover {
+  background: #f59e0b;
+  color: #ffffff;
+}
+
 .search-toggle-btn {
   border: 2.5px solid #38bdf8;
   background: #f0f9ff;
   color: #0369a1;
-  font-size: 1.0rem;
+  font-size: 0.98rem;
   font-weight: 900;
   padding: 8px 16px;
   border-radius: 999px;
@@ -97,6 +124,7 @@ body.lang-th-focus .en {
 
 .jump-pill {
   text-decoration: none;
+  border: none;
   color: #334155;
   background: #f1f5f9;
   font-size: 0.92rem;
@@ -104,9 +132,11 @@ body.lang-th-focus .en {
   padding: 7px 13px;
   border-radius: 999px;
   white-space: nowrap;
+  cursor: pointer;
 }
 
-.jump-pill:hover {
+.jump-pill:hover,
+.jump-pill.active-lvl-pill {
   background: #fef3c7;
   color: #b45309;
 }
@@ -137,7 +167,7 @@ body.lang-th-focus .en {
 
 /* ===== Slide-Down Search & Desk-Part Filter Drawer ===== */
 .search-drawer {
-  max-width: 900px;
+  max-width: 980px;
   margin: 14px auto 0 auto;
   padding: 0 14px;
 }
@@ -157,7 +187,7 @@ body.lang-th-focus .en {
   border: 2.5px solid #38bdf8;
   background: #f8fafc;
   color: #0f172a;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   font-weight: 700;
   padding: 12px 18px;
   margin: 12px 0;
@@ -191,7 +221,7 @@ body.lang-th-focus .en {
   border: 2px solid #e2e8f0;
   background: #ffffff;
   color: #0369a1;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 800;
   padding: 5px 13px;
   border-radius: 999px;
@@ -206,30 +236,381 @@ body.lang-th-focus .en {
 
 .catalog-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
   gap: 14px;
   margin-top: 14px;
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .cat-item {
   background: #f8fafc;
   border: 2.5px solid #cbd5e1;
   border-radius: 20px;
-  padding: 16px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
 }
 
-.cat-item.active-proj {
-  background: #f0f9ff;
+.cat-item:hover {
+  transform: translateY(-2px);
   border-color: #0284c7;
 }
 
-/* ===== Main Airy Storybook Sheet (Matches Approved 14-Page PDF!) ===== */
+.cat-item-body {
+  padding: 12px 14px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   SCREEN 1: 3-BUTTON LEVEL LANDING HOME SCREEN
+   ========================================================================== */
+.home-wrap {
+  max-width: 980px;
+  margin: 20px auto 0 auto;
+  padding: 0 16px;
+}
+
+.home-hero-card {
+  background: #ffffff;
+  border: 2.5px solid #e2e8f0;
+  border-radius: 30px;
+  padding: 32px 36px;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+  margin-bottom: 24px;
+}
+
+.home-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+@media (max-width: 680px) {
+  .home-hero-card {
+    padding: 24px 20px;
+  }
+  .home-hero-top {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+}
+
+.level-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .level-buttons-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.level-big-btn {
+  appearance: none;
+  text-align: left;
+  font-family: inherit;
+  background: #ffffff;
+  border: 4px solid #cbd5e1;
+  border-radius: 28px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.level-big-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 46px rgba(15, 23, 42, 0.14);
+}
+
+.level-big-btn.lvl-beginner {
+  border-color: #34d399;
+}
+.level-big-btn.lvl-beginner:hover {
+  border-color: #059669;
+}
+
+.level-big-btn.lvl-intermediate {
+  border-color: #fbbf24;
+}
+.level-big-btn.lvl-intermediate:hover {
+  border-color: #d97706;
+}
+
+.level-big-btn.lvl-complex {
+  border-color: #fb7185;
+}
+.level-big-btn.lvl-complex:hover {
+  border-color: #e11d48;
+}
+
+.level-btn-art {
+  width: 100%;
+  background: #0c253b;
+  border-bottom: 3px solid rgba(15, 23, 42, 0.08);
+}
+
+.level-btn-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.level-btn-body {
+  padding: 22px 22px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 8px;
+}
+
+.level-count-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.level-count-pill {
+  font-size: 0.92rem;
+  font-weight: 900;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.level-btn-title {
+  font-size: 1.9rem;
+  line-height: 1.12;
+  font-weight: 900;
+  color: var(--ink-en);
+  letter-spacing: -0.5px;
+}
+
+.level-btn-desc-en {
+  font-size: 1.08rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #334155;
+}
+
+.level-btn-desc-th {
+  font-size: 1.04rem;
+  line-height: 1.44;
+  font-weight: 600;
+  color: var(--ink-th);
+  margin-bottom: 8px;
+}
+
+.level-cta-bar {
+  margin-top: auto;
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 18px;
+  font-size: 1.08rem;
+  font-weight: 900;
+  text-align: center;
+  color: #ffffff;
+}
+
+.lvl-beginner .level-cta-bar {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+.lvl-intermediate .level-cta-bar {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+.lvl-complex .level-cta-bar {
+  background: linear-gradient(135deg, #f43f5e, #be123c);
+}
+
+/* ==========================================================================
+   SCREEN 2: 12-PROJECT VISUAL COVER GALLERY INSIDE EACH LEVEL
+   ========================================================================== */
+.gallery-wrap {
+  max-width: 980px;
+  margin: 20px auto 0 auto;
+  padding: 0 16px;
+}
+
+.gallery-header-card {
+  background: #ffffff;
+  border: 2.5px solid #e2e8f0;
+  border-radius: 28px;
+  padding: 26px 32px;
+  margin-bottom: 22px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+.back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.back-pill-btn {
+  border: 2.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 1.0rem;
+  font-weight: 900;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.back-pill-btn:hover {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+  color: #0369a1;
+}
+
+.cover-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+@media (max-width: 720px) {
+  .cover-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery-header-card {
+    padding: 22px 20px;
+  }
+}
+
+.project-cover-card {
+  appearance: none;
+  text-align: left;
+  font-family: inherit;
+  background: #ffffff;
+  border: 3px solid #cbd5e1;
+  border-radius: 28px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.project-cover-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+  box-shadow: 0 20px 44px rgba(2, 132, 199, 0.16);
+}
+
+.project-cover-art {
+  width: 100%;
+  background: #0c253b;
+}
+
+.project-cover-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project-cover-body {
+  padding: 18px 22px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+
+.project-cover-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.proj-num-badge {
+  font-size: 0.92rem;
+  font-weight: 900;
+  padding: 3px 13px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.proj-done-badge {
+  font-size: 0.88rem;
+  font-weight: 900;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #047857;
+}
+
+.project-cover-title-en {
+  font-size: 1.46rem;
+  line-height: 1.18;
+  font-weight: 900;
+  color: var(--ink-en);
+}
+
+.project-cover-title-th {
+  font-size: 1.18rem;
+  line-height: 1.38;
+  font-weight: 700;
+  color: var(--ink-th);
+}
+
+.proj-box-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.mini-box-chip {
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* ==========================================================================
+   SCREEN 3: MAIN AIRY WHITE STORYBOOK PAGE (ALL 36 PROJECTS!)
+   ========================================================================== */
+.storybook-top-strip {
+  max-width: 900px;
+  margin: 16px auto 12px auto;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .storybook {
   max-width: 900px;
-  margin: 18px auto 0 auto;
+  margin: 0 auto;
   background: var(--book-bg);
   border-radius: 30px;
   overflow: hidden;
@@ -239,7 +620,6 @@ body.lang-th-focus .en {
 
 @media (max-width: 920px) {
   .storybook {
-    margin-top: 0;
     border-radius: 0;
     border-left: none;
     border-right: none;
@@ -308,7 +688,7 @@ body.lang-th-focus .en {
 }
 
 h1.book-h1 {
-  font-size: 2.55rem;
+  font-size: 2.5rem;
   line-height: 1.08;
   font-weight: 900;
   color: var(--ink-en);
@@ -317,7 +697,7 @@ h1.book-h1 {
 }
 
 .cover-th {
-  font-size: 1.7rem;
+  font-size: 1.65rem;
   line-height: 1.3;
   font-weight: 800;
   color: var(--ink-th);
@@ -325,7 +705,7 @@ h1.book-h1 {
 }
 
 h2.book-h2 {
-  font-size: 2.05rem;
+  font-size: 2.02rem;
   line-height: 1.15;
   font-weight: 900;
   color: var(--ink-en);
@@ -342,10 +722,10 @@ h3.book-h3 {
 }
 
 @media (max-width: 640px) {
-  h1.book-h1 { font-size: 2.05rem; }
-  .cover-th  { font-size: 1.42rem; }
-  h2.book-h2 { font-size: 1.72rem; }
-  h3.book-h3 { font-size: 1.38rem; }
+  h1.book-h1 { font-size: 2.0rem; }
+  .cover-th  { font-size: 1.4rem; }
+  h2.book-h2 { font-size: 1.7rem; }
+  h3.book-h3 { font-size: 1.36rem; }
 }
 
 .en {
@@ -389,7 +769,7 @@ h3.book-h3 {
   font-family: Consolas, monospace;
 }
 
-/* ===== Cute Bit-Bot Buddy Speech Bubble (Exact PDF Style!) ===== */
+/* ===== Cute Bit-Bot Buddy Speech Bubble ===== */
 .buddy-row {
   display: flex;
   align-items: center;
@@ -417,7 +797,7 @@ h3.book-h3 {
   }
 }
 
-/* ===== Left-Accent Science / Feature Bars (Exact PDF Style!) ===== */
+/* ===== Left-Accent Science / Feature Bars ===== */
 .power-item {
   border-left: 8px solid #0ea5e9;
   padding-left: 16px;
@@ -427,7 +807,7 @@ h3.book-h3 {
 .power-item-rose  { border-left-color: #f43f5e; }
 .power-item-green { border-left-color: #10b981; }
 
-/* ===== Giant 2x2 Illustrated Desk Parts Grid (Pages 3 & 4 of PDF!) ===== */
+/* ===== Giant 2x2 Illustrated Desk Parts Grid ===== */
 .parts-header-bar {
   display: flex;
   align-items: center;
@@ -538,7 +918,7 @@ h3.book-h3 {
   color: var(--ink-th);
 }
 
-/* ===== Giant Full-Width Illustrations (100% Unshrunk!) ===== */
+/* ===== Giant Full-Width Illustrations ===== */
 .giant-art {
   width: 100%;
   margin: 12px 0 18px 0;
@@ -550,7 +930,7 @@ h3.book-h3 {
   display: block;
 }
 
-/* ===== Playful Interactive Mini Pop-Up Tester Bar ===== */
+/* ===== Playful Interactive Simulator Bar ===== */
 .play-sim-box {
   background: #fff1f2;
   border: 3px solid #fda4af;
@@ -578,7 +958,7 @@ h3.book-h3 {
   border: 2.5px solid #e11d48;
   background: #ffffff;
   color: #be123c;
-  font-size: 1.0rem;
+  font-size: 0.98rem;
   font-weight: 900;
   padding: 8px 16px;
   border-radius: 999px;
@@ -590,7 +970,7 @@ h3.book-h3 {
   color: #ffffff;
 }
 
-/* ===== Pastel Hookup Guide Lines (Exact Pages 9 & 10 of PDF!) ===== */
+/* ===== Pastel Hookup Guide Lines ===== */
 .wire-list {
   display: flex;
   flex-direction: column;
@@ -599,7 +979,7 @@ h3.book-h3 {
 }
 
 .wire-line {
-  font-size: 1.15rem;
+  font-size: 1.14rem;
   line-height: 1.4;
   font-weight: 700;
   color: var(--ink-en);
@@ -624,7 +1004,7 @@ h3.book-h3 {
   outline: 2.5px solid #10b981;
 }
 
-/* ===== Interactive Understand-to-Unlock Code Lab (PDF Dark Code Style!) ===== */
+/* ===== Interactive Understand-to-Unlock Code Lab ===== */
 .checkpoints-wrap {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
@@ -648,11 +1028,12 @@ h3.book-h3 {
 }
 
 .cp-title {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 900;
   color: #b45309;
   display: flex;
   justify-content: space-between;
+  gap: 6px;
 }
 
 .cp-card.solved .cp-title {
@@ -673,7 +1054,7 @@ h3.book-h3 {
   background: #ffffff;
   color: #0f172a;
   font-family: Consolas, monospace;
-  font-size: 1.08rem;
+  font-size: 1.04rem;
   font-weight: 900;
   cursor: pointer;
   padding: 6px 10px;
@@ -715,7 +1096,7 @@ h3.book-h3 {
   gap: 14px;
   padding: 4px 20px;
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   line-height: 1.38;
   font-weight: 700;
   white-space: pre;
@@ -775,7 +1156,7 @@ h3.book-h3 {
   min-height: 58px;
   border-radius: 18px;
   border: none;
-  font-size: 1.16rem;
+  font-size: 1.12rem;
   font-weight: 900;
   padding: 14px 22px;
   cursor: pointer;
@@ -798,9 +1179,9 @@ h3.book-h3 {
   border: 3px solid #0284c7;
   background: #ffffff;
   color: #0284c7;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   font-weight: 900;
-  padding: 14px 20px;
+  padding: 12px 20px;
   cursor: pointer;
 }
 
@@ -808,4 +1189,15 @@ h3.book-h3 {
   border-color: #cbd5e1;
   color: #94a3b8;
   cursor: not-allowed;
+}
+
+.bottom-proj-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 3px dashed #e2e8f0;
 }

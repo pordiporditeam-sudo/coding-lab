@@ -1,314 +1,512 @@
 /* ==========================================================================
-   Pop-Up Monster — Playful Giant-Illustrated Storybook Web App
-   Preserves 100% of the cute giant vector illustrations, Bit-Bot character,
-   airy white SparkFun-inspired layout, large typography, and dual-color
-   EN (#0f172a) + TH (#0f766e) highlights from the approved 14-page PDF—
-   while adding Web Search, Tap-to-Tick checklists, a Live Pop-Up Tester,
-   Tap-a-Line Bit-Bot Code X-Ray, and 3 Understand-to-Unlock Checkpoints!
+   Maker Coding Lab — 3-Level Playful Giant-Illustrated Storybook App
+   36 Complete Globally-Inspired STEM Projects:
+     - Beginner     : 12 Projects (B-01 .. B-12)
+     - Intermediate : 12 Projects (I-01 .. I-12, including Pop-Up Monster!)
+     - Complex      : 12 Projects (C-01 .. C-12)
+   Flow:
+     Screen 1 (#home)          -> 3 Big Playful Level Buttons
+     Screen 2 (#level/<Level>) -> 12-Project Cover Art Gallery (Hero Cover + Title)
+     Screen 3 (#project/<ID>)  -> Full Airy White Giant-Illustrated Storybook Page
    ========================================================================== */
 
 (function () {
   const ART = window.MAKER_ART || {};
+  const ENGINE = window.MAKER_SVG_ENGINE || {};
+  const PART_CATALOG = ENGINE.PART_CATALOG || {};
 
-  const CATALOG = [
-    {
-      id: "popup-monster",
-      titleEn: "Snack-Guard Pop-Up Monster!",
-      titleTh: "เจ้ามอนสเตอร์ป๊อปอัปเฝ้าคลังขนม!",
-      level: "Intermediate",
-      ready: true,
-      parts: ["#01 Pico", "#02 Resistors", "#05 Buzzer", "#11 OLED", "#13 Sonar", "#16 4×AA", "#17 RGB Ring", "SG90 Servo"]
+  const ALL_PROJECTS = [].concat(
+    window.PROJECTS_BEGINNER || [],
+    window.PROJECTS_INTERMEDIATE || [],
+    window.PROJECTS_COMPLEX || []
+  );
+
+  const PROJECT_MAP = {};
+  ALL_PROJECTS.forEach((p) => {
+    PROJECT_MAP[p.id] = p;
+  });
+
+  const LEVEL_META = {
+    Beginner: {
+      key: "Beginner",
+      cls: "lvl-beginner",
+      kickerCls: "kicker-green",
+      badge: "BEGINNER",
+      heroProjId: "B-01",
+      titleEn: "Beginner",
+      titleTh: "เริ่มต้นสร้างพื้นฐานวงจรและโค้ด",
+      descEn: "Master buttons, dials, light sensors, OLED faces, musical notes, and multimeter basics!",
+      descTh: "สนุกกับการต่อเซนเซอร์ ปุ่มกด เสียงดนตรี ไฟสีรุ้ง และหน้าจอ OLED ทีละก้าวอย่างมั่นใจ!",
+      ctaEn: "Explore 12 Beginner Projects →"
     },
-    {
-      id: "mood-dial",
-      titleEn: "Rainbow Mood Dial & Light Mixer",
-      titleTh: "วงล้อผสมสีรุ้งและโคมไฟปรับอารมณ์",
-      level: "Basic",
-      ready: false,
-      parts: ["#01 Pico", "#04 Knob", "#17 RGB Ring", "#18 Buttons"]
+    Intermediate: {
+      key: "Intermediate",
+      cls: "lvl-intermediate",
+      kickerCls: "",
+      badge: "INTERMEDIATE",
+      heroProjId: "I-01",
+      titleEn: "Intermediate",
+      titleTh: "ผสมผสานหลายโมดูล เกม และกลไกป๊อปอัป",
+      descEn: "Build Pop-Up Monster, 2-player reflex duels, joystick space games, PIN vaults & sonar tools!",
+      descTh: "ประดิษฐ์เจ้ามอนสเตอร์ป๊อปอัป เกมดวลความไว ตลับเมตรโซนาร์ ตู้เซฟรหัสลับ และแล็บพลังงานคู่!",
+      ctaEn: "Explore 12 Intermediate Projects →"
     },
-    {
-      id: "oled-dice",
-      titleEn: "Shake-to-Roll Digital OLED Dice",
-      titleTh: "ลูกเต๋าดิจิทัลเขย่าทอยแต้มบนจอ OLED",
-      level: "Basic",
-      ready: false,
-      parts: ["#01 Pico", "#05 Buzzer", "#08 Tilt", "#11 OLED"]
-    },
-    {
-      id: "pin-vault",
-      titleEn: "4×4 Keypad Secret Vault Alarm",
-      titleTh: "ตู้เซฟรหัสลับคีย์แพด 16 ปุ่ม",
-      level: "Intermediate",
-      ready: false,
-      parts: ["#01 Pico", "#05 Buzzer", "#11 OLED", "#12 Keypad", "#15 PIR", "SG90 Servo"]
-    },
-    {
-      id: "temp-lab",
-      titleEn: "Waterproof Drink Temperature Lab",
-      titleTh: "สถานีวัดอุณหภูมิน้ำเย็น-น้ำอุ่นแบบกันน้ำ",
-      level: "Intermediate",
-      ready: false,
-      parts: ["#01 Pico", "#02 Resistors", "#11 OLED", "#14 Temp Probe", "#17 RGB Ring"]
-    },
-    {
-      id: "radar-turret",
-      titleEn: "Joystick Radar Turret & Voice Alert",
-      titleTh: "ป้อมเรดาร์บังคับจอยสติ๊กพร้อมเสียงพูดจริง",
-      level: "Complex",
-      ready: false,
-      parts: ["#01 Pico", "#06 Joystick", "#11 OLED", "#13 Sonar", "#21 Voice", "SG90 Servo"]
+    Complex: {
+      key: "Complex",
+      cls: "lvl-complex",
+      kickerCls: "kicker-rose",
+      badge: "COMPLEX",
+      heroProjId: "C-04",
+      titleEn: "Complex",
+      titleTh: "ระบบหุ่นยนต์ เรดาร์ สโคป และสองสมองกล",
+      descEn: "Engineer 2-wheel rovers, 2.4 GHz RF spectrum scanners, OLED oscilloscopes, MP3 jukeboxes & DJ sequencers!",
+      descTh: "สร้างหุ่นยนต์รถสำรวจ สแกนคลื่น Wi-Fi 2.4 GHz ออสซิลโลสโคป ตู้เพลง MP3 และเครื่องสร้างบีตดีเจ!",
+      ctaEn: "Explore 12 Complex Projects →"
     }
+  };
+
+  // Exact 8 desk cards for flagship I-01 Pop-Up Monster (100% preserved!)
+  const CHOMPY_PARTS = [
+    { id: "p1", badge: "BOX #01", cls: "", svg: ART.part_pico, en: '<span class="hl-en">RP2040-S Pico</span> &amp; Board', th: "บอร์ดสมองกล USB-C และโพรโทบอร์ด 400 จุด" },
+    { id: "p2", badge: "BOX #13", cls: "", svg: ART.part_sonar, en: '<span class="hl-en">HC-SR04</span> Ultrasonic', th: "เซนเซอร์โซนาร์วัดระยะทางด้วยเสียง" },
+    { id: "p3", badge: "BOX #11", cls: "", svg: ART.part_oled, en: '<span class="hl-en">0.91" OLED</span> Display', th: "จอโอแอลอีดีแสดงสีหน้ามอนสเตอร์" },
+    { id: "p4", badge: "BOX #17", cls: "", svg: ART.part_ring, en: '<span class="hl-en">12-LED RGB</span> Ring', th: "วงแหวนไฟสีรุ้งแจ้งเตือน 12 ดวง" },
+    { id: "p5", badge: "BOX #05", cls: "", svg: ART.part_buzzer, en: '<span class="hl-en">KY-006</span> Piezo Buzzer', th: "ลำโพงเปียโซส่งเสียงไซเรนเตือน" },
+    { id: "p6", badge: "BOX #02 & #16", cls: "", svg: ART.part_power, en: '<span class="hl-en">1kΩ + 2kΩ</span> &amp; 4×AA Pack', th: "ตัวต้านทานแบ่งแรงดันและรางถ่าน 6V" },
+    { id: "p7", badge: "MAKER GEAR", cls: "part-badge-own", svg: ART.part_servo, en: '<span class="hl-en">SG90 360°</span> &amp; <span class="hl-en">1N4002</span>', th: "เซอร์โวมอเตอร์ 360° และไดโอดลดแรงดัน" },
+    { id: "p8", badge: "CRAFT GEAR", cls: "part-badge-craft", svg: ART.part_craft, en: '<span class="hl-en">Paperclip</span>, Card &amp; Tape', th: "คลิปหนีบกระดาษ กระดาษแข็ง และเทปใส" }
   ];
 
   const FILTER_CHIPS = [
-    "#01 Pico", "#04 Knob", "#05 Buzzer", "#06 Joystick",
-    "#11 OLED", "#12 Keypad", "#13 Sonar", "#14 Temp Probe",
-    "#17 RGB Ring", "#18 Buttons", "#21 Voice", "SG90 Servo"
+    { key: "b13", lbl: "#13 Sonar" },
+    { key: "b11", lbl: "#11 OLED" },
+    { key: "b17", lbl: "#17 RGB Ring" },
+    { key: "b12", lbl: "#12 RGB Strip" },
+    { key: "b04", lbl: "#04 Knob" },
+    { key: "b05", lbl: "#05 Buzzer" },
+    { key: "b14", lbl: "#14 Joystick" },
+    { key: "b18", lbl: "#18 Arcade Btn" },
+    { key: "b19", lbl: "#19 Keypad" },
+    { key: "b20", lbl: "#20 Slide Fader" },
+    { key: "b08", lbl: "#08 Temp Probe" },
+    { key: "b07", lbl: "#07 PIR Motion" },
+    { key: "b10", lbl: "#10 IR Beam" },
+    { key: "b15", lbl: "#15 2.4G Radio" },
+    { key: "b21", lbl: "#21 MP3 Speaker" },
+    { key: "b24", lbl: "#23/#24 Meters" },
+    { key: "servo", lbl: "SG90 Servo" },
+    { key: "nano", lbl: "Arduino Nano" }
   ];
 
-  const PARTS = [
-    { id: "p1", badge: "BOX #01", cls: "", art: ART.part_pico, en: '<span class="hl-en">RP2040-S Pico</span> &amp; Board', th: "บอร์ดสมองกล USB-C และโพรโทบอร์ด 400 จุด" },
-    { id: "p2", badge: "BOX #13", cls: "", art: ART.part_sonar, en: '<span class="hl-en">HC-SR04</span> Ultrasonic', th: "เซนเซอร์โซนาร์วัดระยะทางด้วยเสียง" },
-    { id: "p3", badge: "BOX #11", cls: "", art: ART.part_oled, en: '<span class="hl-en">0.91" OLED</span> Display', th: "จอโอแอลอีดีแสดงสีหน้ามอนสเตอร์" },
-    { id: "p4", badge: "BOX #17", cls: "", art: ART.part_ring, en: '<span class="hl-en">12-LED RGB</span> Ring', th: "วงแหวนไฟสีรุ้งแจ้งเตือน 12 ดวง" },
-    { id: "p5", badge: "BOX #05", cls: "", art: ART.part_buzzer, en: '<span class="hl-en">KY-006</span> Piezo Buzzer', th: "ลำโพงเปียโซส่งเสียงไซเรนเตือน" },
-    { id: "p6", badge: "BOX #02 & #16", cls: "", art: ART.part_power, en: '<span class="hl-en">1kΩ + 2kΩ</span> &amp; 4×AA Pack', th: "ตัวต้านทานแบ่งแรงดันและรางถ่าน 6V" },
-    { id: "p7", badge: "MAKER GEAR", cls: "part-badge-own", art: ART.part_servo, en: '<span class="hl-en">SG90 360°</span> &amp; <span class="hl-en">1N4002</span>', th: "เซอร์โวมอเตอร์ 360° และไดโอดลดแรงดัน" },
-    { id: "p8", badge: "CRAFT GEAR", cls: "part-badge-craft", art: ART.part_craft, en: '<span class="hl-en">Paperclip</span>, Card &amp; Tape', th: "คลิปหนีบกระดาษ กระดาษแข็ง และเทปใส" }
-  ];
-
-  const CHECKPOINTS = [
-    {
-      id: "cp1",
-      tag: "Slot [1] • Pin Match",
-      qEn: 'Look at Hookup (1/2) above: which pin fires HC-SR04 <span class="hl-en">Trig</span>?',
-      qTh: 'ดูผังต่อสายชุดที่ 1 ด้านบน: ขาไหนสั่งยิงเสียงออกไปที่ขา <span class="hl-th">Trig</span>?',
-      opts: [
-        { v: "0", lbl: "Pin 0", ok: false, en: "GP0 is OLED SDA! Trace the blue Trig wire.", th: "ขา GP0 ใช้ต่อจอ OLED ค่ะ ลองไล่สายสีฟ้าจากขา Trig นะคะ" },
-        { v: "2", lbl: "Pin 2", ok: true,  en: "Spot on! Trig connects to GP2!", th: "ถูกต้องเลยค่ะ! ขา Trig ต่อเข้าที่ขา GP2" },
-        { v: "16", lbl: "Pin 16", ok: false, en: "GP16 controls the SG90 servo!", th: "ขา GP16 ใช้สั่งหมุนเซอร์โวค่ะ ลองดูขา Trig อีกทีนะคะ" }
-      ]
-    },
-    {
-      id: "cp2",
-      tag: "Slot [2] • Echo Physics",
-      qEn: 'Sound travels TO the hand and BACK. <span class="hl-en">Divide by</span> what for 1-way distance?',
-      qTh: 'เสียงวิ่ง <span class="hl-th">ไปชนมือแล้วเด้งกลับ</span> (2 เที่ยว) ต้องหารด้วยเลขอะไร?',
-      opts: [
-        { v: "2", lbl: "/ 2", ok: true, en: "Yes! Halving the round-trip gives exact cm!", th: "แม่นมากค่ะ! หาร 2 เพื่อให้เหลือระยะทางขาเดียวถึงมือ" },
-        { v: "10", lbl: "/ 10", ok: false, en: "Count the trips: Out (1) + Back (2)!", th: "นับจำนวนเที่ยวดูนะคะ: ขาไป (1) + ขากลับ (2) ค่ะ" },
-        { v: "100", lbl: "/ 100", ok: false, en: "0.0343 is already in cm/µs! Just halve it.", th: "0.0343 เป็นหน่วยซม.อยู่แล้วค่ะ แค่หารครึ่งระยะไป-กลับ" }
-      ]
-    },
-    {
-      id: "cp3",
-      tag: "Slot [3] • Guard Zone",
-      qEn: 'Pop up ONLY when a hand sneaks <span class="hl-en">closer</span> than your guard distance:',
-      qTh: 'ให้ชอมปี้ดีดตัวเฉพาะเมื่อมือเข้ามา <span class="hl-th">ใกล้กว่าระยะเฝ้ายาม</span>:',
-      opts: [
-        { v: "< 25", lbl: "< 25 cm", ok: true, en: "Awesome! Closer than 25 cm → POP UP!", th: "เยี่ยมเลยค่ะ! น้อยกว่า 25 ซม. → ดีดตัวร้องเตือนทันที!" },
-        { v: "< 15", lbl: "< 15 cm", ok: true, en: "Cool! Sneaky 15 cm close-range trap!", th: "เท่มากค่ะ! ตั้งกับดักระยะประชิด 15 ซม.!" },
-        { v: "> 25", lbl: "> 25 cm", ok: false, en: "'> 25' means FARTHER than 25 cm—he'd scream when nobody is there!", th: "'> 25' แปลว่าไกลกว่า 25 ซม. ชอมปี้จะร้องตอนไม่มีคนอยู่นะคะ!" }
-      ]
+  // Persistent per-project progress
+  let savedStore = {};
+  try {
+    savedStore = JSON.parse(localStorage.getItem("makerLabProgressV2") || "{}") || {};
+  } catch (_) {
+    savedStore = {};
+  }
+  function saveProgress() {
+    try {
+      localStorage.setItem("makerLabProgressV2", JSON.stringify(savedStore));
+    } catch (_) {}
+  }
+  function getProjState(pid) {
+    const p = PROJECT_MAP[pid];
+    if (!savedStore[pid]) {
+      savedStore[pid] = {
+        partsDone: {},
+        wiresDone: {},
+        ans: { cp1: null, cp2: null, cp3: null }
+      };
     }
-  ];
+    if (!uiState.perProj[pid]) {
+      uiState.perProj[pid] = {
+        simVal: p && p.sim ? p.sim.init : 50,
+        activeLine: 0,
+        hints: {}
+      };
+    }
+    return { persist: savedStore[pid], transient: uiState.perProj[pid] };
+  }
+  function isProjUnlocked(pid) {
+    const st = savedStore[pid];
+    return !!(st && st.ans && st.ans.cp1 && st.ans.cp2 && st.ans.cp3);
+  }
 
-  const state = {
+  const uiState = {
+    view: "home", // "home" | "level" | "project"
+    currentLevel: "Beginner",
+    currentProjId: "I-01",
     drawerOpen: false,
     q: "",
-    lvl: "All",
+    filterLvl: "All",
     partChip: null,
-    partsDone: {},
-    wiresDone: {},
-    simCm: 55,
     simBeep: false,
-    activeLine: 2,
-    ans: { cp1: null, cp2: null, cp3: null },
-    hints: {}
+    perProj: {}
   };
 
   let audioCtx = null;
-  function beep980() {
-    if (!state.simBeep) return;
+  function playBeep(hz) {
+    if (!uiState.simBeep) return;
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
       const o = audioCtx.createOscillator();
       const g = audioCtx.createGain();
       o.type = "square";
-      o.frequency.value = 980;
+      o.frequency.value = hz || 980;
       g.gain.value = 0.05;
       o.connect(g);
       g.connect(audioCtx.destination);
       o.start();
-      o.stop(audioCtx.currentTime + 0.12);
+      o.stop(audioCtx.currentTime + 0.11);
     } catch (_) {}
   }
 
-  function getCodeRows() {
-    const s1 = state.ans.cp1 ? `<span class="slot-ok">${state.ans.cp1}</span>` : `<span class="slot-q">[1: ? ]</span>`;
-    const s2 = state.ans.cp2 ? `<span class="slot-ok">${state.ans.cp2}</span>` : `<span class="slot-q">[2: ? ]</span>`;
-    const s3 = state.ans.cp3 ? `<span class="slot-ok">${state.ans.cp3.replace("<", "&lt;")}</span>` : `<span class="slot-q">[3: ? ]</span>`;
-
-    return [
-      { code: `<span class="kw">from</span> machine <span class="kw">import</span> Pin, PWM, I2C, time_pulse_us`, en: "Loads Pico's hardware tools: digital Pins, PWM pulses, I2C screen bus, and microsecond timer.", th: "ดึงเครื่องมือสั่งงานบอร์ด ทั้งขาสัญญาณ Pin, คลื่น PWM, จอ I2C และตัวจับเวลาไมโครวินาที" },
-      { code: `<span class="kw">import</span> neopixel, ssd1306, time`, en: "Imports drivers for the 12-LED RGB Ring (neopixel), OLED screen (ssd1306), and delays.", th: "นำเข้าชุดคำสั่งควบคุมวงแหวนไฟ 12 ดวง (neopixel), จอ OLED (ssd1306) และคำสั่งหน่วงเวลา" },
-      { code: `trig = Pin(${s1}, Pin.OUT); echo = Pin(<span class="nm">3</span>, Pin.IN)`, en: "GP2 fires the 40 kHz ultrasonic ping out; GP3 listens for the 3.3V echo coming back!", th: "ตั้งขา GP2 เป็นขาออกสั่งยิงคลื่นเสียง และ GP3 เป็นขาเข้ารอรับเสียงสะท้อนที่ลดแรงดันแล้ว", cp: "cp1" },
-      { code: `buz = PWM(Pin(<span class="nm">15</span>))`, en: "Connects the KY-006 piezo buzzer on GP15 to PWM so we can play a 980 Hz alarm tone.", th: "เปิดโหมด PWM ที่ขา GP15 เพื่อสั่งสั่นลำโพงเปียโซสร้างเสียงไซเรนเตือนภัย" },
-      { code: `srv = PWM(Pin(<span class="nm">16</span>)); srv.freq(<span class="nm">50</span>)`, en: "Servos listen to 50 pulses per second (50 Hz) on GP16 to spin or stop.", th: "ตั้งความถี่มาตรฐานเซอร์โว 50 Hz บนขา GP16 เพื่อสั่งหมุนดึงก้านลวด" },
-      { code: `np = neopixel.NeoPixel(Pin(<span class="nm">28</span>), <span class="nm">12</span>)`, en: "Sets up all 12 addressable RGB LEDs on single data pin GP28.", th: "ตั้งค่าหลอดไฟอัจฉริยะ RGB ทั้ง 12 ดวงที่ต่อพ่วงบนสายสัญญาณขา GP28" },
-      { code: `i2c = I2C(<span class="nm">0</span>, sda=Pin(<span class="nm">0</span>), scl=Pin(<span class="nm">1</span>))`, en: "Opens I2C bus 0 on GP0 (Data) and GP1 (Clock) for the OLED screen.", th: "เปิดช่องสื่อสาร I2C ที่ขา GP0 (ข้อมูล) และ GP1 (สัญญาณนาฬิกา) สำหรับจอภาพ" },
-      { code: `oled = ssd1306.SSD1306_I2C(<span class="nm">128</span>, <span class="nm">32</span>, i2c)`, en: "Creates our 128×32 pixel screen canvas to draw Chompy's cute expressions!", th: "สร้างหน้าจอกว้าง 128 สูง 32 พิกเซล สำหรับแสดงสีหน้าเจ้าชอมปี้" },
-      { code: `<span class="kw">def</span> <span class="fn">get_cm</span>():`, en: "Reusable radar function that returns the hand distance in centimetres.", th: "ฟังก์ชันเรดาร์วัดระยะทาง คืนค่ากลับมาเป็นหน่วยเซนติเมตร" },
-      { code: `    trig.low(); time.sleep_us(<span class="nm">2</span>); trig.high(); time.sleep_us(<span class="nm">10</span>); trig.low()`, en: "Fires a tiny 10-microsecond HIGH trigger pulse to launch the sonar wave!", th: "ส่งสัญญาณไฟ HIGH สั้น ๆ 10 ไมโครวินาที เพื่อสั่งยิงคลื่นเสียงอัลตราโซนิกออกไป" },
-      { code: `    t = time_pulse_us(echo, <span class="nm">1</span>, <span class="nm">25000</span>)`, en: "Counts microseconds while Echo is HIGH (25,000 µs timeout prevents freezing).", th: "จับเวลาเป็นไมโครวินาทีตอนขา Echo รับเสียงสะท้อน (มีตัวตัดเวลา 25,000 µs กันค้าง)" },
-      { code: `    <span class="kw">return</span> <span class="nm">999</span> <span class="kw">if</span> t &lt; <span class="nm">0</span> <span class="kw">else</span> (t * <span class="nm">0.0343</span>) / ${s2}`, en: "Multiplies time by speed of sound (0.0343 cm/µs) and divides by 2 for one-way distance!", th: "เอาเวลาคูณความเร็วเสียง 0.0343 แล้วหาร 2 (ตัดระยะไป-กลับ) ได้ระยะห่างจริงเป็นซม.!", cp: "cp2" },
-      { code: `<span class="kw">def</span> <span class="fn">spin</span>(us, ms):`, en: "Spins the 360° servo for 'ms' milliseconds, then sends 1500000 ns neutral brake!", th: "ฟังก์ชันหมุนเซอร์โว 360° ตามเวลาที่กำหนด แล้วส่งสัญญาณกลาง 1500000 ns เพื่อเบรกให้หยุด" },
-      { code: `    srv.duty_ns(us * <span class="nm">1000</span>); time.sleep_ms(ms); srv.duty_ns(<span class="nm">1500000</span>)`, en: "1800 spins up, 1200 spins back down, and 1500000 stops the motor cleanly.", th: "1800 หมุนดึงตัวชอมปี้ขึ้น, 1200 ผ่อนกลับลงนอน และ 1500000 สั่งหยุดหมุนทันที" },
-      { code: `<span class="kw">def</span> <span class="fn">mood</span>(txt, r, g):`, en: "Helper function that updates both the OLED face and RGB Ring colour together!", th: "ฟังก์ชันเปลี่ยนข้อความใบหน้าบนจอ OLED พร้อมเปลี่ยนสีวงแหวนไฟในคำสั่งเดียว" },
-      { code: `    oled.fill(<span class="nm">0</span>); oled.text(txt, <span class="nm">0</span>, <span class="nm">12</span>); oled.show(); np.fill((r, g, <span class="nm">0</span>)); np.write()`, en: "Clears old pixels with fill(0), draws new face text, and blasts RGB colour to all 12 LEDs.", th: "ล้างจอดำก่อนวาดข้อความใหม่ไม่ให้ตัวอักษรซ้อนกัน แล้วส่งสีไฟออกหลอดทั้ง 12 ดวง" },
-      { code: `up = <span class="kw">False</span>`, en: "Memory flag! Remembers if Chompy is already popped up so the 360° servo spins only once.", th: "ตัวแปรจำสถานะว่าชอมปี้ดีดตัวขึ้นหรือยัง มอเตอร์ 360° จะได้ไม่หมุนดึงซ้ำค้างตลอดเวลา" },
-      { code: `<span class="kw">while</span> <span class="kw">True</span>:`, en: "Main loop that guards your snack jar non-stop!", th: "ลูปหลักที่คอยตรวจเฝ้าโหลขนมซ้ำไปเรื่อย ๆ ไม่หยุดพัก!" },
-      { code: `    <span class="kw">if</span> <span class="fn">get_cm</span>() ${s3}:`, en: "Checks if a sneaky hand came closer than your guard threshold!", th: "เช็กว่ามีมือยื่นเข้ามาใกล้กว่าระยะเฝ้ายามที่เราตั้งไว้หรือไม่!", cp: "cp3" },
-      { code: `        <span class="fn">mood</span>(<span class="st">"(&gt;O&lt;) HANDS OFF!"</span>, <span class="nm">90</span>, <span class="nm">0</span>)`, en: "Shows angry face '(>O<) HANDS OFF!' and flashes the RGB ring bright red!", th: "โชว์หน้าดุ '(>O<) HANDS OFF!' บนจอ OLED พร้อมเปิดไฟวงแหวนสีแดงสด!" },
-      { code: `        <span class="kw">if not</span> up: <span class="fn">spin</span>(<span class="nm">1800</span>, <span class="nm">180</span>); up = <span class="kw">True</span>`, en: "Yanks the paperclip linkage for 0.18s so Chompy pops upright to 90°!", th: "สั่งเซอร์โวดึงก้านลวด 0.18 วินาที ให้ชอมปี้ดีดตัวตั้งฉาก 90° แล้วจำสถานะ up = True!" },
-      { code: `        buz.freq(<span class="nm">980</span>); buz.duty_u16(<span class="nm">25000</span>); time.sleep_ms(<span class="nm">120</span>); buz.duty_u16(<span class="nm">0</span>)`, en: "Beeps a 980 Hz siren pulse for 0.12s!", th: "ส่งเสียงร้องเตือนความถี่ 980 Hz เป็นจังหวะปี๊บ-ปี๊บ!" },
-      { code: `    <span class="kw">else</span>:`, en: "When the hand retreats safely outside the guard zone...", th: "เมื่อมือถอยออกไปพ้นระยะเฝ้ายามแล้ว..." },
-      { code: `        <span class="kw">if</span> up: <span class="fn">spin</span>(<span class="nm">1200</span>, <span class="nm">160</span>); up = <span class="kw">False</span>`, en: "Gently lowers Chompy back down flat to nap again!", th: "หมุนเซอร์โวย้อนกลับ 0.16 วินาที พับตัวชอมปี้ลงกลับไปนอนพักเหมือนเดิม" },
-      { code: `        <span class="fn">mood</span>(<span class="st">"(-_-) zZz SAFE"</span>, <span class="nm">0</span>, <span class="nm">25</span>); time.sleep_ms(<span class="nm">120</span>)`, en: "Shows sleepy face '(-_-) zZz SAFE' with calm green LEDs.", th: "ขึ้นหน้าหลับปุ๋ย '(-_-) zZz SAFE' พร้อมไฟสีเขียวสบายตา" }
-    ];
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
-  function rawPython() {
-    const p = state.ans.cp1 || "2";
-    const d = state.ans.cp2 || "2";
-    const c = state.ans.cp3 || "< 25";
-    return `from machine import Pin, PWM, I2C, time_pulse_us
-import neopixel, ssd1306, time
+  // Single-pass HTML-safe Python syntax highlighter + {{1|2|3}} slot renderer
+  const PY_TOKEN_RE = /("[^"]*"|'[^']*')|(\{\{([123])\}\})|\b(from|import|def|return|while|for|in|if|elif|else|and|or|not|try|except|pass|break|True|False)\b|\b(0x[0-9A-Fa-f]+|\d+(?:\.\d+)?)\b|([A-Za-z_]\w*)(?=\s*\()/g;
 
-trig = Pin(${p}, Pin.OUT)
-echo = Pin(3, Pin.IN)
-buz = PWM(Pin(15))
-srv = PWM(Pin(16)); srv.freq(50)
-np = neopixel.NeoPixel(Pin(28), 12)
-i2c = I2C(0, sda=Pin(0), scl=Pin(1))
-oled = ssd1306.SSD1306_I2C(128, 32, i2c)
-
-def get_cm():
-    trig.low(); time.sleep_us(2)
-    trig.high(); time.sleep_us(10)
-    trig.low()
-    t = time_pulse_us(echo, 1, 25000)
-    return 999 if t < 0 else (t * 0.0343) / ${d}
-
-def spin(us, ms):
-    srv.duty_ns(us * 1000)
-    time.sleep_ms(ms)
-    srv.duty_ns(1500000)
-
-def mood(txt, r, g):
-    oled.fill(0); oled.text(txt, 0, 12)
-    oled.show()
-    np.fill((r, g, 0)); np.write()
-
-up = False
-while True:
-    if get_cm() ${c}:
-        mood("(>O<) HANDS OFF!", 90, 0)
-        if not up:
-            spin(1800, 180); up = True
-        buz.freq(980); buz.duty_u16(25000)
-        time.sleep_ms(120); buz.duty_u16(0)
-    else:
-        if up:
-            spin(1200, 160); up = False
-        mood("(-_-) zZz SAFE", 0, 25)
-    time.sleep_ms(120)
-`;
+  function highlightPythonLine(rawLine, ansObj) {
+    let out = "";
+    let last = 0;
+    PY_TOKEN_RE.lastIndex = 0;
+    let m;
+    while ((m = PY_TOKEN_RE.exec(rawLine)) !== null) {
+      if (m.index > last) {
+        out += escHtml(rawLine.slice(last, m.index));
+      }
+      if (m[1]) {
+        out += `<span class="st">${escHtml(m[1])}</span>`;
+      } else if (m[2]) {
+        const slotIdx = m[3];
+        const key = "cp" + slotIdx;
+        const val = ansObj && ansObj[key];
+        out += val
+          ? `<span class="slot-ok">${escHtml(val)}</span>`
+          : `<span class="slot-q">[${slotIdx}: ? ]</span>`;
+      } else if (m[4]) {
+        out += `<span class="kw">${m[4]}</span>`;
+      } else if (m[5]) {
+        out += `<span class="nm">${m[5]}</span>`;
+      } else if (m[6]) {
+        out += `<span class="fn">${m[6]}</span>`;
+      }
+      last = PY_TOKEN_RE.lastIndex;
+    }
+    if (last < rawLine.length) {
+      out += escHtml(rawLine.slice(last));
+    }
+    return out;
   }
 
-  // ---------- Render Complete Cute Storybook ----------
-  const root = document.getElementById("storybookRoot");
+  function buildRawPython(proj, ansObj) {
+    const defaults = {};
+    (proj.checkpoints || []).forEach((cp) => {
+      const okOpt = (cp.opts || []).find((o) => o.ok);
+      defaults[cp.id] = (ansObj && ansObj[cp.id]) || (okOpt ? okOpt.v : "");
+    });
+    return (
+      (proj.lines || [])
+        .map((ln) =>
+          ln.c
+            .replace("{{1}}", defaults.cp1)
+            .replace("{{2}}", defaults.cp2)
+            .replace("{{3}}", defaults.cp3)
+        )
+        .join("\n") + "\n"
+    );
+  }
 
-  function renderBook() {
-    const pCount = Object.values(state.partsDone).filter(Boolean).length;
-    const solved = Object.values(state.ans).filter(Boolean).length;
-    const unlocked = solved === 3;
-    const rows = getCodeRows();
-    const cur = rows[state.activeLine] || rows[2];
-    const isAlert = state.simCm < 25;
+  function evalSimAlert(sim, val) {
+    const v = Number(val);
+    const c = Number(sim.cut);
+    if (sim.op === "<") return v < c;
+    if (sim.op === "<=") return v <= c;
+    if (sim.op === ">") return v > c;
+    if (sim.op === "==") return v === c;
+    return v >= c;
+  }
 
-    root.innerHTML = `
-      <!-- GIANT FULL-BLEED ISOMETRIC HERO COVER (FROM PAGE 1 OF APPROVED PDF!) -->
-      <div class="hero-art-bleed">${ART.hero_cover || ""}</div>
+  function partBadgesForCard(proj) {
+    return (proj.parts || []).slice(0, 5).map((pk) => {
+      const cat = PART_CATALOG[pk];
+      if (!cat) return pk.toUpperCase();
+      if (cat.badge.startsWith("BOX ")) return cat.badge;
+      if (pk === "servo" || pk === "servo2") return "SG90 Servo";
+      if (pk === "nano") return "Arduino Nano";
+      return "Craft";
+    });
+  }
 
-      <!-- CHAPTER 1: COVER INTRO & MISSION STORY WITH BIT-BOT -->
-      <section class="chapter" id="sec-story">
-        <div class="kicker">INTERMEDIATE</div>
-        <h1 class="book-h1">Snack-Guard Pop-Up Monster!</h1>
-        <div class="cover-th th">เจ้ามอนสเตอร์ป๊อปอัปเฝ้าคลังขนม!</div>
+  // ---------- URL Hash Router (#home, #level/Beginner, #project/I-01) ----------
+  function navigateTo(hash, skipScroll) {
+    if (window.location.hash !== hash) {
+      window.location.hash = hash;
+    } else {
+      applyRouteFromHash(skipScroll);
+    }
+  }
 
-        <p class="en">Build <span class="hl-en">Chompy</span>—a cheeky robot monster who naps beside your cookies and <span class="hl-en">JUMPS UP</span> when sneaky hands come close!</p>
-        <p class="th">ประดิษฐ์ <span class="hl-th">"เจ้าชอมปี้"</span> หุ่นยนต์มอนสเตอร์จอมกวนที่แกล้งหลับเฝ้าขนม และ <span class="hl-th">ดีดตัวป๊อปอัป</span> พร้อมร้องเตือนทันทีที่มีมือแอบย่องเข้ามาใกล้!</p>
+  function applyRouteFromHash(skipScroll) {
+    const h = decodeURIComponent(window.location.hash || "#home");
+    if (h.startsWith("#level/")) {
+      const lvl = h.slice(7);
+      if (LEVEL_META[lvl]) {
+        uiState.view = "level";
+        uiState.currentLevel = lvl;
+      } else {
+        uiState.view = "home";
+      }
+    } else if (h.startsWith("#project/")) {
+      const pid = h.slice(9);
+      if (PROJECT_MAP[pid]) {
+        uiState.view = "project";
+        uiState.currentProjId = pid;
+        uiState.currentLevel = PROJECT_MAP[pid].level;
+      } else {
+        uiState.view = "home";
+      }
+    } else {
+      uiState.view = "home";
+    }
+    renderTopCenterNav();
+    renderMainViewport();
+    if (!skipScroll) {
+      window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    }
+  }
 
-        <div class="buddy-row">
-          <div class="buddy-icon">${ART.bitbot_wave || ""}</div>
-          <div>
-            <div class="en">"Hi Maker! I'm <span class="hl-en">Bit-Bot</span>. Let's combine your sensor modules with an <span class="hl-en">SG90 servo</span>!"</div>
-            <div class="th" style="margin-bottom:0;">"สวัสดีนักประดิษฐ์! เราชื่อบิตบอท มาจับคู่โมดูลเซนเซอร์เข้ากับ <span class="hl-th">เซอร์โว SG90</span> กันเลย!"</div>
+  window.addEventListener("hashchange", () => applyRouteFromHash(false));
+
+  // ---------- Top Bar Center Navigation ----------
+  const centerNav = document.getElementById("dynamicCenterNav");
+  function renderTopCenterNav() {
+    if (uiState.view === "project") {
+      centerNav.innerHTML = `
+        <a class="jump-pill" href="#sec-story" data-secjump="sec-story">Story</a>
+        <a class="jump-pill" href="#sec-parts" data-secjump="sec-parts">Parts</a>
+        <a class="jump-pill" href="#sec-craft" data-secjump="sec-craft">Science</a>
+        <a class="jump-pill" href="#sec-hookup" data-secjump="sec-hookup">Hookup</a>
+        <a class="jump-pill" href="#sec-code" data-secjump="sec-code">Code Lab</a>
+      `;
+      centerNav.querySelectorAll("[data-secjump]").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const el = document.getElementById(a.getAttribute("data-secjump"));
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    } else {
+      centerNav.innerHTML = ["Beginner", "Intermediate", "Complex"]
+        .map((lvl) => {
+          const active = uiState.view === "level" && uiState.currentLevel === lvl;
+          return `<button class="jump-pill ${active ? "active-lvl-pill" : ""}" data-navlvl="${lvl}" type="button">${lvl} (12)</button>`;
+        })
+        .join("");
+      centerNav.querySelectorAll("[data-navlvl]").forEach((b) => {
+        b.addEventListener("click", () => navigateTo("#level/" + b.getAttribute("data-navlvl")));
+      });
+    }
+  }
+
+  // ---------- Render Main Viewport (Screen 1 / Screen 2 / Screen 3) ----------
+  const viewport = document.getElementById("appViewport");
+
+  function renderMainViewport() {
+    if (uiState.view === "home") {
+      renderHomeScreen();
+    } else if (uiState.view === "level") {
+      renderLevelGalleryScreen(uiState.currentLevel);
+    } else {
+      renderProjectStorybookScreen(PROJECT_MAP[uiState.currentProjId] || ALL_PROJECTS[0]);
+    }
+  }
+
+  // ==================== SCREEN 1: 3-BUTTON LEVEL HOME ====================
+  function renderHomeScreen() {
+    document.title = "Maker Coding Lab — Choose Your Level (36 STEM Projects)";
+    const totalUnlocked = ALL_PROJECTS.filter((p) => isProjUnlocked(p.id)).length;
+
+    viewport.innerHTML = `
+      <div class="home-wrap">
+        <section class="home-hero-card">
+          <div class="home-hero-top">
+            <div>
+              <div class="kicker kicker-blue">MAKER INVENTION BOOK • 36 PROJECTS</div>
+              <h1 class="book-h1">Choose Your Maker Level!</h1>
+              <div class="cover-th th" style="margin-bottom:10px;">เลือกระดับโปรเจกต์สิ่งประดิษฐ์ที่อยากเริ่มลุยได้เลย!</div>
+              <p class="en" style="margin-bottom:4px;">
+                Explore <span class="hl-en">36 hands-on projects</span> across 3 levels—each with giant illustrations, wiring guides, and interactive <span class="hl-en">Bit-Bot Code X-Ray</span>!
+              </p>
+              <p class="th" style="margin-bottom:0;">
+                รวมโปรเจกต์คัดสรรจากไอเดีย STEM ทั่วโลก <span class="hl-th">ครบ 36 โปรเจกต์</span> (ระดับละ 12 โปรเจกต์) ที่สร้างได้จริงจากชุดอุปกรณ์บนโต๊ะ!
+                ${totalUnlocked > 0 ? `<span class="hl-th">ปลดล็อกโค้ดแล้ว ${totalUnlocked}/36 โปรเจกต์</span>` : ""}
+              </p>
+            </div>
+            <div class="buddy-icon">${ART.bitbot_wave || ""}</div>
           </div>
-        </div>
+        </section>
 
-        <h3 class="book-h3">Science Powers You'll Gain</h3>
-        <div class="power-item">
-          <div class="en">1. <span class="hl-en">Ultrasonic Echolocation</span> — Measure distance with 40 kHz waves.</div>
-          <div class="th" style="margin-bottom:0;">วัดระยะทางด้วย <span class="hl-th">คลื่นเสียงความถี่สูง 40 kHz</span> เหมือนค้างคาว</div>
-        </div>
-        <div class="power-item power-item-amber">
-          <div class="en">2. <span class="hl-en">Voltage Divider</span> — Step 5V Echo down to 3.3V (1kΩ + 2kΩ).</div>
-          <div class="th" style="margin-bottom:0;"><span class="hl-th">วงจรแบ่งแรงดันไฟฟ้า</span> ลดไฟ 5V เหลือ 3.3V อย่างปลอดภัย</div>
-        </div>
-        <div class="power-item power-item-rose" style="margin-bottom:0;">
-          <div class="en">3. <span class="hl-en">Linkage Mechanics</span> — Turn motor spin into a 90° pop-up jump!</div>
-          <div class="th" style="margin-bottom:0;"><span class="hl-th">กลไกก้านกระทุ้ง</span> เปลี่ยนแรงหมุนมอเตอร์เป็นแรงดึงป๊อปอัป 90°!</div>
-        </div>
-      </section>
+        <!-- 3 BIG PLAYFUL LEVEL BUTTONS -->
+        <section class="level-buttons-grid" aria-label="Choose Project Level">
+          ${["Beginner", "Intermediate", "Complex"]
+            .map((lvlKey) => {
+              const m = LEVEL_META[lvlKey];
+              const sampleProj = PROJECT_MAP[m.heroProjId] || ALL_PROJECTS[0];
+              const coverSvg = ENGINE.renderHeroCoverSVG(sampleProj);
+              const lvlList = ALL_PROJECTS.filter((p) => p.level === lvlKey);
+              const doneCnt = lvlList.filter((p) => isProjUnlocked(p.id)).length;
 
-      <!-- CHAPTER 2: GIANT ILLUSTRATED DESK PARTS (PAGES 3 & 4 OF PDF!) -->
-      <section class="chapter" id="sec-parts">
-        <div class="parts-header-bar">
-          <h2 class="book-h2" style="margin-bottom:0;">What You Need on Your Desk</h2>
-          <span class="parts-counter-pill" id="partsCounterPill">✓ ${pCount} / 8 Ready on Desk</span>
-        </div>
-        <p class="th">แตะที่การ์ดอุปกรณ์แต่ละชิ้นเมื่อหยิบเตรียมไว้บนโต๊ะครบแล้วได้เลยค่ะ</p>
+              return `
+                <button class="level-big-btn ${m.cls}" data-picklevel="${lvlKey}" type="button">
+                  <div class="level-btn-art">${coverSvg}</div>
+                  <div class="level-btn-body">
+                    <div class="level-count-row">
+                      <span class="kicker ${m.kickerCls}" style="margin-bottom:0;">${m.badge}</span>
+                      <span class="level-count-pill">${lvlList.length} Projects${doneCnt ? ` • ✓ ${doneCnt}` : ""}</span>
+                    </div>
+                    <div class="level-btn-title">${m.titleEn}</div>
+                    <div class="level-btn-desc-en en">${m.descEn}</div>
+                    <div class="level-btn-desc-th th">${m.descTh}</div>
+                    <div class="level-cta-bar">${m.ctaEn}</div>
+                  </div>
+                </button>
+              `;
+            })
+            .join("")}
+        </section>
+      </div>
+    `;
 
-        <div class="parts-grid" id="partsGridArea">
-          ${PARTS.map((p) => {
-            const ck = !!state.partsDone[p.id];
-            return `
-              <div class="part-card ${ck ? "checked" : ""}" data-partcard="${p.id}">
-                <div class="part-card-head">
-                  <span class="part-badge ${p.cls}">${p.badge}</span>
-                  <span class="part-tick">${ck ? "✓ Ready!" : "Tap ✓"}</span>
-                </div>
-                <div class="giant-art" style="margin:0;">${p.art || ""}</div>
-                <div class="part-title-en">${p.en}</div>
-                <div class="part-title-th th" style="margin-bottom:0;">${p.th}</div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      </section>
+    viewport.querySelectorAll("[data-picklevel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navigateTo("#level/" + btn.getAttribute("data-picklevel"));
+      });
+    });
+  }
 
-      <!-- CHAPTER 3: SCIENCE CONCEPTS (BAT SONAR & 3D PAPERCLIP LINKAGE) -->
+  // ==================== SCREEN 2: 12-PROJECT COVER GALLERY ====================
+  function renderLevelGalleryScreen(lvlKey) {
+    const m = LEVEL_META[lvlKey] || LEVEL_META.Beginner;
+    const list = ALL_PROJECTS.filter((p) => p.level === m.key);
+    document.title = `${m.titleEn} Projects (${list.length}) — Maker Coding Lab`;
+
+    viewport.innerHTML = `
+      <div class="gallery-wrap">
+        <section class="gallery-header-card">
+          <div class="back-row">
+            <button class="back-pill-btn" id="backToHomeBtn" type="button">
+              ← Back to 3 Levels
+            </button>
+            <div class="pill-row" style="margin-bottom:0;">
+              ${["Beginner", "Intermediate", "Complex"]
+                .map(
+                  (lk) => `
+                <button class="lvl-filter-btn ${lk === m.key ? "active" : ""}" data-switchlvl="${lk}" type="button">
+                  ${lk} (12)
+                </button>`
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="kicker ${m.kickerCls}">${m.badge} • ${list.length} PROJECTS</div>
+          <h1 class="book-h1">${m.titleEn} Inventions</h1>
+          <div class="cover-th th" style="margin-bottom:8px;">${m.titleTh} (ครบ ${list.length} โปรเจกต์)</div>
+          <p class="en" style="margin-bottom:4px;">${m.descEn}</p>
+          <p class="th" style="margin-bottom:0;">แตะที่ภาพปกโปรเจกต์ใบไหนก็ได้เพื่อเปิดหน้าคู่มือนิทานภาพประกอบและห้องทดลองโค้ดค่ะ</p>
+        </section>
+
+        <!-- 12 GIANT COVER CARDS (TOP HERO ART + PROJECT TITLE) -->
+        <section class="cover-gallery-grid">
+          ${list
+            .map((proj, idx) => {
+              const unlocked = isProjUnlocked(proj.id);
+              const chips = partBadgesForCard(proj);
+              return `
+                <button class="project-cover-card" data-openproj="${proj.id}" type="button">
+                  <div class="project-cover-art">${ENGINE.renderHeroCoverSVG(proj)}</div>
+                  <div class="project-cover-body">
+                    <div class="project-cover-meta">
+                      <span class="proj-num-badge">${proj.id} • Project ${idx + 1} of ${list.length}</span>
+                      ${unlocked ? `<span class="proj-done-badge">✓ Code Unlocked</span>` : ""}
+                    </div>
+                    <div class="project-cover-title-en">${proj.titleEn}</div>
+                    <div class="project-cover-title-th th" style="margin-bottom:0;">${proj.titleTh}</div>
+                    <div class="proj-box-chips">
+                      ${chips.map((c) => `<span class="mini-box-chip">${c}</span>`).join("")}
+                    </div>
+                  </div>
+                </button>
+              `;
+            })
+            .join("")}
+        </section>
+      </div>
+    `;
+
+    document.getElementById("backToHomeBtn").addEventListener("click", () => navigateTo("#home"));
+    viewport.querySelectorAll("[data-switchlvl]").forEach((b) => {
+      b.addEventListener("click", () => navigateTo("#level/" + b.getAttribute("data-switchlvl")));
+    });
+    viewport.querySelectorAll("[data-openproj]").forEach((card) => {
+      card.addEventListener("click", () => navigateTo("#project/" + card.getAttribute("data-openproj")));
+    });
+  }
+
+  // ==================== SCREEN 3: FULL GIANT-ILLUSTRATED STORYBOOK ====================
+  function renderProjectStorybookScreen(proj) {
+    document.title = `${proj.titleEn} — Maker Coding Lab`;
+    const m = LEVEL_META[proj.level] || LEVEL_META.Intermediate;
+    const { persist, transient } = getProjState(proj.id);
+
+    const lvlList = ALL_PROJECTS.filter((p) => p.level === proj.level);
+    const idxInLvl = lvlList.findIndex((p) => p.id === proj.id);
+    const prevProj = idxInLvl > 0 ? lvlList[idxInLvl - 1] : null;
+    const nextProj = idxInLvl >= 0 && idxInLvl < lvlList.length - 1 ? lvlList[idxInLvl + 1] : null;
+
+    // Desk Parts list
+    const partCards = proj.isFlagshipChompy
+      ? CHOMPY_PARTS
+      : (proj.parts || []).map((pk, idx) => {
+          const cat = PART_CATALOG[pk] || PART_CATALOG.b01;
+          return {
+            id: "p_" + idx + "_" + pk,
+            badge: cat.badge,
+            cls: cat.cls || "",
+            svg: cat.svg,
+            en: cat.en,
+            th: cat.th
+          };
+        });
+
+    const pCount = partCards.filter((pc) => !!persist.partsDone[pc.id]).length;
+    const solvedCount = ["cp1", "cp2", "cp3"].filter((k) => !!persist.ans[k]).length;
+    const unlocked = solvedCount === 3;
+
+    const lines = proj.lines || [];
+    const safeLineIdx = Math.min(Math.max(0, transient.activeLine || 0), Math.max(0, lines.length - 1));
+    const curLine = lines[safeLineIdx] || { en: "", th: "" };
+
+    const sim = proj.sim;
+    const isAlert = evalSimAlert(sim, transient.simVal);
+
+    // Chapter 3 & 4 (Bespoke 4-diagram Chompy craft vs Parametric Giant Science Concept + Simulator)
+    const scienceAndCraftHTML = proj.isFlagshipChompy
+      ? `
       <section class="chapter">
         <div class="kicker kicker-blue">SCIENCE CONCEPT 1</div>
         <h2 class="book-h2">How Chompy Sees: Bat Sonar!</h2>
         <div class="giant-art">${ART.sonar_diagram || ""}</div>
-
-        <p class="en">Speaker <span class="hl-en">"T"</span> fires an ultrasonic <span class="hl-en">40 kHz</span> ping. When a hand steps closer than <span class="hl-en">25 cm</span>, the echo bounces back into microphone <span class="hl-en">"R"</span>!</p>
-        <p class="th">ลำโพงข้าง "T" ยิงคลื่นเสียงความถี่สูง 40 kHz ออกไป เมื่อมีมือยื่นเข้ามาใกล้กว่า <span class="hl-th">25 ซม.</span> <span class="hl-th">เสียงสะท้อน (Echo)</span> จะเด้งกลับเข้าไมโครโฟนข้าง "R"!</p>
-
+        <p class="en">${proj.conceptEn}</p>
+        <p class="th">${proj.conceptTh}</p>
         <div class="power-item power-item-amber" style="margin-bottom:0;">
           <div class="en">Why <span class="hl-en">1kΩ + 2kΩ</span>? Dividing <span class="hl-en">5V → 3.3V</span>!</div>
           <div class="th" style="margin-bottom:0;">ขา Echo ส่งไฟ 5V ออกมา ตัวต้านทานคู่จึงช่วย <span class="hl-th">แบ่งแรงดันไฟฟ้าเหลือ 3.3V</span> เพื่อปกป้องชิป RP2040!</div>
@@ -319,20 +517,17 @@ while True:
         <div class="kicker">SCIENCE CONCEPT 2</div>
         <h2 class="book-h2">How Chompy Jumps: Wire Linkage!</h2>
         <div class="giant-art">${ART.paperclip_diagram || ""}</div>
-
         <p class="en">Unbend 1 metal paperclip into an L-shaped push-pull rod (<span class="hl-en">2.5 cm + 7 cm</span>) with a tiny <span class="hl-en">3 mm Z-hook</span> on the tip.</p>
         <p class="th">กางคลิปหนีบกระดาษเหล็ก 1 ตัว ดัดเป็น <span class="hl-th">ก้านส่งกำลังรูปตัว L</span> (ยาว 2.5 ซม. และ 7 ซม.) แล้วพับปลายสุดเป็น <span class="hl-th">ตะขอตัว Z ยาว 3 มม.</span></p>
-
         <div class="buddy-row buddy-row-amber" style="margin-bottom:0;">
           <div class="buddy-icon">${ART.bitbot_goggles || ""}</div>
           <div>
-            <div class="en"><span class="hl-en">Clear tape</span> holds the 2.5 cm arm flat behind Chompy—zero hot glue needed!</div>
-            <div class="th" style="margin-bottom:0;">ใช้แค่ <span class="hl-th">เทปใส</span> แปะทาบก้านส่วน 2.5 ซม. ไว้ด้านหลังตัวชอมปี้ได้เลย ไม่ต้องใช้ปืนกาวร้อน!</div>
+            <div class="en">${proj.gogglesEn}</div>
+            <div class="th" style="margin-bottom:0;">${proj.gogglesTh}</div>
           </div>
         </div>
       </section>
 
-      <!-- CHAPTER 4: GIANT CRAFT STEPS 1, 2 & 3 + INTERACTIVE POP-UP PLAY BAR -->
       <section class="chapter">
         <div class="kicker kicker-rose">CRAFT BUILD (1/2)</div>
         <h2 class="book-h2">Steps 1 &amp; 2: Cut &amp; Hook the Arm!</h2>
@@ -345,267 +540,415 @@ while True:
         <div class="giant-art">${ART.popup_states || ""}</div>
         <p class="en"><span class="hl-en">360° Servo Secret:</span> Tape a small folded <span class="hl-en">card stopper</span> behind Chompy so a short <span class="hl-en">0.18-second</span> spin pulls him upright to 90° every time!</p>
         <p class="th">เคล็ดลับเซอร์โว 360°: แปะกระดาษแข็งพับเป็น <span class="hl-th">เสากั้นด้านหลัง</span> เมื่อสั่งหมุนสั้น ๆ <span class="hl-th">0.18 วินาที</span> ตัวชอมปี้จะตั้งฉาก 90° เป๊ะทุกครั้ง!</p>
+        ${renderSimWidgetHTML(sim, transient.simVal, isAlert)}
+      </section>
+      `
+      : `
+      <section class="chapter" id="sec-craft">
+        <div class="kicker kicker-blue">HOW IT WORKS • SCIENCE &amp; LOGIC</div>
+        <h2 class="book-h2">Input → Pico Brain → Output!</h2>
+        <div class="giant-art">${ENGINE.renderConceptSVG(proj)}</div>
 
-        <!-- Playful Interactive Distance Slider Tester -->
-        <div class="play-sim-box">
-          <div class="en" id="simLiveStatus">
-            🎮 Test Chompy's Radar: <span class="hl-en">${state.simCm} cm</span> →
-            ${isAlert ? '<span style="color:#e11d48;">BOING! 90° POP UP! (&gt;O&lt;) HANDS OFF!</span>' : '<span style="color:#059669;">Napping Flat (-_-) zZz SAFE</span>'}
-          </div>
-          <div class="th" style="margin-bottom:4px;">ลองเลื่อนระยะมือเล่นดูได้เลยค่ะ ถ้าน้อยกว่า 25 ซม. เจ้าชอมปี้จะดีดตัวพร้อมร้องเตือน!</div>
-          <div class="sim-slider-row">
-            <input id="simRangeInput" class="sim-range" type="range" min="5" max="75" value="${state.simCm}" />
-            <button class="sim-pill-btn ${isAlert ? "active-alert" : ""}" id="simSneakBtn" type="button">👋 Sneak Hand (12 cm)</button>
-            <button class="sim-pill-btn" id="simSafeBtn" type="button" style="border-color:#059669;color:#047857;">🏃 Step Back (55 cm)</button>
-            <button class="sim-pill-btn" id="simSoundBtn" type="button" style="border-color:#0284c7;color:#0369a1;">
-              ${state.simBeep ? "🔊 Beep: ON" : "🔇 Beep: OFF"}
-            </button>
+        <p class="en">${proj.conceptEn}</p>
+        <p class="th">${proj.conceptTh}</p>
+
+        <div class="buddy-row buddy-row-amber">
+          <div class="buddy-icon">${ART.bitbot_goggles || ""}</div>
+          <div>
+            <div class="en">${proj.gogglesEn}</div>
+            <div class="th" style="margin-bottom:0;">${proj.gogglesTh}</div>
           </div>
         </div>
-      </section>
 
-      <!-- CHAPTER 5: GIANT BREADBOARD HOOKUP (1/2) & (2/2) -->
+        ${renderSimWidgetHTML(sim, transient.simVal, isAlert)}
+      </section>
+      `;
+
+    // Chapter 5 Hookup (Bespoke 2-diagram Chompy hookup vs Parametric Giant Breadboard Hookup)
+    const hookupHTML = proj.isFlagshipChompy
+      ? `
       <section class="chapter" id="sec-hookup">
         <h2 class="book-h2">Hookup (1/2): Power &amp; Sonar</h2>
         <div class="giant-art">${ART.hookup_1 || ""}</div>
-
         <div class="wire-list">
-          <div class="wire-line wire-red ${state.wiresDone.w1 ? "wired" : ""}" data-wire="w1">
-            <span>● POWER: 4×AA (+6V) → <span class="hl-en">1N4002</span> (silver band to +Rail) → <span class="pin-hl">VSYS</span> | (–) → GND</span>
-            <span>${state.wiresDone.w1 ? "✅" : "⬜"}</span>
-          </div>
-          <div class="wire-line ${state.wiresDone.w2 ? "wired" : ""}" data-wire="w2">
-            <span>● SONAR (#13): VCC → Red +Rail | Trig → <span class="pin-hl">GP2</span> | GND → Blue GND Rail</span>
-            <span>${state.wiresDone.w2 ? "✅" : "⬜"}</span>
-          </div>
-          <div class="wire-line wire-amber ${state.wiresDone.w3 ? "wired" : ""}" data-wire="w3">
-            <span>● DIVIDER (#02): Echo → 1kΩ → <span class="pin-hl">GP3</span>, plus 2kΩ from <span class="pin-hl">GP3</span> → Blue GND Rail</span>
-            <span>${state.wiresDone.w3 ? "✅" : "⬜"}</span>
-          </div>
-        </div>
-
-        <h2 class="book-h2" style="margin-top:34px;">Hookup (2/2): Screen &amp; Servo</h2>
-        <div class="giant-art">${ART.hookup_2 || ""}</div>
-
-        <div class="wire-list">
-          <div class="wire-line ${state.wiresDone.w4 ? "wired" : ""}" data-wire="w4">
-            <span>● OLED (#11): VCC → <span class="pin-hl">3V3</span> | GND → GND | SDA → <span class="pin-hl">GP0</span> | SCL → <span class="pin-hl">GP1</span></span>
-            <span>${state.wiresDone.w4 ? "✅" : "⬜"}</span>
-          </div>
-          <div class="wire-line wire-purple ${state.wiresDone.w5 ? "wired" : ""}" data-wire="w5">
-            <span>● RGB RING (#17): 5V → Red +Rail | GND → GND | DI → <span class="pin-hl">GP28</span></span>
-            <span>${state.wiresDone.w5 ? "✅" : "⬜"}</span>
-          </div>
-          <div class="wire-line wire-green ${state.wiresDone.w6 ? "wired" : ""}" data-wire="w6">
-            <span>● BUZZER (#05): S (Signal) → <span class="pin-hl">GP15</span> | – (GND) → Blue GND Rail</span>
-            <span>${state.wiresDone.w6 ? "✅" : "⬜"}</span>
-          </div>
-          <div class="wire-line wire-orange ${state.wiresDone.w7 ? "wired" : ""}" data-wire="w7">
-            <span>● SG90 SERVO: Red → Red +Rail | Brown → GND | Orange → <span class="pin-hl">GP16</span></span>
-            <span>${state.wiresDone.w7 ? "✅" : "⬜"}</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- CHAPTER 6: INTERACTIVE MONSTER CODE + BIT-BOT X-RAY + 3 CHECKPOINTS + GIANT COMIC -->
-      <section class="chapter" id="sec-code">
-        <div class="kicker kicker-blue">UNDERSTAND-TO-UNLOCK CODE LAB</div>
-        <h2 class="book-h2">Monster Brain Code (main.py)</h2>
-        <p class="en">Tap <span class="hl-en">any line of code</span> to ask Bit-Bot what it does, and solve the <span class="hl-en">3 golden slots</span> to unlock <span class="hl-en">Copy Code</span>!</p>
-        <p class="th">แตะบรรทัดโค้ดเพื่อให้อธิบายรายบรรทัด และตอบคำถามความเข้าใจ <span class="hl-th">3 ช่องสีส้ม</span> ให้ครบเพื่อปลดล็อกปุ่ม Copy ไปวางใน Thonny ค่ะ!</p>
-
-        <!-- 3 Understand-to-Unlock Cards -->
-        <div class="checkpoints-wrap" id="cpSection">
-          ${CHECKPOINTS.map((cp, i) => {
-            const pickedOk = state.ans[cp.id];
-            const h = state.hints[cp.id];
-            return `
-              <div class="cp-card ${pickedOk ? "solved" : ""}" id="cpcard_${cp.id}">
-                <div class="cp-title">
-                  <span>CHECKPOINT ${i + 1} • ${cp.tag}</span>
-                  <span>${pickedOk ? "✓ Unlocked!" : "Solve me"}</span>
-                </div>
-                <div class="en" style="font-size:1.06rem;">${cp.qEn}</div>
-                <div class="th" style="font-size:1.0rem;margin-bottom:4px;">${cp.qTh}</div>
-                <div class="cp-btns">
-                  ${cp.opts
-                    .map((o) => {
-                      let cls = "";
-                      if (pickedOk === o.v) cls = "ok";
-                      else if (h && h.v === o.v && !o.ok) cls = "bad";
-                      return `<button class="cp-choice ${cls}" data-cpid="${cp.id}" data-opt="${o.v}" type="button">${o.lbl}</button>`;
-                    })
-                    .join("")}
-                </div>
-                ${
-                  h
-                    ? `<div class="cp-hint">
-                        <div class="en" style="font-size:0.98rem;color:${h.ok ? "#065f46" : "#be123c"};">${h.en}</div>
-                        <div class="th" style="font-size:0.94rem;margin-bottom:0;">${h.th}</div>
-                      </div>`
-                    : ""
-                }
-              </div>
-            `;
-          }).join("")}
-        </div>
-
-        <!-- Bit-Bot Live X-Ray Speech Bubble for Selected Code Line -->
-        <div class="buddy-row" id="xrayBubble" style="margin-bottom:14px;">
-          <div class="buddy-icon">${ART.bitbot_wave || ""}</div>
-          <div>
-            <div style="font-size:0.95rem;font-weight:900;color:#0284c7;margin-bottom:4px;">
-              🔍 BIT-BOT CODE X-RAY • LINE ${state.activeLine + 1} (Tap any line below!)
-            </div>
-            <div class="en">${cur.en}</div>
-            <div class="th" style="margin-bottom:0;">${cur.th}</div>
-          </div>
-        </div>
-
-        <!-- Big Dark-Navy Code Box (Exact PDF Look, Every Line Tappable!) -->
-        <div class="pdf-code-box">
-          ${rows
+          ${proj.wires
+            .slice(0, 3)
             .map(
-              (r, idx) => `
-            <div class="code-row ${idx === state.activeLine ? "active-line" : ""}" data-ln="${idx}">
-              <span class="ln-no">${idx + 1}</span>
-              <span>${r.code}</span>
+              (w, i) => `
+            <div class="wire-line ${w.cls} ${persist.wiresDone["w" + i] ? "wired" : ""}" data-wire="w${i}">
+              <span>${w.txt}</span>
+              <span>${persist.wiresDone["w" + i] ? "✅" : "⬜"}</span>
             </div>`
             )
             .join("")}
         </div>
 
-        <!-- Unlockable Copy & Download Buttons -->
-        <div class="copy-actions">
-          <button class="big-copy-btn ${unlocked ? "unlocked" : "locked"}" id="copyPyBtn" type="button">
-            ${
-              unlocked
-                ? "📋 Copy Complete MicroPython Code (main.py)"
-                : `🔒 Answer ${3 - solved} More Checkpoint(s) Above to Unlock Copy`
-            }
-          </button>
-          <button class="big-dl-btn" id="dlPyBtn" type="button" ${unlocked ? "" : "disabled"}>
-            ⬇ Download main.py
-          </button>
-        </div>
-
-        <!-- GIANT TWO-STATE COMIC (FROM PAGE 12 OF APPROVED PDF!) -->
-        <div class="giant-art">${ART.comic_states || ""}</div>
-
-        <!-- ENGINEER NOTES & TROUBLESHOOTING (FROM PAGE 13 OF PDF!) -->
-        <h3 class="book-h3">Code Secrets &amp; Quick Fixes</h3>
-        <div class="power-item">
-          <div class="en"><span class="hl-en">time_pulse_us(echo, 1, 25000)</span> — Times Echo in µs (× 0.0343 ÷ 2 = cm).</div>
-          <div class="th">จับเวลาเสียงสะท้อนเป็น <span class="hl-th">ไมโครวินาที</span> แล้วคูณความเร็วเสียงหารสองเพื่อหาระยะทาง</div>
-        </div>
-        <div class="power-item power-item-green">
-          <div class="en">Why <span class="hl-en">"up = True"</span>? Remembers Chompy popped up so the 360° servo stops!</div>
-          <div class="th"><span class="hl-th">ตัวแปรจำสถานะ</span> ว่าดีดตัวขึ้นแล้ว มอเตอร์ 360° จึงหมุนครั้งเดียวไม่หมุนค้าง</div>
-        </div>
-        <div class="power-item power-item-amber">
-          <div class="en">1. Stuck at <span class="hl-en">999 cm</span>? Check 1kΩ + 2kΩ on GP3 and VCC on Red +Rail.</div>
-          <div class="th">เช็ก <span class="hl-th">ตัวต้านทานที่ขา GP3</span> และสายไฟเลี้ยง VCC ของเซนเซอร์โซนาร์</div>
-        </div>
-        <div class="power-item power-item-rose" style="margin-bottom:0;">
-          <div class="en">2. Servo twitches or reversed? Turn ON 4×AA, share <span class="hl-en">GND</span>, swap <span class="hl-en">1800 ↔ 1200</span>.</div>
-          <div class="th" style="margin-bottom:0;">เปิดสวิตช์รางถ่าน <span class="hl-th">เชื่อม GND ร่วมกัน</span> และสลับเลข 1800 กับ 1200 หากหมุนกลับด้าน</div>
+        <h2 class="book-h2" style="margin-top:34px;">Hookup (2/2): Screen &amp; Servo</h2>
+        <div class="giant-art">${ART.hookup_2 || ""}</div>
+        <div class="wire-list">
+          ${proj.wires
+            .slice(3)
+            .map(
+              (w, idx) => {
+                const i = idx + 3;
+                return `
+                <div class="wire-line ${w.cls} ${persist.wiresDone["w" + i] ? "wired" : ""}" data-wire="w${i}">
+                  <span>${w.txt}</span>
+                  <span>${persist.wiresDone["w" + i] ? "✅" : "⬜"}</span>
+                </div>`;
+              }
+            )
+            .join("")}
         </div>
       </section>
+      `
+      : `
+      <section class="chapter" id="sec-hookup">
+        <div class="kicker">BREADBOARD WIRING GUIDE</div>
+        <h2 class="book-h2">Breadboard Hookup Map</h2>
+        <p class="th" style="margin-bottom:8px;">แตะเช็กแต่ละแถวสายไฟเมื่อเสียบสายบนโพรโทบอร์ดครบตามขาได้เลยค่ะ</p>
+        <div class="giant-art">${ENGINE.renderHookupSVG(proj)}</div>
 
-      <!-- CHAPTER 7: PLAYFUL REMIX MISSIONS WITH SUPERHERO-CAPE BIT-BOT (PAGE 14 OF PDF!) -->
-      <section class="chapter">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;">
-          <div>
-            <div class="kicker kicker-rose" style="margin-bottom:8px;">LEVEL-UP</div>
-            <h2 class="book-h2" style="margin-bottom:0;">Playful Remix Missions!</h2>
+        <div class="wire-list">
+          ${(proj.wires || [])
+            .map(
+              (w, i) => `
+            <div class="wire-line ${w.cls || ""} ${persist.wiresDone["w" + i] ? "wired" : ""}" data-wire="w${i}">
+              <span>${w.txt}</span>
+              <span>${persist.wiresDone["w" + i] ? "✅" : "⬜"}</span>
+            </div>`
+            )
+            .join("")}
+        </div>
+      </section>
+      `;
+
+    const twoStateSvg = proj.isFlagshipChompy ? ART.comic_states || "" : ENGINE.renderTwoStateSVG(proj);
+
+    viewport.innerHTML = `
+      <div class="storybook-top-strip">
+        <button class="back-pill-btn" id="backToLevelBtn" type="button">
+          ← Back to ${m.titleEn} (12 Projects)
+        </button>
+        <span class="proj-num-badge" style="font-size:0.98rem;padding:6px 16px;">
+          ${proj.id} • Project ${idxInLvl + 1} of ${lvlList.length} in ${m.titleEn}
+        </span>
+      </div>
+
+      <article class="storybook">
+        <!-- GIANT FULL-BLEED ISOMETRIC HERO COVER -->
+        <div class="hero-art-bleed">${ENGINE.renderHeroCoverSVG(proj)}</div>
+
+        <!-- CHAPTER 1: COVER INTRO & MISSION STORY WITH BIT-BOT -->
+        <section class="chapter" id="sec-story">
+          <div class="kicker ${m.kickerCls}">${m.badge}</div>
+          <h1 class="book-h1">${proj.titleEn}</h1>
+          <div class="cover-th th">${proj.titleTh}</div>
+
+          <p class="en">${proj.introEn}</p>
+          <p class="th">${proj.introTh}</p>
+
+          <div class="buddy-row">
+            <div class="buddy-icon">${ART.bitbot_wave || ""}</div>
+            <div>
+              <div class="en">${proj.buddyEn}</div>
+              <div class="th" style="margin-bottom:0;">${proj.buddyTh}</div>
+            </div>
           </div>
-          <div>${ART.bitbot_cape || ""}</div>
-        </div>
 
-        <div class="power-item">
-          <div class="en">1. Raid Counter (<span class="hl-en">Box #11 OLED</span>) — Add <span class="hl-en">count += 1</span> on every pop-up raid!</div>
-          <div class="th">เพิ่ม <span class="hl-th">ตัวแปรนับจำนวนครั้ง</span> ที่จับคนแอบหยิบขนมแล้วแสดงผลบนหน้าจอ OLED!</div>
-        </div>
+          <h3 class="book-h3">Science Powers You'll Gain</h3>
+          ${(proj.powers || [])
+            .map(
+              (pw, idx) => `
+            <div class="power-item ${pw.color === "amber" ? "power-item-amber" : pw.color === "rose" ? "power-item-rose" : pw.color === "green" ? "power-item-green" : ""}" ${idx === proj.powers.length - 1 ? 'style="margin-bottom:0;"' : ""}>
+              <div class="en">${pw.en}</div>
+              <div class="th" style="margin-bottom:0;">${pw.th}</div>
+            </div>`
+            )
+            .join("")}
+        </section>
 
-        <div class="power-item power-item-green">
-          <div class="en">2. VIP Pass Button (<span class="hl-en">Box #18</span>) — Wire a button to <span class="hl-en">GP14</span> for a 10s snack pause!</div>
-          <div class="th">ต่อปุ่มกดเข้าขา <span class="hl-th">GP14</span> เป็นปุ่มลับกดพักเวรชอมปี้ 10 วินาทีตอนเราจะหยิบขนมเอง!</div>
-        </div>
+        <!-- CHAPTER 2: GIANT ILLUSTRATED DESK PARTS -->
+        <section class="chapter" id="sec-parts">
+          <div class="parts-header-bar">
+            <h2 class="book-h2" style="margin-bottom:0;">What You Need on Your Desk</h2>
+            <span class="parts-counter-pill">✓ ${pCount} / ${partCards.length} Ready on Desk</span>
+          </div>
+          <p class="th">แตะที่การ์ดอุปกรณ์แต่ละชิ้นเมื่อหยิบเตรียมไว้บนโต๊ะครบแล้วได้เลยค่ะ</p>
 
-        <div class="power-item power-item-amber" style="margin-bottom:0;">
-          <div class="en">3. Real Monster Roar (<span class="hl-en">Box #21</span>) — Swap buzzer for <span class="hl-en">ISD1820</span> voice module!</div>
-          <div class="th" style="margin-bottom:0;">เปลี่ยนบัซเซอร์เป็น <span class="hl-th">โมดูลอัดเสียง Box #21</span> แล้วอัดเสียงคำรามมอนสเตอร์ด้วยตัวเองเลย!</div>
-        </div>
-      </section>
+          <div class="parts-grid">
+            ${partCards
+              .map((p) => {
+                const ck = !!persist.partsDone[p.id];
+                return `
+                  <div class="part-card ${ck ? "checked" : ""}" data-partcard="${p.id}">
+                    <div class="part-card-head">
+                      <span class="part-badge ${p.cls}">${p.badge}</span>
+                      <span class="part-tick">${ck ? "✓ Ready!" : "Tap ✓"}</span>
+                    </div>
+                    <div class="giant-art" style="margin:0;">${p.svg || ""}</div>
+                    <div class="part-title-en">${p.en}</div>
+                    <div class="part-title-th th" style="margin-bottom:0;">${p.th}</div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </section>
+
+        <!-- CHAPTER 3 & 4: SCIENCE CONCEPTS, CRAFT & LIVE SIMULATOR -->
+        ${scienceAndCraftHTML}
+
+        <!-- CHAPTER 5: GIANT BREADBOARD HOOKUP -->
+        ${hookupHTML}
+
+        <!-- CHAPTER 6: INTERACTIVE UNDERSTAND-TO-UNLOCK CODE LAB + BIT-BOT X-RAY -->
+        <section class="chapter" id="sec-code">
+          <div class="kicker kicker-blue">UNDERSTAND-TO-UNLOCK CODE LAB</div>
+          <h2 class="book-h2">Maker Brain Code (main.py)</h2>
+          <p class="en">Tap <span class="hl-en">any line of code</span> to ask Bit-Bot what it does, and solve the <span class="hl-en">3 golden slots</span> to unlock <span class="hl-en">Copy Code</span>!</p>
+          <p class="th">แตะบรรทัดโค้ดเพื่อดูคำอธิบายรายบรรทัด และตอบคำถามความเข้าใจ <span class="hl-th">3 ช่องสีส้ม</span> ให้ครบเพื่อปลดล็อกปุ่ม Copy ไปรันใน Thonny ค่ะ!</p>
+
+          <!-- 3 Understand-to-Unlock Checkpoints -->
+          <div class="checkpoints-wrap" id="cpSection">
+            ${(proj.checkpoints || [])
+              .map((cp, i) => {
+                const pickedOk = persist.ans[cp.id];
+                const h = transient.hints[cp.id];
+                return `
+                  <div class="cp-card ${pickedOk ? "solved" : ""}">
+                    <div class="cp-title">
+                      <span>CHECKPOINT ${i + 1} • ${cp.tag}</span>
+                      <span>${pickedOk ? "✓ Unlocked!" : "Solve me"}</span>
+                    </div>
+                    <div class="en" style="font-size:1.05rem;">${cp.qEn}</div>
+                    <div class="th" style="font-size:0.98rem;margin-bottom:4px;">${cp.qTh}</div>
+                    <div class="cp-btns">
+                      ${(cp.opts || [])
+                        .map((o, oIdx) => {
+                          let cls = "";
+                          if (pickedOk === o.v) cls = "ok";
+                          else if (h && h.v === o.v && !o.ok) cls = "bad";
+                          return `<button class="cp-choice ${cls}" data-cpid="${cp.id}" data-optidx="${oIdx}" type="button">${escHtml(o.lbl)}</button>`;
+                        })
+                        .join("")}
+                    </div>
+                    ${
+                      h
+                        ? `<div class="cp-hint">
+                            <div class="en" style="font-size:0.96rem;color:${h.ok ? "#065f46" : "#be123c"};">${h.en}</div>
+                            <div class="th" style="font-size:0.92rem;margin-bottom:0;">${h.th}</div>
+                          </div>`
+                        : ""
+                    }
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+
+          <!-- Bit-Bot Live X-Ray Speech Bubble -->
+          <div class="buddy-row" id="xrayBubble" style="margin-bottom:14px;">
+            <div class="buddy-icon">${ART.bitbot_wave || ""}</div>
+            <div>
+              <div style="font-size:0.95rem;font-weight:900;color:#0284c7;margin-bottom:4px;">
+                🔍 BIT-BOT CODE X-RAY • LINE ${safeLineIdx + 1} of ${lines.length} (Tap any line below!)
+              </div>
+              <div class="en">${curLine.en}</div>
+              <div class="th" style="margin-bottom:0;">${curLine.th}</div>
+            </div>
+          </div>
+
+          <!-- Big Dark-Navy Tappable Code Box -->
+          <div class="pdf-code-box">
+            ${lines
+              .map(
+                (r, idx) => `
+              <div class="code-row ${idx === safeLineIdx ? "active-line" : ""}" data-ln="${idx}">
+                <span class="ln-no">${idx + 1}</span>
+                <span>${highlightPythonLine(r.c, persist.ans)}</span>
+              </div>`
+              )
+              .join("")}
+          </div>
+
+          <!-- Unlockable Copy & Download Buttons -->
+          <div class="copy-actions">
+            <button class="big-copy-btn ${unlocked ? "unlocked" : "locked"}" id="copyPyBtn" type="button">
+              ${
+                unlocked
+                  ? "📋 Copy Complete MicroPython Code (main.py)"
+                  : `🔒 Answer ${3 - solvedCount} More Checkpoint(s) Above to Unlock Copy`
+              }
+            </button>
+            <button class="big-dl-btn" id="dlPyBtn" type="button" ${unlocked ? "" : "disabled"}>
+              ⬇ Download main.py
+            </button>
+          </div>
+
+          <!-- GIANT TWO-STATE COMIC -->
+          <div class="giant-art">${twoStateSvg}</div>
+
+          <!-- QUICK FIXES & TROUBLESHOOTING -->
+          <h3 class="book-h3">Engineer Notes &amp; Quick Fixes</h3>
+          ${(proj.fixes || [])
+            .map(
+              (fx, idx) => `
+            <div class="power-item ${fx.color === "amber" ? "power-item-amber" : fx.color === "rose" ? "power-item-rose" : "power-item-green"}" ${idx === proj.fixes.length - 1 ? 'style="margin-bottom:0;"' : ""}>
+              <div class="en">${fx.en}</div>
+              <div class="th" style="margin-bottom:0;">${fx.th}</div>
+            </div>`
+            )
+            .join("")}
+        </section>
+
+        <!-- CHAPTER 7: PLAYFUL REMIX MISSIONS + PREV/NEXT PROJECT NAV -->
+        <section class="chapter">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;">
+            <div>
+              <div class="kicker kicker-rose" style="margin-bottom:8px;">LEVEL-UP</div>
+              <h2 class="book-h2" style="margin-bottom:0;">Playful Remix Missions!</h2>
+            </div>
+            <div>${ART.bitbot_cape || ""}</div>
+          </div>
+
+          ${(proj.remixes || [])
+            .map(
+              (rx, idx) => `
+            <div class="power-item ${rx.color === "green" ? "power-item-green" : rx.color === "amber" ? "power-item-amber" : ""}" ${idx === proj.remixes.length - 1 ? 'style="margin-bottom:0;"' : ""}>
+              <div class="en">${rx.en}</div>
+              <div class="th" style="margin-bottom:0;">${rx.th}</div>
+            </div>`
+            )
+            .join("")}
+
+          <div class="bottom-proj-nav">
+            ${
+              prevProj
+                ? `<button class="back-pill-btn" data-navproj="${prevProj.id}" type="button">← ${prevProj.id}: ${prevProj.coverPill}</button>`
+                : `<span></span>`
+            }
+            <button class="back-pill-btn" id="bottomGalleryBtn" type="button">
+              📚 All 12 ${m.titleEn} Projects
+            </button>
+            ${
+              nextProj
+                ? `<button class="back-pill-btn" data-navproj="${nextProj.id}" type="button">${nextProj.id}: ${nextProj.coverPill} →</button>`
+                : `<span></span>`
+            }
+          </div>
+        </section>
+      </article>
     `;
 
-    bindStorybookEvents(unlocked);
+    bindStorybookEvents(proj, persist, transient, unlocked);
   }
 
-  function bindStorybookEvents(unlocked) {
+  function renderSimWidgetHTML(sim, val, isAlert) {
+    return `
+      <div class="play-sim-box">
+        <div class="en" id="simLiveStatus">
+          🎮 ${sim.labelEn} <span class="hl-en">${val} ${sim.unit}</span> →
+          ${
+            isAlert
+              ? `<span style="color:#e11d48;">${escHtml(sim.alertTxt)}</span>`
+              : `<span style="color:#059669;">${escHtml(sim.safeTxt)}</span>`
+          }
+        </div>
+        <div class="th" style="margin-bottom:4px;">${sim.labelTh}</div>
+        <div class="sim-slider-row">
+          <input id="simRangeInput" class="sim-range" type="range" min="${sim.min}" max="${sim.max}" value="${val}" />
+          <button class="sim-pill-btn ${isAlert ? "active-alert" : ""}" id="simBtnA" type="button">${sim.btnA}</button>
+          <button class="sim-pill-btn" id="simBtnB" type="button" style="border-color:#059669;color:#047857;">${sim.btnB}</button>
+          <button class="sim-pill-btn" id="simSoundBtn" type="button" style="border-color:#0284c7;color:#0369a1;">
+            ${uiState.simBeep ? "🔊 Beep: ON" : "🔇 Beep: OFF"}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindStorybookEvents(proj, persist, transient, unlocked) {
+    document.getElementById("backToLevelBtn").addEventListener("click", () => {
+      navigateTo("#level/" + proj.level);
+    });
+    document.getElementById("bottomGalleryBtn").addEventListener("click", () => {
+      navigateTo("#level/" + proj.level);
+    });
+    viewport.querySelectorAll("[data-navproj]").forEach((b) => {
+      b.addEventListener("click", () => navigateTo("#project/" + b.getAttribute("data-navproj")));
+    });
+
     // Desk parts tap-to-check
-    root.querySelectorAll("[data-partcard]").forEach((el) => {
+    viewport.querySelectorAll("[data-partcard]").forEach((el) => {
       el.addEventListener("click", () => {
         const id = el.getAttribute("data-partcard");
-        state.partsDone[id] = !state.partsDone[id];
-        renderBook();
+        persist.partsDone[id] = !persist.partsDone[id];
+        saveProgress();
+        renderProjectStorybookScreen(proj);
       });
     });
 
     // Wiring tap-to-check
-    root.querySelectorAll("[data-wire]").forEach((el) => {
+    viewport.querySelectorAll("[data-wire]").forEach((el) => {
       el.addEventListener("click", () => {
         const id = el.getAttribute("data-wire");
-        state.wiresDone[id] = !state.wiresDone[id];
-        renderBook();
+        persist.wiresDone[id] = !persist.wiresDone[id];
+        saveProgress();
+        renderProjectStorybookScreen(proj);
       });
     });
 
-    // Interactive Pop-Up Distance Tester
+    // Live Interactive Simulator
+    const sim = proj.sim;
     const rng = document.getElementById("simRangeInput");
     const statusEl = document.getElementById("simLiveStatus");
-    const sneakBtn = document.getElementById("simSneakBtn");
+    const btnA = document.getElementById("simBtnA");
     const applySim = (val, forceBeep) => {
-      const wasAlert = state.simCm < 25;
-      state.simCm = Number(val);
-      const alertNow = state.simCm < 25;
-      rng.value = state.simCm;
-      sneakBtn.classList.toggle("active-alert", alertNow);
-      statusEl.innerHTML = `🎮 Test Chompy's Radar: <span class="hl-en">${state.simCm} cm</span> → ${
+      const wasAlert = evalSimAlert(sim, transient.simVal);
+      transient.simVal = Number(val);
+      const alertNow = evalSimAlert(sim, transient.simVal);
+      rng.value = transient.simVal;
+      btnA.classList.toggle("active-alert", alertNow);
+      statusEl.innerHTML = `🎮 ${sim.labelEn} <span class="hl-en">${transient.simVal} ${sim.unit}</span> → ${
         alertNow
-          ? '<span style="color:#e11d48;">BOING! 90° POP UP! (&gt;O&lt;) HANDS OFF!</span>'
-          : '<span style="color:#059669;">Napping Flat (-_-) zZz SAFE</span>'
+          ? `<span style="color:#e11d48;">${escHtml(sim.alertTxt)}</span>`
+          : `<span style="color:#059669;">${escHtml(sim.safeTxt)}</span>`
       }`;
-      if (alertNow && (!wasAlert || forceBeep)) beep980();
+      if (alertNow && (!wasAlert || forceBeep)) playBeep(980);
     };
     rng.addEventListener("input", (e) => applySim(e.target.value, false));
-    sneakBtn.addEventListener("click", () => applySim(12, true));
-    document.getElementById("simSafeBtn").addEventListener("click", () => applySim(55, false));
+    btnA.addEventListener("click", () => applySim(sim.valA, true));
+    document.getElementById("simBtnB").addEventListener("click", () => applySim(sim.valB, false));
     document.getElementById("simSoundBtn").addEventListener("click", () => {
-      state.simBeep = !state.simBeep;
-      if (state.simBeep) beep980();
-      renderBook();
+      uiState.simBeep = !uiState.simBeep;
+      if (uiState.simBeep) playBeep(880);
+      renderProjectStorybookScreen(proj);
     });
 
-    // Checkpoint choices
-    root.querySelectorAll("[data-cpid]").forEach((btn) => {
+    // Checkpoints
+    viewport.querySelectorAll("[data-cpid]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const cpid = btn.getAttribute("data-cpid");
-        const val = btn.getAttribute("data-opt");
-        const cp = CHECKPOINTS.find((c) => c.id === cpid);
-        const opt = cp.opts.find((o) => o.v === val);
-        state.hints[cpid] = { v: val, ok: opt.ok, en: opt.en, th: opt.th };
-        if (opt.ok) state.ans[cpid] = val;
-        renderBook();
+        const oIdx = Number(btn.getAttribute("data-optidx"));
+        const cp = (proj.checkpoints || []).find((c) => c.id === cpid);
+        const opt = cp && cp.opts ? cp.opts[oIdx] : null;
+        if (!opt) return;
+        transient.hints[cpid] = { v: val, ok: opt.ok, en: opt.en, th: opt.th };
+        if (opt.ok) {
+          persist.ans[cpid] = val;
+          saveProgress();
+          playBeep(1180);
+        }
+        renderProjectStorybookScreen(proj);
       });
     });
 
     // Tap any line of code -> update Bit-Bot X-Ray bubble!
-    root.querySelectorAll("[data-ln]").forEach((row) => {
+    viewport.querySelectorAll("[data-ln]").forEach((row) => {
       row.addEventListener("click", () => {
-        const idx = Number(row.getAttribute("data-ln"));
-        state.activeLine = idx;
-        renderBook();
+        transient.activeLine = Number(row.getAttribute("data-ln"));
+        renderProjectStorybookScreen(proj);
       });
     });
 
@@ -615,7 +958,7 @@ while True:
         document.getElementById("cpSection").scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
-      const py = rawPython();
+      const py = buildRawPython(proj, persist.ans);
       try {
         await navigator.clipboard.writeText(py);
       } catch (_) {
@@ -626,121 +969,137 @@ while True:
         document.execCommand("copy");
         document.body.removeChild(ta);
       }
-      e.currentTarget.textContent = "✅ Copied main.py! Paste into Thonny & Run!";
+      e.currentTarget.textContent = `✅ Copied ${proj.id} main.py! Paste into Thonny & Run!`;
     });
 
     document.getElementById("dlPyBtn").addEventListener("click", () => {
       if (!unlocked) return;
-      const blob = new Blob([rawPython()], { type: "text/x-python;charset=utf-8" });
+      const blob = new Blob([buildRawPython(proj, persist.ans)], { type: "text/x-python;charset=utf-8" });
       const u = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = u;
-      a.download = "main.py";
+      a.download = `main_${proj.id.toLowerCase().replace("-", "_")}.py`;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(u);
     });
   }
 
-  // ---------- Search & Part Filter Drawer ----------
-  const drawer = document.getElementById("searchDrawer");
-  const toggleBtn = document.getElementById("searchToggleBtn");
-
-  function toggleDrawer(force) {
-    state.drawerOpen = typeof force === "boolean" ? force : !state.drawerOpen;
-    drawer.style.display = state.drawerOpen ? "block" : "none";
-    toggleBtn.classList.toggle("open", state.drawerOpen);
-    if (state.drawerOpen) renderDrawerCatalog();
-  }
-
-  toggleBtn.addEventListener("click", () => toggleDrawer());
-  document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleDrawer(false));
-
-  const chipsWrap = document.getElementById("partChipsRow");
-  chipsWrap.innerHTML = FILTER_CHIPS.map(
-    (c) => `<button class="part-filter-chip" data-chip="${c}" type="button">${c}</button>`
-  ).join("");
-
-  chipsWrap.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-chip]");
-    if (!b) return;
-    const c = b.getAttribute("data-chip");
-    state.partChip = state.partChip === c ? null : c;
-    chipsWrap.querySelectorAll(".part-filter-chip").forEach((el) => {
-      el.classList.toggle("active", el.getAttribute("data-chip") === state.partChip);
-    });
-    renderDrawerCatalog();
+  // ---------- Global Top Controls & Search Drawer Across All 36 Projects ----------
+  document.getElementById("homeNavBtn").addEventListener("click", () => {
+    uiState.drawerOpen = false;
+    document.getElementById("searchDrawer").style.display = "none";
+    document.getElementById("searchToggleBtn").classList.remove("open");
+    navigateTo("#home");
   });
 
-  document.getElementById("levelRow").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-lvl]");
-    if (!b) return;
-    state.lvl = b.getAttribute("data-lvl");
-    document.querySelectorAll("#levelRow .lvl-filter-btn").forEach((el) => {
-      el.classList.toggle("active", el === b);
-    });
-    renderDrawerCatalog();
-  });
-
-  document.getElementById("searchInput").addEventListener("input", (e) => {
-    state.q = e.target.value.trim().toLowerCase();
-    renderDrawerCatalog();
-  });
-
-  function renderDrawerCatalog() {
-    const box = document.getElementById("catalogCards");
-    const items = CATALOG.filter((p) => {
-      if (state.lvl !== "All" && p.level !== state.lvl) return false;
-      if (state.partChip && !p.parts.includes(state.partChip)) return false;
-      if (state.q) {
-        const hay = (p.titleEn + " " + p.titleTh + " " + p.parts.join(" ")).toLowerCase();
-        if (!hay.includes(state.q)) return false;
-      }
-      return true;
-    });
-
-    if (!items.length) {
-      box.innerHTML = `<div class="cat-item"><div class="en" style="font-size:1.05rem;">No match yet—tap All or clear the part filter!</div><div class="th" style="margin:0;font-size:0.98rem;">ลองกดล้างตัวกรองด้านบนเพื่อดูทุกโปรเจกต์นะคะ</div></div>`;
-      return;
-    }
-
-    box.innerHTML = items
-      .map(
-        (p) => `
-      <div class="cat-item ${p.ready ? "active-proj" : ""}">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="kicker" style="font-size:0.84rem;padding:2px 12px;margin:0;">${p.level.toUpperCase()}</span>
-          <span style="font-size:0.88rem;font-weight:900;color:${p.ready ? "#0284c7" : "#64748b"};">
-            ${p.ready ? "★ Open Now" : "Coming Next"}
-          </span>
-        </div>
-        <div class="en" style="font-size:1.12rem;margin:2px 0 0 0;">${p.titleEn}</div>
-        <div class="th" style="font-size:1.0rem;margin:0;">${p.titleTh}</div>
-        <div style="font-size:0.86rem;font-weight:700;color:#475569;">${p.parts.join(" • ")}</div>
-        ${
-          p.ready
-            ? `<button class="lvl-filter-btn active" data-openproj="1" type="button" style="margin-top:auto;">📖 Read Storybook</button>`
-            : ""
-        }
-      </div>`
-      )
-      .join("");
-
-    box.querySelectorAll("[data-openproj]").forEach((b) => {
-      b.addEventListener("click", () => toggleDrawer(false));
-    });
-  }
-
-  // ---------- Language Focus Mode ----------
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+  document.querySelectorAll(".lang-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".lang-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
       document.body.classList.remove("lang-en-only", "lang-th-focus");
-      const m = btn.getAttribute("data-lang");
+      const m = b.getAttribute("data-lang");
       if (m === "en-only") document.body.classList.add("lang-en-only");
       if (m === "th-focus") document.body.classList.add("lang-th-focus");
     });
   });
 
-  renderBook();
+  const drawer = document.getElementById("searchDrawer");
+  const toggleBtn = document.getElementById("searchToggleBtn");
+  const setDrawer = (open) => {
+    uiState.drawerOpen = open;
+    drawer.style.display = open ? "block" : "none";
+    toggleBtn.classList.toggle("open", open);
+    if (open) renderCatalogDrawer();
+  };
+  toggleBtn.addEventListener("click", () => setDrawer(!uiState.drawerOpen));
+  document.getElementById("closeDrawerBtn").addEventListener("click", () => setDrawer(false));
+
+  function renderPartChips() {
+    const row = document.getElementById("partChipsRow");
+    row.innerHTML = FILTER_CHIPS.map(
+      (c) =>
+        `<button class="part-filter-chip ${uiState.partChip === c.key ? "active" : ""}" data-pchip="${c.key}" type="button">${c.lbl}</button>`
+    ).join("");
+    row.querySelectorAll("[data-pchip]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const v = b.getAttribute("data-pchip");
+        uiState.partChip = uiState.partChip === v ? null : v;
+        renderPartChips();
+        renderCatalogDrawer();
+      });
+    });
+  }
+
+  function renderCatalogDrawer() {
+    const q = uiState.q.trim().toLowerCase();
+    const list = ALL_PROJECTS.filter((c) => {
+      if (uiState.filterLvl !== "All" && c.level !== uiState.filterLvl) return false;
+      if (uiState.partChip) {
+        const hasPart =
+          (c.parts || []).includes(uiState.partChip) ||
+          (uiState.partChip === "servo" && (c.parts || []).includes("servo2")) ||
+          (uiState.partChip === "b24" && (c.parts || []).includes("b23"));
+        if (!hasPart) return false;
+      }
+      if (!q) return true;
+      const hay = [
+        c.id,
+        c.level,
+        c.titleEn,
+        c.titleTh,
+        c.coverPill,
+        ...(c.parts || []).map((pk) => (PART_CATALOG[pk] ? PART_CATALOG[pk].badge + " " + PART_CATALOG[pk].en : pk))
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    });
+
+    const box = document.getElementById("catalogCards");
+    box.innerHTML = list.length
+      ? list
+          .map(
+            (c) => `
+          <div class="cat-item" data-catopen="${c.id}">
+            <div style="background:#0c253b;">${ENGINE.renderHeroCoverSVG(c)}</div>
+            <div class="cat-item-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="proj-num-badge">${c.id} • ${c.level}</span>
+                ${isProjUnlocked(c.id) ? '<span class="proj-done-badge">✓</span>' : ""}
+              </div>
+              <div class="en" style="font-size:1.08rem;margin:0;">${c.titleEn}</div>
+              <div class="th" style="font-size:0.98rem;margin:0;">${c.titleTh}</div>
+            </div>
+          </div>`
+          )
+          .join("")
+      : `<div class="th">ไม่พบโปรเจกต์ที่ตรงกับคำค้นหา ลองกดล้างตัวกรองดูนะคะ</div>`;
+
+    box.querySelectorAll("[data-catopen]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const pid = el.getAttribute("data-catopen");
+        setDrawer(false);
+        navigateTo("#project/" + pid);
+      });
+    });
+  }
+
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    uiState.q = e.target.value;
+    renderCatalogDrawer();
+  });
+
+  document.querySelectorAll("#levelRow [data-lvl]").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#levelRow [data-lvl]").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      uiState.filterLvl = b.getAttribute("data-lvl");
+      renderCatalogDrawer();
+    });
+  });
+
+  renderPartChips();
+  applyRouteFromHash(true);
 })();

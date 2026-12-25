@@ -4,24 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Pop-Up Monster — Interactive STEM Storybook</title>
+  <title>Maker Coding Lab — 36 Interactive STEM Projects</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- Soft Playful Floating Top Pill Bar -->
   <header class="floating-nav">
     <div class="nav-inner">
-      <button class="search-toggle-btn" id="searchToggleBtn" type="button">
-        <span>🔍 Search Projects</span>
-      </button>
+      <div class="nav-left-group">
+        <button class="home-pill-btn" id="homeNavBtn" type="button">
+          <span>🏠 3 Levels</span>
+        </button>
+        <button class="search-toggle-btn" id="searchToggleBtn" type="button">
+          <span>🔍 Search 36 Projects</span>
+        </button>
+      </div>
 
-      <nav class="jump-links" aria-label="Jump to Section">
-        <a class="jump-pill" href="#sec-story">Story</a>
-        <a class="jump-pill" href="#sec-parts">Parts</a>
-        <a class="jump-pill" href="#sec-craft">Craft</a>
-        <a class="jump-pill" href="#sec-hookup">Hookup</a>
-        <a class="jump-pill" href="#sec-code">Code Lab</a>
-      </nav>
+      <nav class="jump-links" id="dynamicCenterNav" aria-label="Navigation"></nav>
 
       <div class="lang-pills" role="group" aria-label="Language Focus">
         <button class="lang-btn active" data-lang="both" type="button">EN + TH</button>
@@ -34,24 +33,24 @@
   <!-- Slide-Down Search & Desk-Part Filter Drawer (Hidden until tapped) -->
   <section class="search-drawer" id="searchDrawer" style="display:none;">
     <div class="drawer-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div class="en" style="margin:0;">Find Inventions by Parts on Your Desk</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="en" style="margin:0;">Find Inventions Across All 36 Projects</div>
         <button class="lvl-filter-btn" id="closeDrawerBtn" type="button">✕ Close</button>
       </div>
-      <div class="th" style="margin:4px 0 8px 0;">พิมพ์ค้นหา หรือแตะเลือกกล่องอุปกรณ์ที่มีบนโต๊ะเพื่อดูโปรเจกต์ที่สร้างได้ค่ะ</div>
+      <div class="th" style="margin:4px 0 8px 0;">พิมพ์ค้นหาชื่อโปรเจกต์ หรือแตะเลือกกล่องอุปกรณ์บนโต๊ะเพื่อดูโปรเจกต์ที่ใช้ชิ้นส่วนนั้นได้เลยค่ะ</div>
 
       <input
         id="searchInput"
         class="search-box-input"
         type="search"
-        placeholder="Search e.g. sonar, OLED, servo, #13, keypad..."
+        placeholder="Search e.g. sonar, OLED, servo, #13, keypad, MP3, rover..."
       />
 
       <div class="pill-row" id="levelRow">
-        <button class="lvl-filter-btn active" data-lvl="All" type="button">All</button>
-        <button class="lvl-filter-btn" data-lvl="Basic" type="button">Basic</button>
-        <button class="lvl-filter-btn" data-lvl="Intermediate" type="button">Intermediate</button>
-        <button class="lvl-filter-btn" data-lvl="Complex" type="button">Complex</button>
+        <button class="lvl-filter-btn active" data-lvl="All" type="button">All (36)</button>
+        <button class="lvl-filter-btn" data-lvl="Beginner" type="button">Beginner (12)</button>
+        <button class="lvl-filter-btn" data-lvl="Intermediate" type="button">Intermediate (12)</button>
+        <button class="lvl-filter-btn" data-lvl="Complex" type="button">Complex (12)</button>
       </div>
 
       <div class="pill-row" id="partChipsRow"></div>
@@ -60,10 +59,14 @@
     </div>
   </section>
 
-  <!-- ==================== MAIN PLAYFUL ILLUSTRATED STORYBOOK ==================== -->
-  <main class="storybook" id="storybookRoot"></main>
+  <!-- ==================== MAIN PLAYFUL ILLUSTRATED VIEWPORT ==================== -->
+  <main id="appViewport"></main>
 
   <script src="art.js"></script>
+  <script src="svg_engine.js"></script>
+  <script src="projects_beginner.js"></script>
+  <script src="projects_intermediate.js"></script>
+  <script src="projects_complex.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
