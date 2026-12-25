@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Maker Coding Lab — Interactive STEM Inventions</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation + Language Focus Switcher -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" id="brandHomeBtn" type="button" title="Browse All Inventions">
+        <span class="brand-logo">⚡</span>
+        <span>Maker Coding Lab</span>
+      </button>
+
+      <div class="lang-switch" role="group" aria-label="Language Focus Mode">
+        <button class="lang-btn active" data-lang="both" type="button">EN + TH</button>
+        <button class="lang-btn" data-lang="en-only" type="button">EN Only</button>
+        <button class="lang-btn" data-lang="th-focus" type="button">เน้นไทย</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW A: SEARCHABLE INVENTION HUB ==================== -->
+    <section id="catalogView" style="display:none;">
+      <div class="hub-banner">
+        <h1>Interactive STEM Invention Hub</h1>
+        <div class="sub-th th">คลังไอเดียสิ่งประดิษฐ์อิเล็กทรอนิกส์ — ค้นหาจากอุปกรณ์ที่มีบนโต๊ะและเรียนรู้โค้ดแบบเข้าใจจริง</div>
+
+        <div class="search-row">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Search projects, parts, or Box # (e.g. sonar, OLED, servo, #13)..."
+          />
+        </div>
+
+        <div class="level-pills" id="levelFilterRow">
+          <button class="filter-pill active" data-level="All" type="button">All Levels</button>
+          <button class="filter-pill" data-level="Basic" type="button">Basic</button>
+          <button class="filter-pill" data-level="Intermediate" type="button">Intermediate</button>
+          <button class="filter-pill" data-level="Complex" type="button">Complex</button>
+        </div>
+
+        <div class="chip-row" id="partChipRow"></div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW B: ACTIVE INTERACTIVE PROJECT ==================== -->
+    <section id="projectView">
+      <div class="workspace-header">
+        <div class="ws-top-row">
+          <button class="back-catalog-btn" id="openCatalogBtn" type="button">
+            📚 Search All Projects (6)
+          </button>
+          <span class="lvl-badge lvl-Intermediate">INTERMEDIATE</span>
+        </div>
+        <div class="ws-title-en">Snack-Guard Pop-Up Monster!</div>
+        <div class="ws-title-th th">เจ้ามอนสเตอร์ป๊อปอัปเฝ้าคลังขนม!</div>
+      </div>
+
+      <!-- 5 Interactive Mission Tabs -->
+      <nav class="mission-tabs" id="missionTabs" aria-label="Project Steps">
+        <button class="m-tab active" data-tab="sim" type="button">
+          <span>1. Try Sim</span>
+          <small class="th-inline">จำลองการทำงาน</small>
+        </button>
+        <button class="m-tab" data-tab="parts" type="button">
+          <span id="partsTabLabel">2. Parts (0/8)</span>
+          <small class="th-inline">เช็กอุปกรณ์</small>
+        </button>
+        <button class="m-tab" data-tab="craft" type="button">
+          <span>3. Craft</span>
+          <small class="th-inline">ประดิษฐ์กลไก</small>
+        </button>
+        <button class="m-tab" data-tab="wiring" type="button">
+          <span id="wiresTabLabel">4. Wiring (0/7)</span>
+          <small class="th-inline">ผังต่อสายไฟ</small>
+        </button>
+        <button class="m-tab" data-tab="code" type="button">
+          <span id="codeTabLabel">5. Code Lab 🔒</span>
+          <small class="th-inline">เข้าใจโค้ด &amp; ก๊อปปี้</small>
+        </button>
+      </nav>
+
+      <!-- Dynamic Tab Content Container -->
+      <div id="tabContent"></div>
+    </section>
+  </main>
+
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

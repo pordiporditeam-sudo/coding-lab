@@ -1,0 +1,977 @@
+/* ==========================================================================
+   Maker Coding Lab — Responsive Mobile/Tablet/Desktop Interactive Web App
+   Strict Readability & Dual-Language Focus Design:
+     - English = Deep Ink Navy (#0f172a) + Warm Yellow Highlights (#fef08a)
+     - Thai    = Rich Ocean Teal (#0f766e) + Soft Mint Highlights (#ccfbf1)
+     - Large, eye-friendly typography & 48px+ touch targets on phone & tablet
+   ========================================================================== */
+
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --ink-en: #0f172a;
+  --ink-th: #0f766e;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --sky: #0284c7;
+  --sky-soft: #e0f2fe;
+  --rose: #e11d48;
+  --rose-soft: #ffe4e6;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --emerald: #059669;
+  --emerald-soft: #d1fae5;
+  --hl-en: #fef08a;
+  --hl-th: #ccfbf1;
+  --code-bg: #0b1528;
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink-en);
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Leelawadee UI', Tahoma, sans-serif;
+  font-size: 19px;
+  line-height: 1.5;
+  padding-bottom: 56px;
+}
+
+/* ===== Language Focus Modes ===== */
+body.lang-en-only .th,
+body.lang-en-only .th-inline {
+  display: none !important;
+}
+
+body.lang-th-focus .en-body {
+  opacity: 0.72;
+  font-size: 0.92em;
+}
+
+.en, .en-body {
+  color: var(--ink-en);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.42;
+}
+
+.th {
+  color: var(--ink-th);
+  font-weight: 600;
+  font-size: 1.0rem;
+  line-height: 1.52;
+  margin-top: 5px;
+}
+
+.hl-en {
+  background: var(--hl-en);
+  color: var(--ink-en);
+  padding: 1px 7px;
+  border-radius: 7px;
+  font-weight: 800;
+}
+
+.hl-th {
+  background: var(--hl-th);
+  color: #115e59;
+  padding: 1px 7px;
+  border-radius: 7px;
+  font-weight: 800;
+}
+
+.pin-pill {
+  display: inline-block;
+  background: #fde047;
+  color: #0f172a;
+  font-family: Consolas, 'Courier New', monospace;
+  font-weight: 900;
+  padding: 1px 8px;
+  border-radius: 7px;
+  border: 1.5px solid #eab308;
+}
+
+/* ===== Top Sticky App Header ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  border-bottom: 2px solid #1e293b;
+  padding: 12px 16px;
+}
+
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 3px 10px rgba(56, 189, 248, 0.35);
+}
+
+.lang-switch {
+  display: inline-flex;
+  background: #1e293b;
+  border-radius: 999px;
+  padding: 3px;
+  border: 1px solid #334155;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  font-weight: 800;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.lang-btn.active {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+/* ===== Main Container ===== */
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 16px 0 16px;
+}
+
+/* ===== Hub Catalog View vs Project View Toggle ===== */
+.hub-banner {
+  background: linear-gradient(135deg, #0c253b 0%, #133b5c 100%);
+  color: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-md);
+  border: 2px solid #1e4976;
+}
+
+.hub-banner h1 {
+  font-size: 1.65rem;
+  line-height: 1.2;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.hub-banner .sub-th {
+  color: #5eead4;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.search-input {
+  flex: 1 1 240px;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 2px solid #38bdf8;
+  background: #081c2e;
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.search-input::placeholder {
+  color: #94a3b8;
+}
+
+.level-pills, .chip-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip-row {
+  margin-top: 10px;
+}
+
+.filter-pill {
+  border: 2px solid #334155;
+  background: #0f2942;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 7px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-pill.active {
+  background: #fde047;
+  color: #0f172a;
+  border-color: #facc15;
+}
+
+.part-chip {
+  border: 1.5px solid #334155;
+  background: rgba(15, 23, 42, 0.65);
+  color: #bae6fd;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.part-chip.active {
+  background: #2dd4bf;
+  color: #042f2e;
+  border-color: #5eead4;
+  font-weight: 900;
+}
+
+/* ===== Project Catalog Cards Grid ===== */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.proj-card {
+  background: var(--surface);
+  border: 2.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.proj-card.featured {
+  border-color: #0284c7;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.16);
+}
+
+.proj-card.locked {
+  opacity: 0.86;
+}
+
+.badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lvl-badge {
+  display: inline-block;
+  font-size: 0.88rem;
+  font-weight: 900;
+  padding: 4px 13px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+}
+
+.lvl-Basic {
+  background: #dcfce7;
+  color: #065f46;
+  border: 2px solid #34d399;
+}
+
+.lvl-Intermediate {
+  background: #fef3c7;
+  color: #b45309;
+  border: 2px solid #f59e0b;
+}
+
+.lvl-Complex {
+  background: #ffe4e6;
+  color: #9f1239;
+  border: 2px solid #fb7185;
+}
+
+.open-btn {
+  margin-top: auto;
+  min-height: 48px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 10px 16px;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+}
+
+.open-btn.soon {
+  background: #e2e8f0;
+  color: #475569;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ===== Active Project Workspace ===== */
+.workspace-header {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  border: 2.5px solid var(--border);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ws-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.back-catalog-btn {
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.ws-title-en {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 900;
+  color: var(--ink-en);
+}
+
+.ws-title-th {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 800;
+  color: var(--ink-th);
+  margin-top: 2px;
+}
+
+/* ===== 5 Mission Navigation Tabs ===== */
+.mission-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(115px, 1fr));
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+}
+
+.m-tab {
+  min-height: 54px;
+  border-radius: 16px;
+  border: 2.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 1.0rem;
+  font-weight: 900;
+  padding: 10px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: all 0.16s ease;
+}
+
+.m-tab small {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-th);
+}
+
+.m-tab.active {
+  background: #0f172a;
+  color: #fde047;
+  border-color: #38bdf8;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+}
+
+.m-tab.active small {
+  color: #5eead4;
+}
+
+/* ===== Content Cards ===== */
+.panel-card {
+  background: var(--surface);
+  border: 2.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-card h2 {
+  font-size: 1.48rem;
+  line-height: 1.2;
+  font-weight: 900;
+  margin-bottom: 10px;
+  color: var(--ink-en);
+}
+
+.panel-card h3 {
+  font-size: 1.22rem;
+  font-weight: 900;
+  color: #1e40af;
+  margin: 14px 0 8px 0;
+}
+
+/* ===== Tab 1: Live Interactive Simulator ===== */
+.sim-stage {
+  background: linear-gradient(145deg, #0b2236, #123a58);
+  border-radius: 20px;
+  border: 3px solid #38bdf8;
+  padding: 14px;
+  margin-bottom: 16px;
+  color: #ffffff;
+}
+
+.sim-controls {
+  background: rgba(15, 23, 42, 0.86);
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-top: 10px;
+}
+
+.sim-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.dist-readout {
+  font-family: Consolas, monospace;
+  font-size: 1.35rem;
+  font-weight: 900;
+  padding: 4px 14px;
+  border-radius: 12px;
+  background: #064e3b;
+  color: #6ee7b7;
+  border: 2px solid #10b981;
+}
+
+.dist-readout.alert {
+  background: #881337;
+  color: #fda4af;
+  border-color: #fb7185;
+}
+
+.dist-slider {
+  width: 100%;
+  height: 14px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+  margin: 8px 0;
+}
+
+.sim-btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.sim-action-btn {
+  flex: 1 1 170px;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 2px solid #f59e0b;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 1.0rem;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 8px 14px;
+}
+
+.sim-action-btn.sound-btn {
+  border-color: #38bdf8;
+  background: #082f49;
+  color: #7dd3fc;
+}
+
+/* ===== Science Power Items ===== */
+.power-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.power-box {
+  border-left: 7px solid #0ea5e9;
+  background: #f8fafc;
+  padding: 12px 15px;
+  border-radius: 0 14px 14px 0;
+}
+
+.power-box.amber { border-left-color: #f59e0b; }
+.power-box.rose  { border-left-color: #f43f5e; }
+.power-box.green { border-left-color: #10b981; }
+
+/* ===== Tab 2: Interactive Desk Parts Grid ===== */
+.parts-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f0f9ff;
+  border: 2px solid #7dd3fc;
+  border-radius: 14px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  font-weight: 900;
+}
+
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.part-card {
+  background: #f8fafc;
+  border: 3px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.part-card.checked {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+.part-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.box-pill {
+  font-size: 0.92rem;
+  font-weight: 900;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.check-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 2.5px solid #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  background: #ffffff;
+  color: transparent;
+}
+
+.part-card.checked .check-circle {
+  background: #10b981;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+.part-tip {
+  font-size: 0.95rem;
+  border-top: 1.5px dashed #cbd5e1;
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+/* ===== Tab 3 & 4: Stepper / Wiring Pills ===== */
+.step-switcher {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.step-btn {
+  flex: 1 1 150px;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 2.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.98rem;
+  font-weight: 900;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.step-btn.active {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0369a1;
+}
+
+.svg-frame {
+  width: 100%;
+  margin: 10px 0 14px 0;
+}
+
+.svg-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wire-checklist {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.wire-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #f8fafc;
+  border: 2.5px solid #cbd5e1;
+  border-left-width: 9px;
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.wire-row.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+}
+
+/* ===== Tab 5: Interactive Code X-Ray + 3 Checkpoints ===== */
+.unlock-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #fffbeb;
+  border: 3px solid #f59e0b;
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.unlock-banner.unlocked {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+.checkpoints-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.cp-card {
+  background: #f8fafc;
+  border: 2.5px solid #cbd5e1;
+  border-radius: 18px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cp-card.solved {
+  background: #f0fdf4;
+  border-color: #10b981;
+}
+
+.cp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 900;
+  font-size: 0.96rem;
+  color: #b45309;
+}
+
+.cp-card.solved .cp-head {
+  color: #047857;
+}
+
+.cp-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cp-opt {
+  flex: 1 1 82px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 2px solid #94a3b8;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: Consolas, monospace;
+  font-size: 1.02rem;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+
+.cp-opt.correct {
+  background: #10b981;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+.cp-opt.wrong {
+  background: #ffe4e6;
+  border-color: #f43f5e;
+  color: #9f1239;
+}
+
+.cp-feedback {
+  font-size: 0.95rem;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+}
+
+/* Interactive Code Viewer + X-Ray Inspector */
+.code-lab-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .code-lab-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.code-box {
+  background: var(--code-bg);
+  border: 3px solid #38bdf8;
+  border-radius: 20px;
+  padding: 12px 0;
+  overflow-x: auto;
+  box-shadow: var(--shadow-md);
+}
+
+.code-line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 16px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: #f8fafc;
+  cursor: pointer;
+  white-space: pre;
+  border-left: 5px solid transparent;
+  transition: background 0.12s ease;
+}
+
+.code-line:hover {
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.code-line.selected {
+  background: rgba(56, 189, 248, 0.25);
+  border-left-color: #fde047;
+}
+
+.ln-num {
+  color: #64748b;
+  user-select: none;
+  min-width: 24px;
+  text-align: right;
+  font-size: 0.88rem;
+}
+
+.slot-blank {
+  display: inline-block;
+  background: #f59e0b;
+  color: #0f172a;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-weight: 900;
+  animation: pulseSlot 1.6s infinite;
+}
+
+.slot-filled {
+  display: inline-block;
+  background: #22c55e;
+  color: #052e16;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-weight: 900;
+}
+
+@keyframes pulseSlot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.kw { color: #7dd3fc; font-weight: 800; }
+.fn { color: #fde047; font-weight: 800; }
+.st { color: #86efac; }
+.nm { color: #fda4af; }
+
+.xray-panel {
+  position: sticky;
+  top: 76px;
+  background: #f0f9ff;
+  border: 3px solid #38bdf8;
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.xray-tag {
+  display: inline-block;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 900;
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.copy-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.copy-btn {
+  flex: 1 1 240px;
+  min-height: 54px;
+  border-radius: 16px;
+  border: none;
+  font-size: 1.08rem;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 12px 20px;
+  transition: all 0.18s ease;
+}
+
+.copy-btn.locked {
+  background: #cbd5e1;
+  color: #475569;
+}
+
+.copy-btn.ready {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.dl-btn {
+  min-height: 54px;
+  border-radius: 16px;
+  border: 2.5px solid #0284c7;
+  background: #ffffff;
+  color: #0284c7;
+  font-size: 1.02rem;
+  font-weight: 900;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+.dl-btn:disabled {
+  border-color: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Next Tab Footer Button */
+.next-mission-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.next-mission-btn {
+  min-height: 50px;
+  border-radius: 14px;
+  border: none;
+  background: #0f172a;
+  color: #fde047;
+  font-size: 1.05rem;
+  font-weight: 900;
+  padding: 10px 22px;
+  cursor: pointer;
+}
